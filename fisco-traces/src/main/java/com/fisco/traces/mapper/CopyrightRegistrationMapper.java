@@ -1,0 +1,22 @@
+package com.fisco.traces.mapper;
+
+import com.fisco.traces.domain.CopyrightRegistration;
+
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+@Mapper
+public interface CopyrightRegistrationMapper {
+    /**
+     * 新增版权信息
+     * @param copyrightRegistration
+     */
+    void insert(CopyrightRegistration copyrightRegistration);
+
+
+    void update(CopyrightRegistration copyrightRegistration);
+
+
+    List<CopyrightRegistration> selectAll();
+}

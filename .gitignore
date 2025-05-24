@@ -1,0 +1,11 @@
+
+/blockchain-trace-applets/node_modules/
+/blockchain-trace-pc/node_modules/
+/blockchain-trace-applets/dist/
+**/target/*
+/.idea/
+*.iws
+*.iml
+*.ipr
+.mvn
+mvnw*

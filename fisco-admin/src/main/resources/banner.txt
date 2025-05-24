@@ -1,0 +1,2 @@
+Application Version: ${fisco.version}
+Spring Boot Version: ${spring-boot.version}

@@ -1,0 +1,57 @@
+package com.fisco.traces.controller;
+
+import com.fisco.common.core.domain.AjaxResult;
+import com.fisco.traces.domain.MachingCheckInfo;
+import com.fisco.traces.domain.TraceTransport;
+import com.fisco.traces.service.MaterialService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * 原料厂商服务管理接口
+ */
+@RestController
+@RequestMapping("/traces/material")
+public class MaterialController {
+    @Autowired
+    private MaterialService materialService;
+
+    @GetMapping("/listCrops/{deptId}")
+    public AjaxResult listCrops(@PathVariable("deptId") String deptId){
+        return AjaxResult.success(materialService.listCrops(deptId));
+    }
+
+    /**
+     * @author wx
+     * @Date 23:47 2020/11/7 0007
+     * @Param [cropsId] 根据农产品id查询原料出库情况
+     * @return com.fisco.common.core.domain.AjaxResult
+     **/
+    @GetMapping("/changeInToOut")
+    public AjaxResult changeInToOut(@RequestParam(value="cropsId") String cropsId,@RequestParam(value="factoryId") String factoryId){
+        TraceTransport traceTransport=new TraceTransport();
+        traceTransport.setCropsId(cropsId);
+        traceTransport.setFactoryId(Integer.valueOf(factoryId));
+        return AjaxResult.success(materialService.changeInToOut(traceTransport));
+    }
+
+    /**
+     * 添加物流运输
+     * @param traceTransport
+     * @return
+     */
+    @PostMapping("/addTransport")
+    public AjaxResult addTransport(@RequestBody TraceTransport traceTransport){
+        return AjaxResult.success(materialService.addTransport(traceTransport));
+    }
+
+    @PostMapping("/createMaching")
+    public AjaxResult createMaching(@RequestBody MachingCheckInfo checkInfo){
+        Boolean result = materialService.createMaching(checkInfo);
+        if (result) {
+            return AjaxResult.success(true);
+        } else {
+            return AjaxResult.error();
+        }
+    }
+}

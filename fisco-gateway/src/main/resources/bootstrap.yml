@@ -1,0 +1,13 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: fisco-gateway
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr:  159.75.85.67:8868 #单机
+        namespace: 7fd5d18a-3790-4e7e-9be1-b98fb9fb8308
+

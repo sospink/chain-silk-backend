@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.WormGrowthMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.WormGrowth">
+        <id column="growth_id" jdbcType="VARCHAR" property="growthId" />
+        <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+        <result column="worm_id" jdbcType="VARCHAR" property="wormId" />
+        <result column="temperature" jdbcType="VARCHAR" property="temperature" />
+        <result column="humidness" jdbcType="VARCHAR" property="humidness" />
+        <result column="illumination" jdbcType="VARCHAR" property="illumination" />
+        <result column="growth_stage" jdbcType="VARCHAR" property="growthStage" />
+        <result column="picture_path" jdbcType="VARCHAR" property="picturePath" />
+        <result column="notes" jdbcType="VARCHAR" property="notes" />
+    </resultMap>
+
+    <!-- 新增蚕生长记录信息 -->
+    <insert id="insertWormGrowth" parameterType="com.fisco.traces.domain.WormGrowth">
+        INSERT INTO worm_growth (create_time, worm_id, growth_id, temperature, humidness, illumination, growth_stage, picture_path, notes)
+        VALUES (#{createTime}, #{wormId}, #{growthId}, #{temperature}, #{humidness}, #{illumination}, #{growthStage}, #{picturePath}, #{notes})
+    </insert>
+
+    <!-- 根据生长记录 ID 删除蚕生长记录信息 -->
+    <delete id="deleteWormGrowthById" parameterType="java.lang.String">
+        DELETE FROM worm_growth WHERE growth_id = #{growthId}
+    </delete>
+
+    <!-- 更新蚕生长记录信息 -->
+    <update id="updateWormGrowth" parameterType="com.fisco.traces.domain.WormGrowth">
+        UPDATE worm_growth
+        SET create_time = #{createTime},
+        worm_id = #{wormId},
+        temperature = #{temperature},
+        humidness = #{humidness},
+        illumination = #{illumination},
+        growth_stage = #{growthStage},
+        picture_path = #{picturePath}
+        notes = #{notes}
+        WHERE growth_id = #{growthId}
+    </update>
+
+    <!-- 根据生长记录 ID 查询蚕生长记录信息 -->
+    <select id="selectWormGrowthById" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM worm_growth WHERE growth_id = #{growthId}
+    </select>
+
+    <!-- 根据养蚕 ID 查询蚕生长记录信息列表 -->
+    <select id="selectWormGrowthsByWormId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM worm_growth WHERE worm_id = #{wormId}
+    </select>
+
+    <!-- 查询所有蚕生长记录信息 -->
+    <select id="selectAllWormGrowths" resultMap="BaseResultMap">
+        SELECT * FROM worm_growth
+    </select>
+</mapper>
