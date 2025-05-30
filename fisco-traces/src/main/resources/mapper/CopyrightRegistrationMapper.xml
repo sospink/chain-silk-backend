@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.fisco.traces.mapper.CopyrightRegistrationMapper">
-    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.CopyrightRegistration">
+<mapper namespace="com.fisco.traces.mapper.silk.CopyrightRegistrationMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.CopyrightRegistration">
         <id column="copyright_registration_num" jdbcType="VARCHAR" property="copyrightRegistrationNum" />
         <result column="create_time" jdbcType="VARCHAR" property="createTime" />
         <result column="owner" jdbcType="VARCHAR" property="owner" />
@@ -16,7 +16,7 @@
 
     </resultMap>
     <!-- 新增信息 -->
-    <insert id="insert" parameterType="com.fisco.traces.domain.CopyrightRegistration">
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.CopyrightRegistration">
         INSERT INTO copyright_registration (
         create_time,
         owner,
@@ -37,7 +37,7 @@
 
 
     <!-- 更新信息 -->
-    <update id="update" parameterType="com.fisco.traces.domain.CopyrightRegistration">
+    <update id="update" parameterType="com.fisco.traces.domain.silk.CopyrightRegistration">
         UPDATE copyright_registration
         SET
         create_time = #{createTime},

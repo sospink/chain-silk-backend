@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.fisco.traces.mapper.MachingCheckInfoMapper">
-    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.MachingCheckInfo">
+<mapper namespace="com.fisco.traces.mapper.silk.MachingCheckInfoMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.MachingCheckInfo">
         <id column="id" jdbcType="VARCHAR" property="id" />
         <result column="create_time" jdbcType="VARCHAR" property="createTime" />
         <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
@@ -18,7 +18,7 @@
     </resultMap>
 
     <!-- 插入一条机器检查信息 -->
-    <insert id="insert" parameterType="com.fisco.traces.domain.MachingCheckInfo">
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.MachingCheckInfo">
         INSERT INTO maching_check_info (id,create_time, nick_name, phone_number, dept_name, crops_id, testing_result, in_factory_time, out_factory_time, testing_photo_url, remarks)
         VALUES (#{id},now(), #{nickName}, #{phoneNumber}, #{deptName}, #{cropsId}, #{testingResult}, #{inFactoryTime}, #{outFactoryTime}, #{testingPhotoUrl}, #{remarks})
     </insert>
@@ -29,7 +29,7 @@
     </delete>
 
     <!-- 更新机器检查信息 -->
-    <update id="update" parameterType="com.fisco.traces.domain.MachingCheckInfo">
+    <update id="update" parameterType="com.fisco.traces.domain.silk.MachingCheckInfo">
         UPDATE maching_check_info
         SET create_time = #{createTime},
         nick_name = #{nickName},

@@ -137,6 +137,7 @@ public class SysUserController extends BaseController
         }
         user.setCreateBy(SecurityUtils.getUsername());
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
+        System.out.println(user.getPassword());
         return toAjax(userService.insertUser(user));
     }
 

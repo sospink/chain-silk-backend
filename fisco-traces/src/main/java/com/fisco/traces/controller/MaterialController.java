@@ -1,9 +1,9 @@
 package com.fisco.traces.controller;
 
 import com.fisco.common.core.domain.AjaxResult;
-import com.fisco.traces.domain.MachingCheckInfo;
-import com.fisco.traces.domain.TraceTransport;
-import com.fisco.traces.service.MaterialService;
+import com.fisco.traces.domain.silk.MachingCheckInfo;
+import com.fisco.traces.domain.silk.TraceTransport;
+import com.fisco.traces.service.handle.silk.MaterialService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

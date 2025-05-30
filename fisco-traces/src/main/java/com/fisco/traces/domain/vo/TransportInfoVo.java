@@ -1,6 +1,6 @@
 package com.fisco.traces.domain.vo;
 
-import com.fisco.traces.domain.TraceLngLat;
+import com.fisco.traces.domain.silk.TraceLngLat;
 
 public class TransportInfoVo extends TraceLngLat {
     private String driverId;

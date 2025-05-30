@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.fisco.traces.mapper.ProductionInfoMapper">
-    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.ProductionInfo">
+<mapper namespace="com.fisco.traces.mapper.silk.ProductionInfoMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.ProductionInfo">
         <id column="id" jdbcType="VARCHAR" property="id" />
         <result column="create_time" jdbcType="VARCHAR" property="createTime" />
         <result column="crops_id" jdbcType="VARCHAR" property="cropsId" />
@@ -21,7 +21,7 @@
         <result column="product_photo_url" jdbcType="VARCHAR" property="productPhotoUrl" />
     </resultMap>
     <!-- 插入生产基本信息 -->
-    <insert id="insert" parameterType="com.fisco.traces.domain.ProductionInfo">
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.ProductionInfo">
         INSERT INTO production_info (id, create_time,crops_id,dept_name,product_name, ingredient, quality_level, size, style, applicable_scene, person_in_charge, phone, production_workshop, production_hours, product_photo_url,copyright_registration_num)
         VALUES (#{id}, #{createTime},#{cropsId},#{deptName},#{productName}, #{ingredient}, #{qualityLevel}, #{size}, #{style}, #{applicableScene}, #{personInCharge}, #{phone}, #{productionWorkshop}, #{productionHours}, #{productPhotoUrl}, #{copyrightRegistrationNum})
     </insert>
@@ -32,7 +32,7 @@
     </delete>
 
     <!-- 更新生产基本信息 -->
-    <update id="update" parameterType="com.fisco.traces.domain.ProductionInfo">
+    <update id="update" parameterType="com.fisco.traces.domain.silk.ProductionInfo">
         UPDATE production_info
         SET product_name = #{productName},
         ingredient = #{ingredient},

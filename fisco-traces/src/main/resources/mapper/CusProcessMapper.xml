@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.customized.CusProcessMapper">
+    
+    <resultMap type="CusProcess" id="CusProcessResult">
+        <result property="processId"    column="process_id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="processName"    column="process_name"    />
+        <result property="description"    column="description"    />
+        <result property="duration"    column="duration"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="overTime"    column="over_time"    />
+        <result property="contractAddress"    column="contract_address"    />
+    </resultMap>
+
+    <sql id="selectCusProcessVo">
+        select process_id,order_id, process_name, description, duration, start_time, over_time, contract_address from cus_process
+    </sql>
+
+    <select id="selectCusProcessList" parameterType="CusProcess" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        <where>  
+            <if test="processName != null  and processName != ''"> and process_name like concat('%', #{processName}, '%')</if>
+            <if test="orderId != null  and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="overTime != null "> and over_time = #{overTime}</if>
+            <if test="contractAddress != null  and contractAddress != ''"> and contract_address = #{contractAddress}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusProcessById" parameterType="String" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        where process_id = #{processId}
+    </select>
+        
+    <insert id="insertCusProcess" parameterType="CusProcess">
+        insert into cus_process
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processId != null">process_id,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="processName != null and processName != ''">process_name,</if>
+            <if test="description != null">description,</if>
+            <if test="duration != null">duration,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="overTime != null">over_time,</if>
+            <if test="contractAddress != null">contract_address,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processId != null">#{processId},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="processName != null and processName != ''">#{processName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="duration != null">#{duration},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="overTime != null">#{overTime},</if>
+            <if test="contractAddress != null">#{contractAddress},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusProcess" parameterType="CusProcess">
+        update cus_process
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processName != null and processName != ''">process_name = #{processName},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="overTime != null">over_time = #{overTime},</if>
+            <if test="contractAddress != null">contract_address = #{contractAddress},</if>
+        </trim>
+        where process_id = #{processId}
+    </update>
+
+    <delete id="deleteCusProcessById" parameterType="String">
+        delete from cus_process where process_id = #{processId}
+    </delete>
+
+    <delete id="deleteCusProcessByIds" parameterType="String">
+        delete from cus_process where process_id in 
+        <foreach item="processId" collection="array" open="(" separator="," close=")">
+            #{processId}
+        </foreach>
+    </delete>
+    
+</mapper>

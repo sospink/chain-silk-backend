@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.fisco.traces.mapper.WormGrowthMapper">
-    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.WormGrowth">
+<mapper namespace="com.fisco.traces.mapper.silk.WormGrowthMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.WormGrowth">
         <id column="growth_id" jdbcType="VARCHAR" property="growthId" />
         <result column="create_time" jdbcType="VARCHAR" property="createTime" />
         <result column="worm_id" jdbcType="VARCHAR" property="wormId" />
@@ -16,7 +16,7 @@
     </resultMap>
 
     <!-- 新增蚕生长记录信息 -->
-    <insert id="insertWormGrowth" parameterType="com.fisco.traces.domain.WormGrowth">
+    <insert id="insertWormGrowth" parameterType="com.fisco.traces.domain.silk.WormGrowth">
         INSERT INTO worm_growth (create_time, worm_id, growth_id, temperature, humidness, illumination, growth_stage, picture_path, notes)
         VALUES (#{createTime}, #{wormId}, #{growthId}, #{temperature}, #{humidness}, #{illumination}, #{growthStage}, #{picturePath}, #{notes})
     </insert>
@@ -27,7 +27,7 @@
     </delete>
 
     <!-- 更新蚕生长记录信息 -->
-    <update id="updateWormGrowth" parameterType="com.fisco.traces.domain.WormGrowth">
+    <update id="updateWormGrowth" parameterType="com.fisco.traces.domain.silk.WormGrowth">
         UPDATE worm_growth
         SET create_time = #{createTime},
         worm_id = #{wormId},

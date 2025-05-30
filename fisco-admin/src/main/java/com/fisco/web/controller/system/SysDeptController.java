@@ -2,6 +2,8 @@ package com.fisco.web.controller.system;
 
 import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -86,6 +88,21 @@ public class SysDeptController extends BaseController
     {
         List<SysDept> depts = deptService.selectDeptList(dept);
         return AjaxResult.success(deptService.buildDeptTreeSelect(depts));
+    }
+
+
+    @GetMapping("/productDeptList")
+    public AjaxResult getProductDeptList(SysDept dept)
+    {
+        List<SysDept> depts = deptService.selectDeptList(dept);
+
+        Integer rawMaterialSupplierId = 119;
+        // 筛选出原料厂商的所有部门
+        List<SysDept> rawMaterialSupplierDepts = depts.stream()
+                .filter(d -> rawMaterialSupplierId.toString().equals(d.getParentId().toString()))
+                .collect(Collectors.toList());
+
+        return AjaxResult.success(deptService.buildDeptTreeSelect(rawMaterialSupplierDepts));
     }
 
     /**

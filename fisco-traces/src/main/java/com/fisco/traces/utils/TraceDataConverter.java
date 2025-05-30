@@ -2,7 +2,7 @@ package com.fisco.traces.utils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
-import com.fisco.traces.domain.*;
+import com.fisco.traces.domain.silk.*;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.fisco.traces.mapper.OperationRecordMapper">
-    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.OperationRecord">
+<mapper namespace="com.fisco.traces.mapper.silk.OperationRecordMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.OperationRecord">
         <id column="id" jdbcType="VARCHAR" property="id" />
         <result column="crops_id" jdbcType="VARCHAR" property="cropsId" />
         <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
@@ -14,7 +14,7 @@
         <result column="operate_url" jdbcType="VARCHAR" property="operateUrl" />
     </resultMap>
     <!-- 插入一条操作记录 -->
-    <insert id="insert" parameterType="com.fisco.traces.domain.OperationRecord">
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.OperationRecord">
         INSERT INTO operation_record (id, crops_id, nick_name, phone_number, operation_date, work_content, remarks, operate_url)
         VALUES (#{id}, #{cropsId}, #{nickName}, #{phoneNumber}, #{operationDate}, #{workContent}, #{remarks}, #{operateUrl})
     </insert>
@@ -25,7 +25,7 @@
     </delete>
 
     <!-- 更新操作记录 -->
-    <update id="update" parameterType="com.fisco.traces.domain.OperationRecord">
+    <update id="update" parameterType="com.fisco.traces.domain.silk.OperationRecord">
         UPDATE operation_record
         SET crops_id = #{cropsId},
         nick_name = #{nickName},

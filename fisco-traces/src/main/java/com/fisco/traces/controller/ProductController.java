@@ -1,11 +1,11 @@
 package com.fisco.traces.controller;
 
 import com.fisco.common.core.domain.AjaxResult;
-import com.fisco.traces.domain.OperationRecord;
-import com.fisco.traces.domain.ProductionInfo;
-import com.fisco.traces.domain.TraceTask;
+import com.fisco.traces.domain.silk.OperationRecord;
+import com.fisco.traces.domain.silk.ProductionInfo;
+import com.fisco.traces.domain.silk.TraceTask;
 import com.fisco.traces.domain.vo.CropsVo;
-import com.fisco.traces.service.ProductService;
+import com.fisco.traces.service.handle.silk.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

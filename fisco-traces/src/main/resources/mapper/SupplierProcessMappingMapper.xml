@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.SupplierProcessMappingMapper">
+    
+    <resultMap type="SupplierProcessMapping" id="SupplierProcessMappingResult">
+        <result property="mappingId"    column="mapping_id"    />
+        <result property="supplierId"    column="supplier_id"    />
+        <result property="processId"    column="process_id"    />
+        <result property="isAssigned"    column="is_assigned"    />
+        <result property="assignTime"    column="assign_time"    />
+    </resultMap>
+
+    <sql id="selectSupplierProcessMappingVo">
+        select mapping_id, supplier_id, process_id, is_assigned, assign_time from supplier_process_mapping
+    </sql>
+
+    <select id="selectSupplierProcessMappingList" parameterType="SupplierProcessMapping" resultMap="SupplierProcessMappingResult">
+        <include refid="selectSupplierProcessMappingVo"/>
+        <where>  
+            <if test="supplierId != null  and supplierId != ''"> and supplier_id = #{supplierId}</if>
+            <if test="processId != null  and processId != ''"> and process_id = #{processId}</if>
+            <if test="isAssigned != null "> and is_assigned = #{isAssigned}</if>
+            <if test="assignTime != null "> and assign_time = #{assignTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSupplierProcessMappingById" parameterType="String" resultMap="SupplierProcessMappingResult">
+        <include refid="selectSupplierProcessMappingVo"/>
+        where mapping_id = #{mappingId}
+    </select>
+        
+    <insert id="insertSupplierProcessMapping" parameterType="SupplierProcessMapping">
+        insert into supplier_process_mapping
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mappingId != null">mapping_id,</if>
+            <if test="supplierId != null and supplierId != ''">supplier_id,</if>
+            <if test="processId != null and processId != ''">process_id,</if>
+            <if test="isAssigned != null">is_assigned,</if>
+            <if test="assignTime != null">assign_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mappingId != null">#{mappingId},</if>
+            <if test="supplierId != null and supplierId != ''">#{supplierId},</if>
+            <if test="processId != null and processId != ''">#{processId},</if>
+            <if test="isAssigned != null">#{isAssigned},</if>
+            <if test="assignTime != null">#{assignTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSupplierProcessMapping" parameterType="SupplierProcessMapping">
+        update supplier_process_mapping
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="supplierId != null and supplierId != ''">supplier_id = #{supplierId},</if>
+            <if test="processId != null and processId != ''">process_id = #{processId},</if>
+            <if test="isAssigned != null">is_assigned = #{isAssigned},</if>
+            <if test="assignTime != null">assign_time = #{assignTime},</if>
+        </trim>
+        where mapping_id = #{mappingId}
+    </update>
+
+    <delete id="deleteSupplierProcessMappingById" parameterType="String">
+        delete from supplier_process_mapping where mapping_id = #{mappingId}
+    </delete>
+
+    <delete id="deleteSupplierProcessMappingByIds" parameterType="String">
+        delete from supplier_process_mapping where mapping_id in 
+        <foreach item="mappingId" collection="array" open="(" separator="," close=")">
+            #{mappingId}
+        </foreach>
+    </delete>
+    
+</mapper>
