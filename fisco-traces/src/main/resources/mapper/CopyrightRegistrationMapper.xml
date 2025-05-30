@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.silk.CopyrightRegistrationMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.CopyrightRegistration">
+        <id column="copyright_registration_num" jdbcType="VARCHAR" property="copyrightRegistrationNum" />
+        <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+        <result column="owner" jdbcType="VARCHAR" property="owner" />
+        <result column="id_card" jdbcType="VARCHAR" property="idCard" />
+        <result column="copyright_work" jdbcType="VARCHAR" property="copyrightWork" />
+        <result column="phone" jdbcType="VARCHAR" property="phone" />
+        <result column="copyright_work_name" jdbcType="VARCHAR" property="copyrightWorkName" />
+        <result column="status" jdbcType="VARCHAR" property="status" />
+        <result column="hash" jdbcType="VARCHAR" property="hash" />
+
+    </resultMap>
+    <!-- 新增信息 -->
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.CopyrightRegistration">
+        INSERT INTO copyright_registration (
+        create_time,
+        owner,
+        id_card,
+        copyright_work,
+        phone,
+        copyright_work_name,
+        status,
+        hash)
+        VALUES (
+        #{createTime},
+        #{owner},
+        #{idCard},
+        #{copyrightWork},
+        #{phone}, #{copyrightWorkName}, #{status}, #{hash})
+    </insert>
+
+
+
+    <!-- 更新信息 -->
+    <update id="update" parameterType="com.fisco.traces.domain.silk.CopyrightRegistration">
+        UPDATE copyright_registration
+        SET
+        create_time = #{createTime},
+        owner = #{owner},
+        id_card = #{idCard},
+        copyright_work = #{copyrightWork},
+        phone = #{phone},
+        copyright_work_name = #{copyrightWorkName},
+        status = #{status},
+        hash = #{hash}
+        WHERE copyright_registration_num =#{copyrightRegistrationNum}
+    </update>
+
+<!--    &lt;!&ndash; 根据养蚕 ID 查询养蚕信息 &ndash;&gt;-->
+<!--    <select id="selectWormById" parameterType="java.lang.String" resultMap="BaseResultMap">-->
+<!--        SELECT * FROM worm WHERE worm_id = #{wormId}-->
+<!--    </select>-->
+
+
+    <!-- 查询所有信息 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM copyright_registration
+    </select>
+</mapper>

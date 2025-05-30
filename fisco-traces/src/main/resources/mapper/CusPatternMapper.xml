@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.customized.CusPatternMapper">
+    
+    <resultMap type="CusPattern" id="CusPatternResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="type"    column="type"    />
+        <result property="imageUrl"    column="image_url"    />
+        <result property="isTemplate"    column="is_template"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCusPatternVo">
+        select id, name, type, image_url, is_template, create_time, update_time from cus_pattern
+    </sql>
+
+    <select id="selectCusPatternList" parameterType="CusPattern" resultMap="CusPatternResult">
+        <include refid="selectCusPatternVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="imageUrl != null  and imageUrl != ''"> and image_url = #{imageUrl}</if>
+            <if test="isTemplate != null "> and is_template = #{isTemplate}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusPatternById" parameterType="Integer" resultMap="CusPatternResult">
+        <include refid="selectCusPatternVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusPattern" parameterType="CusPattern" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_pattern
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="type != null and type != ''">type,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="isTemplate != null">is_template,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="isTemplate != null">#{isTemplate},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusPattern" parameterType="CusPattern">
+        update cus_pattern
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="isTemplate != null">is_template = #{isTemplate},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusPatternById" parameterType="Integer">
+        delete from cus_pattern where id = #{id}
+    </delete>
+
+    <delete id="deleteCusPatternByIds" parameterType="String">
+        delete from cus_pattern where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

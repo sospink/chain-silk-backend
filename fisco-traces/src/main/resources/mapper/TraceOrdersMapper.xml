@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.TraceOrdersMapper">
+    
+    <resultMap type="TraceOrders" id="TraceOrdersResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="productName"    column="product_name"    />
+        <result property="color"    column="color"    />
+        <result property="size"    column="size"    />
+        <result property="material"    column="material"    />
+        <result property="craft"    column="craft"    />
+        <result property="pattern"    column="pattern"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="productPrice"    column="product_price"    />
+        <result property="contractAddress"    column="contract_address"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTraceOrdersVo">
+        select order_id,user_id,product_name, color, size, material, craft, pattern, quantity, product_price, contract_address, create_time from trace_orders
+    </sql>
+
+    <select id="selectTraceOrdersList" parameterType="TraceOrders" resultMap="TraceOrdersResult">
+        <include refid="selectTraceOrdersVo"/>
+        <where>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="userId != null  and userId != ''"> and color = #{userId}</if>
+            <if test="color != null  and color != ''"> and color = #{color}</if>
+            <if test="size != null  and size != ''"> and size = #{size}</if>
+            <if test="material != null  and material != ''"> and material = #{material}</if>
+            <if test="craft != null  and craft != ''"> and craft = #{craft}</if>
+            <if test="pattern != null  and pattern != ''"> and pattern = #{pattern}</if>
+            <if test="quantity != null "> and quantity = #{quantity}</if>
+            <if test="productPrice != null "> and product_price = #{productPrice}</if>
+            <if test="contractAddress != null  and contractAddress != ''"> and contract_address = #{contractAddress}</if>
+        </where>
+    </select>
+    
+    <select id="selectTraceOrdersById" parameterType="String" resultMap="TraceOrdersResult">
+        <include refid="selectTraceOrdersVo"/>
+        where order_id = #{orderId}
+    </select>
+        
+    <insert id="insertTraceOrders" parameterType="TraceOrders">
+        insert into trace_orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="productName != null and productName != ''">product_name,</if>
+            <if test="color != null and color != ''">color,</if>
+            <if test="size != null and size != ''">size,</if>
+            <if test="material != null and material != ''">material,</if>
+            <if test="craft != null">craft,</if>
+            <if test="pattern != null">pattern,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="productPrice != null">product_price,</if>
+            <if test="contractAddress != null">contract_address,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="productName != null and productName != ''">#{productName},</if>
+            <if test="color != null and color != ''">#{color},</if>
+            <if test="size != null and size != ''">#{size},</if>
+            <if test="material != null and material != ''">#{material},</if>
+            <if test="craft != null">#{craft},</if>
+            <if test="pattern != null">#{pattern},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="productPrice != null">#{productPrice},</if>
+            <if test="contractAddress != null">#{contractAddress},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTraceOrders" parameterType="TraceOrders">
+        update trace_orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productName != null and productName != ''">product_name = #{productName},</if>
+            <if test="color != null and color != ''">color = #{color},</if>
+            <if test="userId != null and userId != ''">color = #{userId},</if>
+            <if test="size != null and size != ''">size = #{size},</if>
+            <if test="material != null and material != ''">material = #{material},</if>
+            <if test="craft != null">craft = #{craft},</if>
+            <if test="pattern != null">pattern = #{pattern},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="productPrice != null">product_price = #{productPrice},</if>
+            <if test="contractAddress != null">contract_address = #{contractAddress},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteTraceOrdersById" parameterType="String">
+        delete from trace_orders where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteTraceOrdersByIds" parameterType="String">
+        delete from trace_orders where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+    
+</mapper>

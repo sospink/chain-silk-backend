@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.customized.CusWeavingMapper">
+    
+    <resultMap type="CusWeaving" id="CusWeavingResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="priceAdd"    column="price_add"    />
+        <result property="imageUrl"    column="image_url"    />
+        <result property="complexity"    column="complexity"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCusWeavingVo">
+        select id, name, description, price_add, complexity, image_url,create_time, update_time from cus_weaving
+    </sql>
+
+    <select id="selectCusWeavingList" parameterType="CusWeaving" resultMap="CusWeavingResult">
+        <include refid="selectCusWeavingVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="priceAdd != null "> and price_add = #{priceAdd}</if>
+            <if test="complexity != null  and complexity != ''"> and complexity = #{complexity}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusWeavingById" parameterType="Integer" resultMap="CusWeavingResult">
+        <include refid="selectCusWeavingVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusWeaving" parameterType="CusWeaving" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_weaving
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="priceAdd != null">price_add,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="complexity != null and complexity != ''">complexity,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="priceAdd != null">#{priceAdd},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="complexity != null and complexity != ''">#{complexity},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusWeaving" parameterType="CusWeaving">
+        update cus_weaving
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="priceAdd != null">price_add = #{priceAdd},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="complexity != null and complexity != ''">complexity = #{complexity},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusWeavingById" parameterType="Integer">
+        delete from cus_weaving where id = #{id}
+    </delete>
+
+    <delete id="deleteCusWeavingByIds" parameterType="String">
+        delete from cus_weaving where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

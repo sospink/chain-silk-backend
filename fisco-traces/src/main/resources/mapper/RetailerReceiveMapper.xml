@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.silk.RetailerReceiveMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.RetailerReceiveInfo">
+        <id column="trace_id" jdbcType="VARCHAR" property="traceId" />
+        <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+        <result column="crops_id" jdbcType="VARCHAR" property="cropsId" />
+        <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
+        <result column="phone" jdbcType="VARCHAR" property="phone" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName" />
+        <result column="block_number" jdbcType="INTEGER" property="blockNumber" />
+        <result column="block_hash" jdbcType="VARCHAR" property="blockHash" />
+        <result column="transaction_hash" jdbcType="VARCHAR" property="transactionHash" />
+    </resultMap>
+
+    <!-- 插入一条零售商信息 -->
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.RetailerReceiveInfo">
+        INSERT INTO retailer_receive_info (crops_id, create_time, nick_name, name, phone, dept_name,trace_id,block_number,block_hash,transaction_hash)
+        VALUES (#{cropsId}, #{createTime}, #{nickName}, #{name}, #{phone}, #{deptName},#{traceId},#{blockNumber},#{blockHash},#{transactionHash})
+    </insert>
+
+    <!-- 根据 ID 删除零售商信息 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM retailer_receive_info WHERE id = #{id}
+    </delete>
+
+    <!-- 更新零售商信息 -->
+    <update id="update" parameterType="com.fisco.traces.domain.silk.RetailerReceiveInfo">
+        UPDATE retailer_receive_info
+        SET crops_id = #{cropsId},
+        nick_name = #{nickName},
+        name = #{name},
+        phone = #{phone},
+        dept_name = #{deptName}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 查询零售商信息 -->
+    <select id="selectByCropsId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM retailer_receive_info WHERE crops_id = #{cropsId}
+    </select>
+
+    <select id="selectByTraceId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM retailer_receive_info WHERE trace_id = #{traceId}
+    </select>
+
+    <!-- 查询所有零售商信息 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM retailer_receive_info
+    </select>
+</mapper>

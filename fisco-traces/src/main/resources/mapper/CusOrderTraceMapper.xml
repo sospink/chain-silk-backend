@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.customized.CusOrderTraceMapper">
+    
+    <resultMap type="CusOrderTrace" id="CusOrderTraceResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="materialSource"    column="material_source"    />
+        <result property="factory"    column="factory"    />
+        <result property="craftsman"    column="craftsman"    />
+        <result property="qualityCert"    column="quality_cert"    />
+        <result property="blockchainHash"    column="blockchain_hash"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectCusOrderTraceVo">
+        select id, order_id, material_source, factory, craftsman, quality_cert, blockchain_hash, create_time from cus_order_trace
+    </sql>
+
+    <select id="selectCusOrderTraceList" parameterType="CusOrderTrace" resultMap="CusOrderTraceResult">
+        <include refid="selectCusOrderTraceVo"/>
+        <where>  
+            <if test="orderId != null "> and order_id = #{orderId}</if>
+            <if test="materialSource != null  and materialSource != ''"> and material_source = #{materialSource}</if>
+            <if test="factory != null  and factory != ''"> and factory = #{factory}</if>
+            <if test="craftsman != null  and craftsman != ''"> and craftsman = #{craftsman}</if>
+            <if test="qualityCert != null  and qualityCert != ''"> and quality_cert = #{qualityCert}</if>
+            <if test="blockchainHash != null  and blockchainHash != ''"> and blockchain_hash = #{blockchainHash}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusOrderTraceById" parameterType="Integer" resultMap="CusOrderTraceResult">
+        <include refid="selectCusOrderTraceVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusOrderTrace" parameterType="CusOrderTrace" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_order_trace
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="materialSource != null and materialSource != ''">material_source,</if>
+            <if test="factory != null and factory != ''">factory,</if>
+            <if test="craftsman != null">craftsman,</if>
+            <if test="qualityCert != null">quality_cert,</if>
+            <if test="blockchainHash != null and blockchainHash != ''">blockchain_hash,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="materialSource != null and materialSource != ''">#{materialSource},</if>
+            <if test="factory != null and factory != ''">#{factory},</if>
+            <if test="craftsman != null">#{craftsman},</if>
+            <if test="qualityCert != null">#{qualityCert},</if>
+            <if test="blockchainHash != null and blockchainHash != ''">#{blockchainHash},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusOrderTrace" parameterType="CusOrderTrace">
+        update cus_order_trace
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="materialSource != null and materialSource != ''">material_source = #{materialSource},</if>
+            <if test="factory != null and factory != ''">factory = #{factory},</if>
+            <if test="craftsman != null">craftsman = #{craftsman},</if>
+            <if test="qualityCert != null">quality_cert = #{qualityCert},</if>
+            <if test="blockchainHash != null and blockchainHash != ''">blockchain_hash = #{blockchainHash},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusOrderTraceById" parameterType="Integer">
+        delete from cus_order_trace where id = #{id}
+    </delete>
+
+    <delete id="deleteCusOrderTraceByIds" parameterType="String">
+        delete from cus_order_trace where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.SupplierProcessMapper">
+    
+    <resultMap type="SupplierProcess" id="SupplierProcessResult">
+        <result property="id"    column="id"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="process"    column="process"    />
+        <result property="isAssigned"    column="is_assigned"    />
+        <result property="reputation"    column="reputation"    />
+        <result property="breachCount"    column="breach_count"    />
+        <result property="productionCycle"    column="production_cycle"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectSupplierProcessVo">
+        select id, supplier_name, process, is_assigned, reputation, breach_count, production_cycle, create_time from supplier_process
+    </sql>
+
+    <select id="selectSupplierProcessList" parameterType="SupplierProcess" resultMap="SupplierProcessResult">
+        <include refid="selectSupplierProcessVo"/>
+        <where>  
+            <if test="supplierName != null  and supplierName != ''"> and supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="process != null  and process != ''"> and process = #{process}</if>
+            <if test="isAssigned != null "> and is_assigned = #{isAssigned}</if>
+            <if test="reputation != null "> and reputation = #{reputation}</if>
+            <if test="breachCount != null "> and breach_count = #{breachCount}</if>
+            <if test="productionCycle != null "> and production_cycle = #{productionCycle}</if>
+        </where>
+    </select>
+    
+    <select id="selectSupplierProcessById" parameterType="Long" resultMap="SupplierProcessResult">
+        <include refid="selectSupplierProcessVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSupplierProcess" parameterType="SupplierProcess" useGeneratedKeys="true" keyProperty="id">
+        insert into supplier_process
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">supplier_name,</if>
+            <if test="process != null and process != ''">process,</if>
+            <if test="isAssigned != null">is_assigned,</if>
+            <if test="reputation != null">reputation,</if>
+            <if test="breachCount != null">breach_count,</if>
+            <if test="productionCycle != null">production_cycle,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">#{supplierName},</if>
+            <if test="process != null and process != ''">#{process},</if>
+            <if test="isAssigned != null">#{isAssigned},</if>
+            <if test="reputation != null">#{reputation},</if>
+            <if test="breachCount != null">#{breachCount},</if>
+            <if test="productionCycle != null">#{productionCycle},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSupplierProcess" parameterType="SupplierProcess">
+        update supplier_process
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">supplier_name = #{supplierName},</if>
+            <if test="process != null and process != ''">process = #{process},</if>
+            <if test="isAssigned != null">is_assigned = #{isAssigned},</if>
+            <if test="reputation != null">reputation = #{reputation},</if>
+            <if test="breachCount != null">breach_count = #{breachCount},</if>
+            <if test="productionCycle != null">production_cycle = #{productionCycle},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSupplierProcessById" parameterType="Long">
+        delete from supplier_process where id = #{id}
+    </delete>
+
+    <delete id="deleteSupplierProcessByIds" parameterType="String">
+        delete from supplier_process where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>
