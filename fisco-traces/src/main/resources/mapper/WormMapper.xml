@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.silk.WormMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.Worm">
+        <id column="worm_id" jdbcType="VARCHAR" property="wormId" />
+        <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+        <result column="worm_type" jdbcType="VARCHAR" property="wormType" />
+        <result column="worm_name" jdbcType="VARCHAR" property="wormName" />
+        <result column="farming_place" jdbcType="VARCHAR" property="farmingPlace" />
+        <result column="farmer_id" jdbcType="VARCHAR" property="farmerId" />
+        <result column="feed_type" jdbcType="VARCHAR" property="feedType" />
+        <result column="start_date" jdbcType="VARCHAR" property="startDate" />
+        <result column="hatching_period" jdbcType="VARCHAR" property="hatchingPeriod" />
+        <result column="molting_period" jdbcType="VARCHAR" property="moltingPeriod" />
+        <result column="harvest_date" jdbcType="VARCHAR" property="harvestDate" />
+    </resultMap>
+    <!-- 新增养蚕信息 -->
+    <insert id="insertWorm" parameterType="com.fisco.traces.domain.silk.Worm">
+        INSERT INTO worm (worm_id, create_time, worm_type, worm_name, farming_place, farmer_id, feed_type, start_date, hatching_period, molting_period, harvest_date)
+        VALUES (#{wormId}, #{createTime}, #{wormType}, #{wormName}, #{farmingPlace}, #{farmerId}, #{feedType}, #{startDate}, #{hatchingPeriod}, #{moltingPeriod}, #{harvestDate})
+    </insert>
+
+    <!-- 根据养蚕 ID 删除养蚕信息 -->
+    <delete id="deleteWormById" parameterType="java.lang.String">
+        DELETE FROM worm WHERE worm_id = #{wormId}
+    </delete>
+
+    <!-- 更新养蚕信息 -->
+    <update id="updateWorm" parameterType="com.fisco.traces.domain.silk.Worm">
+        UPDATE worm
+        SET worm_type = #{wormType},
+        worm_name = #{wormName},
+        farming_place = #{farmingPlace},
+        farmer_id = #{farmerId},
+        feed_type = #{feedType},
+        start_date = #{startDate},
+        hatching_period = #{hatchingPeriod},
+        molting_period = #{moltingPeriod},
+        harvest_date = #{harvestDate}
+        WHERE worm_id =#{wormId}
+    </update>
+
+    <!-- 根据养蚕 ID 查询养蚕信息 -->
+    <select id="selectWormById" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM worm WHERE worm_id = #{wormId}
+    </select>
+
+    <!-- 查询所有养蚕信息 -->
+    <select id="selectAllWorms" resultMap="BaseResultMap">
+        SELECT * FROM worm
+    </select>
+</mapper>

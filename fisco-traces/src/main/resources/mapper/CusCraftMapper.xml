@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.customized.CusCraftMapper">
+    
+    <resultMap type="CusCraft" id="CusCraftResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="priceAdd"    column="price_add"    />
+        <result property="duration"    column="duration"    />
+        <result property="imageUrl"    column="image_url"    />
+        <result property="content"    column="content"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCusCraftVo">
+        select id, name, description, price_add, image_url,content,duration, create_time, update_time from cus_craft
+    </sql>
+
+    <select id="selectCusCraftList" parameterType="CusCraft" resultMap="CusCraftResult">
+        <include refid="selectCusCraftVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="priceAdd != null "> and price_add = #{priceAdd}</if>
+            <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusCraftById" parameterType="Integer" resultMap="CusCraftResult">
+        <include refid="selectCusCraftVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusCraft" parameterType="CusCraft" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_craft
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null and description != ''">description,</if>
+            <if test="priceAdd != null">price_add,</if>
+            <if test="duration != null and duration != ''">duration,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="content != null">content,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null and description != ''">#{description},</if>
+            <if test="priceAdd != null">#{priceAdd},</if>
+            <if test="duration != null and duration != ''">#{duration},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="content != null">#{content},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusCraft" parameterType="CusCraft">
+        update cus_craft
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null and description != ''">description = #{description},</if>
+            <if test="priceAdd != null">price_add = #{priceAdd},</if>
+            <if test="duration != null and duration != ''">duration = #{duration},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="content != null">image_url = #{content},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusCraftById" parameterType="Integer">
+        delete from cus_craft where id = #{id}
+    </delete>
+
+    <delete id="deleteCusCraftByIds" parameterType="String">
+        delete from cus_craft where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

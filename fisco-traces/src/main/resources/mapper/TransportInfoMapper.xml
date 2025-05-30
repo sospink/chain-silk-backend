@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.silk.TransportInfoMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.TransportInfo">
+        <id column="id" jdbcType="VARCHAR" property="id" />
+        <result column="transport_date" jdbcType="VARCHAR" property="transportDate" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
+        <result column="phone_number" jdbcType="VARCHAR" property="phoneNumber" />
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName" />
+        <result column="tip_info" jdbcType="VARCHAR" property="tipInfo" />
+        <result column="crops_id" jdbcType="VARCHAR" property="cropsId" />
+        <result column="tag" jdbcType="VARCHAR" property="tag" />
+    </resultMap>
+    <!-- 新增养蚕信息 -->
+    <!-- 插入一条运输信息 -->
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.TransportInfo">
+        INSERT INTO transport_info (id, name, nick_name, phone_number, dept_name, transport_date, tip_info, crops_id, tag)
+        VALUES (#{id}, #{name}, #{nickName}, #{phoneNumber}, #{deptName}, #{transportDate}, #{tipInfo}, #{cropsId}, #{tag})
+    </insert>
+
+    <!-- 根据 ID 删除运输信息 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM transport_info WHERE id = #{id}
+    </delete>
+
+    <!-- 更新运输信息 -->
+    <update id="update" parameterType="com.fisco.traces.domain.silk.TransportInfo">
+        UPDATE transport_info
+        SET name = #{name},
+        nick_name = #{nickName},
+        phone_number = #{phoneNumber},
+        dept_name = #{deptName},
+        transport_date = #{transportDate},
+        tip_info = #{tipInfo},
+        crops_id = #{cropsId},
+        tag = #{tag}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 查询运输信息 -->
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT * FROM transport_info WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有运输信息 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM transport_info
+    </select>
+</mapper>

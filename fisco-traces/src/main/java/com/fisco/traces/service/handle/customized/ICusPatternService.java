@@ -1,0 +1,61 @@
+package com.fisco.traces.service.handle.customized;
+
+import java.util.List;
+import com.fisco.traces.domain.customized.CusPattern;
+
+/**
+ * 图案模板Service接口
+ * 
+ * @author fisco
+ * @date 2025-05-27
+ */
+public interface ICusPatternService 
+{
+    /**
+     * 查询图案模板
+     * 
+     * @param id 图案模板ID
+     * @return 图案模板
+     */
+    public CusPattern selectCusPatternById(Integer id);
+
+    /**
+     * 查询图案模板列表
+     * 
+     * @param cusPattern 图案模板
+     * @return 图案模板集合
+     */
+    public List<CusPattern> selectCusPatternList(CusPattern cusPattern);
+
+    /**
+     * 新增图案模板
+     * 
+     * @param cusPattern 图案模板
+     * @return 结果
+     */
+    public int insertCusPattern(CusPattern cusPattern);
+
+    /**
+     * 修改图案模板
+     * 
+     * @param cusPattern 图案模板
+     * @return 结果
+     */
+    public int updateCusPattern(CusPattern cusPattern);
+
+    /**
+     * 批量删除图案模板
+     * 
+     * @param ids 需要删除的图案模板ID
+     * @return 结果
+     */
+    public int deleteCusPatternByIds(Integer[] ids);
+
+    /**
+     * 删除图案模板信息
+     * 
+     * @param id 图案模板ID
+     * @return 结果
+     */
+    public int deleteCusPatternById(Integer id);
+}

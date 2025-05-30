@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.silk.ProductionInfoMapper">
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.silk.ProductionInfo">
+        <id column="id" jdbcType="VARCHAR" property="id" />
+        <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+        <result column="crops_id" jdbcType="VARCHAR" property="cropsId" />
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName" />
+        <result column="product_name" jdbcType="VARCHAR" property="productName" />
+        <result column="ingredient" jdbcType="VARCHAR" property="ingredient" />
+        <result column="quality_level" jdbcType="VARCHAR" property="qualityLevel" />
+        <result column="size" jdbcType="VARCHAR" property="size" />
+        <result column="style" jdbcType="VARCHAR" property="style" />
+        <result column="applicable_scene" jdbcType="VARCHAR" property="applicableScene" />
+        <result column="person_in_charge" jdbcType="VARCHAR" property="personInCharge" />
+        <result column="phone" jdbcType="VARCHAR" property="phone" />
+        <result column="production_workshop" jdbcType="VARCHAR" property="productionWorkshop" />
+        <result column="production_hours" jdbcType="VARCHAR" property="productionHours" />
+        <result column="product_photo_url" jdbcType="VARCHAR" property="productPhotoUrl" />
+    </resultMap>
+    <!-- 插入生产基本信息 -->
+    <insert id="insert" parameterType="com.fisco.traces.domain.silk.ProductionInfo">
+        INSERT INTO production_info (id, create_time,crops_id,dept_name,product_name, ingredient, quality_level, size, style, applicable_scene, person_in_charge, phone, production_workshop, production_hours, product_photo_url,copyright_registration_num)
+        VALUES (#{id}, #{createTime},#{cropsId},#{deptName},#{productName}, #{ingredient}, #{qualityLevel}, #{size}, #{style}, #{applicableScene}, #{personInCharge}, #{phone}, #{productionWorkshop}, #{productionHours}, #{productPhotoUrl}, #{copyrightRegistrationNum})
+    </insert>
+
+    <!-- 根据 ID 删除生产基本信息 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM production_info WHERE id = #{id}
+    </delete>
+
+    <!-- 更新生产基本信息 -->
+    <update id="update" parameterType="com.fisco.traces.domain.silk.ProductionInfo">
+        UPDATE production_info
+        SET product_name = #{productName},
+        ingredient = #{ingredient},
+        quality_level = #{qualityLevel},
+        size = #{size},
+        style = #{style},
+        applicable_scene = #{applicableScene},
+        person_in_charge = #{personInCharge},
+        phone = #{phone},
+        production_workshop = #{productionWorkshop},
+        production_hours = #{productionHours},
+        copyright_registration_num = #{copyrightRegistrationNum}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 查询生产基本信息 -->
+    <select id="selectByCropsId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM production_info WHERE crops_id = #{cropsId}
+    </select>
+
+    <!-- 查询所有生产基本信息 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM production_info
+    </select>
+</mapper>
