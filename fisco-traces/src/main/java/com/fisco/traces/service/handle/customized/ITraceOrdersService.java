@@ -58,4 +58,7 @@ public interface ITraceOrdersService
      * @return 结果
      */
     public int deleteTraceOrdersById(String orderId);
+
+    public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
+
 }

@@ -43,7 +43,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectTraceOrdersVo"/>
         where order_id = #{orderId}
     </select>
-        
+
+    <select id="selectTraceOrdersByUserId" parameterType="String" resultMap="TraceOrdersResult">
+        <include refid="selectTraceOrdersVo"/>
+        where user_id = #{userId}
+    </select>
+
     <insert id="insertTraceOrders" parameterType="TraceOrders">
         insert into trace_orders
         <trim prefix="(" suffix=")" suffixOverrides=",">
