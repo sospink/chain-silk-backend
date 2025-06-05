@@ -58,4 +58,6 @@ public interface TraceOrdersMapper
      * @return 结果
      */
     public int deleteTraceOrdersByIds(String[] orderIds);
+
+    public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
 }

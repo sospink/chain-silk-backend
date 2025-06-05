@@ -100,4 +100,10 @@ public class TraceOrdersController extends BaseController
     {
         return toAjax(traceOrdersService.deleteTraceOrdersByIds(orderIds));
     }
+
+
+    @GetMapping(value = "/{userId}")
+    public AjaxResult selectTraceOrdersByUserId(@PathVariable("userId") Integer userId) {
+        return AjaxResult.success(traceOrdersService.selectTraceOrdersByUserId(userId));
+    }
 }
