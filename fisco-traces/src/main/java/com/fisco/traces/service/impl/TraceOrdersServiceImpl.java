@@ -95,4 +95,9 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
     {
         return traceOrdersMapper.deleteTraceOrdersById(orderId);
     }
+
+    @Override
+    public List<TraceOrders> selectTraceOrdersByUserId(Integer userId) {
+        return traceOrdersMapper.selectTraceOrdersByUserId(userId);
+    }
 }
