@@ -105,6 +105,21 @@ public class SysDeptController extends BaseController
         return AjaxResult.success(deptService.buildDeptTreeSelect(rawMaterialSupplierDepts));
     }
 
+
+    @GetMapping("/processDeptList")
+    public AjaxResult getProcessDeptList(SysDept dept)
+    {
+        List<SysDept> depts = deptService.selectDeptList(dept);
+
+        Integer rawMaterialSupplierId = 123;
+        // 筛选出原料厂商的所有部门
+        List<SysDept> rawMaterialSupplierDepts = depts.stream()
+                .filter(d -> rawMaterialSupplierId.toString().equals(d.getParentId().toString()))
+                .collect(Collectors.toList());
+
+        return AjaxResult.success(deptService.buildDeptTreeSelect(rawMaterialSupplierDepts));
+    }
+
     /**
      * 加载对应角色部门列表树
      */

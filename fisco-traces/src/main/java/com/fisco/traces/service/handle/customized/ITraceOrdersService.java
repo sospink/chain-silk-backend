@@ -61,4 +61,6 @@ public interface ITraceOrdersService
 
     public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
 
+    public List<TraceOrders> selectOrderListBySupplierName();
+
 }

@@ -1,9 +1,17 @@
 package com.fisco.traces.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import com.fisco.common.core.domain.entity.SysDept;
+import com.fisco.common.core.domain.model.LoginUser;
 import com.fisco.common.utils.DateUtils;
+import com.fisco.common.utils.ServletUtils;
 import com.fisco.common.utils.uuid.IdUtils;
+import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.customized.CusOrder;
+import com.fisco.traces.domain.customized.CusProcess;
+import com.fisco.traces.mapper.customized.CusProcessMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.mapper.TraceOrdersMapper;
@@ -21,6 +29,15 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
 {
     @Autowired
     private TraceOrdersMapper traceOrdersMapper;
+
+
+    @Autowired
+    private TokenService tokenService;
+
+
+    @Autowired
+    private CusProcessMapper cusProcessMapper;
+
 
     /**
      * 查询orders
@@ -99,5 +116,24 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
     @Override
     public List<TraceOrders> selectTraceOrdersByUserId(Integer userId) {
         return traceOrdersMapper.selectTraceOrdersByUserId(userId);
+    }
+
+    @Override
+    public List<TraceOrders> selectOrderListBySupplierName() {
+        // 查询当前用户登录的部门名称
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        String deptName = loginUser.getUser().getDept().getDeptName();
+
+        // 根据部门名称查询订单信息列表
+        CusProcess cusProcess = new CusProcess();
+        cusProcess.setSupplier(deptName);
+        List<CusProcess> cusProcessList = cusProcessMapper.selectCusProcessList(cusProcess);
+
+        List<TraceOrders> traceOrdersList = new ArrayList<>();
+        for (CusProcess process : cusProcessList) {
+            TraceOrders traceOrders = traceOrdersMapper.selectTraceOrdersById(process.getOrderId());
+            traceOrdersList.add(traceOrders);
+        }
+        return traceOrdersList;
     }
 }

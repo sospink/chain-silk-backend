@@ -26,6 +26,11 @@ public class ProductController {
         return AjaxResult.success(productService.queryRetailerProductList(deptId));
     }
 
+    @GetMapping("/queryRetailerProductListOptions/{deptId}")
+    public AjaxResult queryRetailerProductListOptions(@PathVariable Integer deptId){
+        return AjaxResult.success(productService.queryRetailerProductListOptions(deptId));
+    }
+
     @GetMapping("/queryOperationByCropsId/{cropsId}")
     public AjaxResult queryOperationByCropsId(@PathVariable String cropsId){
         return AjaxResult.success(productService.queryOperationByCropsId(cropsId));

@@ -12,9 +12,7 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 @Service
 @Log4j2
@@ -67,5 +65,17 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
     @Override
     public List<CopyrightRegistration> queryAllCopyrightRegistration() {
         return copyrightRegistrationMapper.selectAll();
+    }
+
+    @Override
+    public List<HashMap<String, Object>> queryAllCopyrightRegistrationOptions() {
+        List<CopyrightRegistration> copyrightRegistrations = copyrightRegistrationMapper.selectAll();
+        List<HashMap<String, Object>> copyrightListOptions = new ArrayList<>();
+        copyrightRegistrations.forEach(copyrightRegistration -> {
+            HashMap<String, Object> option = new HashMap<>();
+            option.put("idCard", copyrightRegistration.getIdCard());
+            copyrightListOptions.add(option);
+        });
+        return copyrightListOptions;
     }
 }

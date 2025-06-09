@@ -1,6 +1,12 @@
 package com.fisco.traces.service.impl.customized;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import com.fisco.common.core.domain.model.LoginUser;
+import com.fisco.common.utils.ServletUtils;
+import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.TraceOrders;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.mapper.customized.CusProcessMapper;
@@ -18,6 +24,9 @@ public class CusProcessServiceImpl implements ICusProcessService
 {
     @Autowired
     private CusProcessMapper cusProcessMapper;
+
+    @Autowired
+    private TokenService tokenService;
 
     /**
      * 查询工序信息
@@ -89,5 +98,17 @@ public class CusProcessServiceImpl implements ICusProcessService
     public int deleteCusProcessById(String processId)
     {
         return cusProcessMapper.deleteCusProcessById(processId);
+    }
+
+    @Override
+    public List<CusProcess> selectCusProcessListBySupplierName() {
+        LoginUser loginUser = tokenService.getLoginUser(ServletUtils.getRequest());
+        String deptName = loginUser.getUser().getDept().getDeptName();
+
+        // 根据部门名称查询订单信息列表
+        CusProcess cusProcess = new CusProcess();
+        cusProcess.setSupplier(deptName);
+        List<CusProcess> cusProcessList = cusProcessMapper.selectCusProcessList(cusProcess);
+        return cusProcessList;
     }
 }
