@@ -101,6 +101,13 @@ public class CusProcessController extends BaseController
         return toAjax(cusProcessService.deleteCusProcessByIds(processIds));
     }
 
+    @GetMapping("/supplier/list")
+    public TableDataInfo getProcessSupplierList()
+    {
+        startPage();
+        List<CusProcess> list = cusProcessService.selectCusProcessListBySupplierName();
+        return getDataTable(list);
+    }
 
 
 }

@@ -20,6 +20,7 @@ import com.fisco.traces.utils.TraceWebaseHttpUrl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.service.handle.customized.ICusOrderService;
 
@@ -180,6 +181,7 @@ public class CusOrderServiceImpl implements ICusOrderService
         WeavingProcess.setDescription("使用自动织机进行织造");
         WeavingProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
         WeavingProcess.setStartTime(DateUtils.getNowDate());
+        WeavingProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
         WeavingProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(1).getProductionCycle()));
 
 
@@ -207,6 +209,7 @@ public class CusOrderServiceImpl implements ICusOrderService
         PrintProcess.setDescription("按照规格进行染色处理");
         PrintProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
         PrintProcess.setStartTime(DateUtils.getNowDate());
+        PrintProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
         PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
 
 
@@ -232,6 +235,7 @@ public class CusOrderServiceImpl implements ICusOrderService
         SeamProcess.setDescription("面料整理和质量检查");
         SeamProcess.setDuration(supplierProcessVoList.get(3).getProductionCycle().toString() + "天");
         SeamProcess.setStartTime(DateUtils.getNowDate());
+        SeamProcess.setSupplier(supplierProcessVoList.get(3).getSupplierName());
         SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(3).getProductionCycle()));
 
 
@@ -258,6 +262,7 @@ public class CusOrderServiceImpl implements ICusOrderService
         PackageProcess.setDescription("按照标准进行包装");
         PackageProcess.setDuration(supplierProcessVoList.get(4).getProductionCycle().toString() + "天");
         PackageProcess.setStartTime(DateUtils.getNowDate());
+        PackageProcess.setSupplier(supplierProcessVoList.get(4).getSupplierName());
         PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(4).getProductionCycle()));
 
 

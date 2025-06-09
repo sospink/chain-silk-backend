@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusProductMapper">
+    
+    <resultMap type="CusProduct" id="CusProductResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="title"    column="title"    />
+        <result property="price"    column="price"    />
+        <result property="stockNum"    column="stock_num"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="size"    column="size"    />
+        <result property="bigger"    column="bigger"    />
+        <result property="material"    column="material"    />
+        <result property="origin"    column="origin"    />
+        <result property="productionDate"    column="production_date"    />
+        <result property="technology"    column="technology"    />
+        <result property="content1"    column="content1"    />
+        <result property="content2"    column="content2"    />
+        <result property="content3"    column="content3"    />
+        <result property="artistName"    column="artist_name"    />
+        <result property="artistImgUrl"    column="artist_img_url"    />
+        <result property="artistExperienceYears"    column="artist_experience_years"    />
+        <result property="artistTags"    column="artist_tags"    />
+        <result property="productionHours"    column="production_hours"    />
+        <result property="productionProcesses"    column="production_processes"    />
+        <result property="modelUrl"    column="model_url"    />
+        <result property="zhanshiUrl"    column="zhanshi_url"    />
+        <result property="img1Url"    column="img1_url"    />
+        <result property="img2Url"    column="img2_url"    />
+        <result property="img3Url"    column="img3_url"    />
+        <result property="img4Url"    column="img4_url"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="traceId"    column="trace_id"    />
+        <result property="copyrightId"    column="copyright_id"    />
+    </resultMap>
+
+    <sql id="selectCusProductVo">
+        select id, name, title, price, stock_num, product_number, size, bigger, material, origin, production_date, technology, content1, content2, content3, artist_name, artist_img_url, artist_experience_years, artist_tags, production_hours, production_processes, model_url, zhanshi_url, img1_url, img2_url, img3_url, img4_url, create_time, update_time, trace_id, copyright_id from cus_product
+    </sql>
+
+    <select id="selectCusProductList" parameterType="CusProduct" resultMap="CusProductResult">
+        <include refid="selectCusProductVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="price != null "> and price = #{price}</if>
+            <if test="stockNum != null "> and stock_num = #{stockNum}</if>
+            <if test="productNumber != null  and productNumber != ''"> and product_number = #{productNumber}</if>
+            <if test="size != null  and size != ''"> and size = #{size}</if>
+            <if test="bigger != null "> and bigger = #{bigger}</if>
+            <if test="material != null  and material != ''"> and material = #{material}</if>
+            <if test="origin != null  and origin != ''"> and origin = #{origin}</if>
+            <if test="productionDate != null  and productionDate != ''"> and production_date = #{productionDate}</if>
+            <if test="technology != null  and technology != ''"> and technology = #{technology}</if>
+            <if test="content1 != null  and content1 != ''"> and content1 = #{content1}</if>
+            <if test="content2 != null  and content2 != ''"> and content2 = #{content2}</if>
+            <if test="content3 != null  and content3 != ''"> and content3 = #{content3}</if>
+            <if test="artistName != null  and artistName != ''"> and artist_name like concat('%', #{artistName}, '%')</if>
+            <if test="artistImgUrl != null  and artistImgUrl != ''"> and artist_img_url = #{artistImgUrl}</if>
+            <if test="artistExperienceYears != null "> and artist_experience_years = #{artistExperienceYears}</if>
+            <if test="artistTags != null  and artistTags != ''"> and artist_tags = #{artistTags}</if>
+            <if test="productionHours != null "> and production_hours = #{productionHours}</if>
+            <if test="productionProcesses != null  and productionProcesses != ''"> and production_processes = #{productionProcesses}</if>
+            <if test="modelUrl != null  and modelUrl != ''"> and model_url = #{modelUrl}</if>
+            <if test="zhanshiUrl != null  and zhanshiUrl != ''"> and zhanshi_url = #{zhanshiUrl}</if>
+            <if test="img1Url != null  and img1Url != ''"> and img1_url = #{img1Url}</if>
+            <if test="img2Url != null  and img2Url != ''"> and img2_url = #{img2Url}</if>
+            <if test="img3Url != null  and img3Url != ''"> and img3_url = #{img3Url}</if>
+            <if test="img4Url != null  and img4Url != ''"> and img4_url = #{img4Url}</if>
+            <if test="traceId != null  and traceId != ''"> and trace_id = #{traceId}</if>
+            <if test="copyrightId != null  and copyrightId != ''"> and copyright_id = #{copyrightId}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusProductById" parameterType="Integer" resultMap="CusProductResult">
+        <include refid="selectCusProductVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusProduct" parameterType="CusProduct" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_product
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="price != null">price,</if>
+            <if test="stockNum != null">stock_num,</if>
+            <if test="productNumber != null and productNumber != ''">product_number,</if>
+            <if test="size != null">size,</if>
+            <if test="bigger != null">bigger,</if>
+            <if test="material != null">material,</if>
+            <if test="origin != null">origin,</if>
+            <if test="productionDate != null">production_date,</if>
+            <if test="technology != null">technology,</if>
+            <if test="content1 != null">content1,</if>
+            <if test="content2 != null">content2,</if>
+            <if test="content3 != null">content3,</if>
+            <if test="artistName != null">artist_name,</if>
+            <if test="artistImgUrl != null">artist_img_url,</if>
+            <if test="artistExperienceYears != null">artist_experience_years,</if>
+            <if test="artistTags != null">artist_tags,</if>
+            <if test="productionHours != null">production_hours,</if>
+            <if test="productionProcesses != null">production_processes,</if>
+            <if test="modelUrl != null">model_url,</if>
+            <if test="zhanshiUrl != null">zhanshi_url,</if>
+            <if test="img1Url != null">img1_url,</if>
+            <if test="img2Url != null">img2_url,</if>
+            <if test="img3Url != null">img3_url,</if>
+            <if test="img4Url != null">img4_url,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="traceId != null">trace_id,</if>
+            <if test="copyrightId != null">copyright_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="price != null">#{price},</if>
+            <if test="stockNum != null">#{stockNum},</if>
+            <if test="productNumber != null and productNumber != ''">#{productNumber},</if>
+            <if test="size != null">#{size},</if>
+            <if test="bigger != null">#{bigger},</if>
+            <if test="material != null">#{material},</if>
+            <if test="origin != null">#{origin},</if>
+            <if test="productionDate != null">#{productionDate},</if>
+            <if test="technology != null">#{technology},</if>
+            <if test="content1 != null">#{content1},</if>
+            <if test="content2 != null">#{content2},</if>
+            <if test="content3 != null">#{content3},</if>
+            <if test="artistName != null">#{artistName},</if>
+            <if test="artistImgUrl != null">#{artistImgUrl},</if>
+            <if test="artistExperienceYears != null">#{artistExperienceYears},</if>
+            <if test="artistTags != null">#{artistTags},</if>
+            <if test="productionHours != null">#{productionHours},</if>
+            <if test="productionProcesses != null">#{productionProcesses},</if>
+            <if test="modelUrl != null">#{modelUrl},</if>
+            <if test="zhanshiUrl != null">#{zhanshiUrl},</if>
+            <if test="img1Url != null">#{img1Url},</if>
+            <if test="img2Url != null">#{img2Url},</if>
+            <if test="img3Url != null">#{img3Url},</if>
+            <if test="img4Url != null">#{img4Url},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="traceId != null">#{traceId},</if>
+            <if test="copyrightId != null">#{copyrightId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusProduct" parameterType="CusProduct">
+        update cus_product
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stockNum != null">stock_num = #{stockNum},</if>
+            <if test="productNumber != null and productNumber != ''">product_number = #{productNumber},</if>
+            <if test="size != null">size = #{size},</if>
+            <if test="bigger != null">bigger = #{bigger},</if>
+            <if test="material != null">material = #{material},</if>
+            <if test="origin != null">origin = #{origin},</if>
+            <if test="productionDate != null">production_date = #{productionDate},</if>
+            <if test="technology != null">technology = #{technology},</if>
+            <if test="content1 != null">content1 = #{content1},</if>
+            <if test="content2 != null">content2 = #{content2},</if>
+            <if test="content3 != null">content3 = #{content3},</if>
+            <if test="artistName != null">artist_name = #{artistName},</if>
+            <if test="artistImgUrl != null">artist_img_url = #{artistImgUrl},</if>
+            <if test="artistExperienceYears != null">artist_experience_years = #{artistExperienceYears},</if>
+            <if test="artistTags != null">artist_tags = #{artistTags},</if>
+            <if test="productionHours != null">production_hours = #{productionHours},</if>
+            <if test="productionProcesses != null">production_processes = #{productionProcesses},</if>
+            <if test="modelUrl != null">model_url = #{modelUrl},</if>
+            <if test="zhanshiUrl != null">zhanshi_url = #{zhanshiUrl},</if>
+            <if test="img1Url != null">img1_url = #{img1Url},</if>
+            <if test="img2Url != null">img2_url = #{img2Url},</if>
+            <if test="img3Url != null">img3_url = #{img3Url},</if>
+            <if test="img4Url != null">img4_url = #{img4Url},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="traceId != null">trace_id = #{traceId},</if>
+            <if test="copyrightId != null">copyright_id = #{copyrightId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusProductById" parameterType="Integer">
+        delete from cus_product where id = #{id}
+    </delete>
+
+    <delete id="deleteCusProductByIds" parameterType="String">
+        delete from cus_product where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

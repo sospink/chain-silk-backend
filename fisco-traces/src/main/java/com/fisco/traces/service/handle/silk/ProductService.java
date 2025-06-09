@@ -6,7 +6,9 @@ import com.fisco.traces.domain.silk.TraceTask;
 import com.fisco.traces.domain.vo.CropsVo;
 import com.fisco.traces.domain.vo.ProductVo;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 public interface ProductService {
     List<CropsVo> queryCropsList(Integer deptId);
@@ -32,4 +34,6 @@ public interface ProductService {
     List<TraceTask> queryTaskList();
 
     int productOutFactory(String cropsId);
+
+    List<HashMap<String, Object>> queryRetailerProductListOptions(Integer deptId);
 }

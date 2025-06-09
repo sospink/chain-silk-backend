@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -114,6 +116,20 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public int productOutFactory(String cropsId) {
         return traceUserCropsMapper.productOutFactory(cropsId);
+    }
+
+    @Override
+    public List<HashMap<String, Object>> queryRetailerProductListOptions(Integer deptId) {
+        List<CropsVo> cropsVos = traceTransportMapper.queryCropsList(deptId);
+        List<HashMap<String, Object>> productVoList = new ArrayList<>();
+        for (CropsVo cropsVo : cropsVos) {
+            String cropsId = cropsVo.getCropsId();
+            HashMap<String, Object> productVo = new HashMap<>();
+            productVo.put("cropsId", cropsId);
+            productVoList.add(productVo);
+        }
+        return productVoList;
+
     }
 
     private Boolean saveProductInfo2Chain(ProductionInfo productionInfo) {

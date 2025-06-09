@@ -58,4 +58,7 @@ public interface ICusProcessService
      * @return 结果
      */
     public int deleteCusProcessById(String processId);
+
+    public List<CusProcess> selectCusProcessListBySupplierName();
+
 }
