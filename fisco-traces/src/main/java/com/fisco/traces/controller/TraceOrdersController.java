@@ -20,6 +20,8 @@ import com.fisco.traces.service.handle.customized.ITraceOrdersService;
 import com.fisco.common.utils.poi.ExcelUtil;
 import com.fisco.common.core.page.TableDataInfo;
 
+import javax.servlet.http.HttpServletRequest;
+
 /**
  * ordersController
  * 
@@ -102,8 +104,19 @@ public class TraceOrdersController extends BaseController
     }
 
 
-    @GetMapping(value = "/{userId}")
+    @GetMapping(value = "/user/list/{userId}")
     public AjaxResult selectTraceOrdersByUserId(@PathVariable("userId") Integer userId) {
         return AjaxResult.success(traceOrdersService.selectTraceOrdersByUserId(userId));
     }
+
+
+    @GetMapping("/supplier/list")
+    public TableDataInfo selectOrderListBySupplierName()
+    {
+        startPage();
+        List<TraceOrders> traceOrdersList = traceOrdersService.selectOrderListBySupplierName();
+        return getDataTable(traceOrdersList);
+    }
+
+
 }

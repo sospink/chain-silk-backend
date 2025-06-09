@@ -12,10 +12,8 @@ import com.volcengine.service.visual.impl.VisualServiceImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.fisco.common.constant.Constants;
 import com.fisco.common.core.domain.AjaxResult;
@@ -25,7 +23,7 @@ import com.fisco.framework.config.ServerConfig;
 
 /**
  * 通用请求处理
- * 
+ *
  * @author fisco
  */
 @RestController
@@ -39,31 +37,32 @@ public class CommonController
     private ServerConfig serverConfig;
 
 
-    @GetMapping("/test")
-    public String test(){
+    @GetMapping("/text2img")
+    public ResponseEntity<String> generateImage(@RequestParam String prompt) {
         IVisualService visualService = VisualServiceImpl.getInstance();
-        // call below method if you dont set ak and sk in ～/.vcloud/config
         visualService.setAccessKey("AKLTZmVkZjVlYmYwYWUxNDYzODg3YTYxMjU5NGNmMmI0NDI");
         visualService.setSecretKey("WWpOa1ltTXhNVE16Tm1Wa05EWTJNamszTW1KbU5UZGlNamhrTTJKa1l6Yw==");
 
         JSONObject req=new JSONObject();
-        //请求Body(查看接口文档请求参数-请求示例，将请求参数内容复制到此)
         req.put("req_key","jimeng_high_aes_general_v21_L");
-        req.put("prompt","中国传统竹子花纹与牡丹特写，水墨风格，细腻笔触");
+        req.put("prompt",prompt);
         req.put("return_url",true);
 
         try {
             Object response = visualService.cvProcess(req);
-            System.out.println(JSON.toJSONString(response));
-            return JSON.toJSONString(response);
+            // 解析响应获取URL
+            JSONObject jsonResponse = JSON.parseObject(JSON.toJSONString(response));
+            String imageUrl = jsonResponse.getJSONObject("data").getString("image_urls");
+
+            // 直接返回URL字符串
+            return ResponseEntity.ok(imageUrl);
         } catch (Exception e) {
-            e.printStackTrace();
+            return ResponseEntity.badRequest().body("参数错误: " + e.getMessage());
         }
-        return "test";
     }
     /**
      * 通用下载请求
-     * 
+     *
      * @param fileName 文件名称
      * @param delete 是否删除
      */

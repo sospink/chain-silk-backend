@@ -322,6 +322,8 @@
                 <enabled>true</enabled>
             </releases>
         </repository>
+
+        <!-- 如果需要，添加JitPack仓库 -->
     </repositories>
 
     <pluginRepositories>

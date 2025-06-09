@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="CusProcess" id="CusProcessResult">
         <result property="processId"    column="process_id"    />
         <result property="orderId"    column="order_id"    />
+        <result property="supplier"    column="supplier"    />
         <result property="processName"    column="process_name"    />
         <result property="description"    column="description"    />
         <result property="duration"    column="duration"    />
@@ -16,7 +17,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectCusProcessVo">
-        select process_id,order_id, process_name, description, duration, start_time, over_time, contract_address from cus_process
+        select process_id,order_id,supplier, process_name, description, duration, start_time, over_time, contract_address from cus_process
     </sql>
 
     <select id="selectCusProcessList" parameterType="CusProcess" resultMap="CusProcessResult">
@@ -24,6 +25,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>  
             <if test="processName != null  and processName != ''"> and process_name like concat('%', #{processName}, '%')</if>
             <if test="orderId != null  and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="supplier != null  and supplier != ''"> and supplier = #{supplier}</if>
             <if test="description != null  and description != ''"> and description = #{description}</if>
             <if test="duration != null  and duration != ''"> and duration = #{duration}</if>
             <if test="startTime != null "> and start_time = #{startTime}</if>
@@ -42,6 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="processId != null">process_id,</if>
             <if test="orderId != null">order_id,</if>
+            <if test="supplier != null">supplier,</if>
             <if test="processName != null and processName != ''">process_name,</if>
             <if test="description != null">description,</if>
             <if test="duration != null">duration,</if>
@@ -52,6 +55,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="processId != null">#{processId},</if>
             <if test="orderId != null">#{orderId},</if>
+            <if test="supplier != null">#{supplier},</if>
             <if test="processName != null and processName != ''">#{processName},</if>
             <if test="description != null">#{description},</if>
             <if test="duration != null">#{duration},</if>
@@ -67,6 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="processName != null and processName != ''">process_name = #{processName},</if>
             <if test="description != null">description = #{description},</if>
             <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="supplier != null">supplier = #{supplier},</if>
             <if test="duration != null">duration = #{duration},</if>
             <if test="startTime != null">start_time = #{startTime},</if>
             <if test="overTime != null">over_time = #{overTime},</if>

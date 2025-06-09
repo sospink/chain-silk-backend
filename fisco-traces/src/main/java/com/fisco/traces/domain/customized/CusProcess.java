@@ -22,6 +22,9 @@ public class CusProcess extends BaseEntity
     /** 工序唯一标识 */
     private String orderId;
 
+    /** 供应商名称 */
+    private String supplier;
+
     /** 工序名称 */
     @Excel(name = "工序名称")
     private String processName;
@@ -119,11 +122,22 @@ public class CusProcess extends BaseEntity
         return contractAddress;
     }
 
+
+    public void setSupplier(String supplier)
+    {
+        this.supplier = supplier;
+    }
+
+    public String  getSupplier()
+    {
+        return supplier;
+    }
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("processId", getProcessId())
             .append("orderId", getOrderId())
+            .append("supplier", getOrderId())
             .append("processName", getProcessName())
             .append("description", getDescription())
             .append("duration", getDuration())

@@ -40,6 +40,11 @@ public class CopyrightRegistrationController {
     public AjaxResult queryAllCopyrightRegistration(){
         return AjaxResult.success(copyrightRegistrationService.queryAllCopyrightRegistration());
     }
+
+    @GetMapping("/queryAllCopyrightRegistrationOptions")
+    public AjaxResult queryAllCopyrightRegistrationOptions(){
+        return AjaxResult.success(copyrightRegistrationService.queryAllCopyrightRegistrationOptions());
+    }
 //
 //    @GetMapping("/queryBlockTraceByTraceId")
 //    public AjaxResult queryBlockTraceByTraceId(@RequestParam(value="traceId") String traceId,@RequestParam(value="userName") String userName){
