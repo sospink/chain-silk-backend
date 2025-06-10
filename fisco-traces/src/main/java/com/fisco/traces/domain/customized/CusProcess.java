@@ -19,6 +19,7 @@ public class CusProcess extends BaseEntity
 
     /** 工序唯一标识 */
     private String processId;
+
     /** 工序唯一标识 */
     private String orderId;
 
