@@ -42,4 +42,7 @@ public class CusOrderNoticeController extends BaseController
         return AjaxResult.success(cusOrderNoticeService.getNewOrderByDeptName());
     }
 
+    /**
+     *
+     */
 }

@@ -2,6 +2,7 @@ package com.fisco.traces.mapper;
 
 import java.util.List;
 import com.fisco.traces.domain.CusProcessReport;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 加工过程管理Mapper接口
@@ -17,7 +18,7 @@ public interface CusProcessReportMapper
      * @param id 加工过程管理ID
      * @return 加工过程管理
      */
-    public CusProcessReport selectCusProcessReportById(Integer id);
+    public CusProcessReport selectCusProcessReportById(String id);
 
     /**
      * 查询加工过程管理列表
@@ -58,4 +59,7 @@ public interface CusProcessReportMapper
      * @return 结果
      */
     public int deleteCusProcessReportByIds(Integer[] ids);
+
+
+    List<CusProcessReport> selectByOrderIdAndOperator(@Param("orderId") String orderId, @Param("operator") String operator);
 }

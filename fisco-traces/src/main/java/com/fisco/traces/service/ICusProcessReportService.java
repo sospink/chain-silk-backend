@@ -17,7 +17,7 @@ public interface ICusProcessReportService
      * @param id 加工过程管理ID
      * @return 加工过程管理
      */
-    public CusProcessReport selectCusProcessReportById(Integer id);
+    public CusProcessReport selectCusProcessReportById(String id);
 
     /**
      * 查询加工过程管理列表
@@ -58,4 +58,7 @@ public interface ICusProcessReportService
      * @return 结果
      */
     public int deleteCusProcessReportById(Integer id);
+
+    List<CusProcessReport> selectCusProcessReportListByUserAndOrderId(String orderId, String operator);
+
 }

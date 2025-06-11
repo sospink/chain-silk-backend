@@ -1,6 +1,9 @@
 package com.fisco.traces.controller;
 
 import java.util.List;
+
+import com.fisco.common.utils.ServletUtils;
+import com.fisco.framework.web.service.TokenService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,15 +36,27 @@ public class CusProcessReportController extends BaseController
     @Autowired
     private ICusProcessReportService cusProcessReportService;
 
+    @Autowired TokenService tokenService;
+
     /**
      * 查询加工过程管理列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:report:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusProcessReport cusProcessReport)
     {
         startPage();
         List<CusProcessReport> list = cusProcessReportService.selectCusProcessReportList(cusProcessReport);
+        return getDataTable(list);
+    }
+
+
+    @GetMapping("/list/userAndOrderId")
+    public TableDataInfo listByUserAndOrderId(CusProcessReport cusProcessReport)
+    {
+        String operator = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getNickName();
+        startPage();
+        String orderId = cusProcessReport.getOrderId();
+        List<CusProcessReport> list = cusProcessReportService.selectCusProcessReportListByUserAndOrderId(orderId,operator);
         return getDataTable(list);
     }
 
@@ -63,7 +78,7 @@ public class CusProcessReportController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('traces:report:query')")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Integer id)
+    public AjaxResult getInfo(@PathVariable("id") String id)
     {
         return AjaxResult.success(cusProcessReportService.selectCusProcessReportById(id));
     }
@@ -71,11 +86,12 @@ public class CusProcessReportController extends BaseController
     /**
      * 新增加工过程管理
      */
-    @PreAuthorize("@ss.hasPermi('traces:report:add')")
     @Log(title = "加工过程管理", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody CusProcessReport cusProcessReport)
     {
+        String operator = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getNickName();
+        cusProcessReport.setOperator(operator);
         return toAjax(cusProcessReportService.insertCusProcessReport(cusProcessReport));
     }
 
@@ -100,4 +116,10 @@ public class CusProcessReportController extends BaseController
     {
         return toAjax(cusProcessReportService.deleteCusProcessReportByIds(ids));
     }
+
+
+
+
+
+
 }

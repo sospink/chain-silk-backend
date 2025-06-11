@@ -16,7 +16,7 @@ public class CusProcessReport extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 报表ID */
-    private Integer id;
+    private String  id;
 
     /** 订单ID */
     @Excel(name = "订单ID")
@@ -46,12 +46,12 @@ public class CusProcessReport extends BaseEntity
     @Excel(name = "完成时间")
     private String overTime;
 
-    public void setId(Integer id) 
+    public void setId(String id)
     {
         this.id = id;
     }
 
-    public Integer getId() 
+    public String getId()
     {
         return id;
     }

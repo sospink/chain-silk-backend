@@ -58,4 +58,11 @@ public interface CusProcessMapper
      * @return 结果
      */
     public int deleteCusProcessByIds(String[] processIds);
+
+
+    /**
+     * 查询工序信息根据订单ID和工序
+     */
+
+    public CusProcess selectCusProcessByOrderIdAndName(String orderId,String processName);
 }

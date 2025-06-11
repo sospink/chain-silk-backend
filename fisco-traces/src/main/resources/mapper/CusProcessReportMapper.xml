@@ -32,14 +32,25 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
     
-    <select id="selectCusProcessReportById" parameterType="Integer" resultMap="CusProcessReportResult">
+    <select id="selectCusProcessReportById" parameterType="string" resultMap="CusProcessReportResult">
         <include refid="selectCusProcessReportVo"/>
         where id = #{id}
     </select>
+
+    <!-- Query records by order_id and operator -->
+    <select id="selectByOrderIdAndOperator" resultMap="CusProcessReportResult">
+        <include refid="selectCusProcessReportVo"/>
+        WHERE
+            order_id = #{orderId}
+          AND operator = #{operator}
+    </select>
+
+
         
     <insert id="insertCusProcessReport" parameterType="CusProcessReport" useGeneratedKeys="true" keyProperty="id">
         insert into cus_process_report
         <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
             <if test="orderId != null">order_id,</if>
             <if test="operator != null and operator != ''">operator,</if>
             <if test="processName != null and processName != ''">process_name,</if>
@@ -49,6 +60,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="overTime != null">over_time,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
             <if test="orderId != null">#{orderId},</if>
             <if test="operator != null and operator != ''">#{operator},</if>
             <if test="processName != null and processName != ''">#{processName},</if>
