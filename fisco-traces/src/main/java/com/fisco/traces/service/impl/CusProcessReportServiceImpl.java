@@ -1,0 +1,167 @@
+package com.fisco.traces.service.impl;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.alibaba.fastjson.JSONObject;
+import com.fisco.common.core.domain.entity.SysUser;
+import com.fisco.common.utils.DateUtils;
+import com.fisco.common.utils.ServletUtils;
+import com.fisco.common.utils.uuid.IdUtils;
+import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.CusOrderProcess;
+import com.fisco.traces.domain.CusTrans;
+import com.fisco.traces.domain.customized.CusProcess;
+import com.fisco.traces.mapper.CusOrderProcessMapper;
+import com.fisco.traces.mapper.CusTransMapper;
+import com.fisco.traces.mapper.customized.CusProcessMapper;
+import com.fisco.traces.utils.TraceWebaseHttpUrl;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.fisco.traces.mapper.CusProcessReportMapper;
+import com.fisco.traces.domain.CusProcessReport;
+import com.fisco.traces.service.ICusProcessReportService;
+
+/**
+ * 加工过程管理Service业务层处理
+ * 
+ * @author fisco
+ * @date 2025-06-10
+ */
+@Slf4j
+@Service
+public class CusProcessReportServiceImpl implements ICusProcessReportService
+{
+    @Autowired
+    private CusProcessReportMapper cusProcessReportMapper;
+
+    @Autowired
+    private TokenService tokenService;
+
+    @Autowired
+    private CusTransMapper cusTransMapper;
+
+    @Autowired
+    private CusProcessMapper cusProcessMapper;
+
+    /**
+     * 查询加工过程管理
+     * 
+     * @param id 加工过程管理ID
+     * @return 加工过程管理
+     */
+    @Override
+    public CusProcessReport selectCusProcessReportById(String id)
+    {
+        return cusProcessReportMapper.selectCusProcessReportById(id);
+    }
+
+    /**
+     * 查询加工过程管理列表
+     * 
+     * @param cusProcessReport 加工过程管理
+     * @return 加工过程管理
+     */
+    @Override
+    public List<CusProcessReport> selectCusProcessReportList(CusProcessReport cusProcessReport)
+    {
+        return cusProcessReportMapper.selectCusProcessReportList(cusProcessReport);
+    }
+
+    /**
+     * 新增加工过程管理
+     * 
+     * @param cusProcessReport 加工过程管理
+     * @return 结果
+     */
+    @Override
+    public int insertCusProcessReport(CusProcessReport cusProcessReport)
+    {
+        // 生成唯一ID
+        cusProcessReport.setId(IdUtils.randomUUID());
+        int success = cusProcessReportMapper.insertCusProcessReport(cusProcessReport);
+        // 查询当前的用户
+        SysUser user = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        // 获取当前的工序名称
+        String processName = cusProcessReport.getProcessName();
+        String orderId = cusProcessReport.getOrderId();
+
+        // 构造参数
+        ArrayList<Object> params = new ArrayList<>();
+        params.add(orderId);
+        params.add("已完成");
+        params.add(DateUtils.getNowDate().toString());
+        String functionName = "";
+        if (processName.equals("织造")) {
+            functionName = "updateWeavingStatus";
+        } else if (processName.equals("印染")) {
+            functionName = "updatePrintDyeingStatus";
+        } else if (processName.equals("缝制")) {
+            functionName = "updateSeamStatus";
+        } else if (processName.equals("包装")) {
+            functionName = "updatePackagStatus";
+        }  else {
+            log.error("没有该工序");
+        }
+        // 更新区块交易同步到数据库交易记录表中
+        JSONObject transaction = TraceWebaseHttpUrl
+                .writeContract(user.getChainAccount(), functionName, params);
+        if (transaction != null) {
+            String blockHash = transaction.getString("blockHash");
+            Integer blockNumber = transaction.getInteger("blockNumber");
+            CusTrans cusTrans = new CusTrans();
+            // 上报数据的ID作为交易的主键
+            cusTrans.setId(cusProcessReport.getId());
+            cusTrans.setType("工序上报");
+            cusTrans.setTransHash(blockHash);
+            cusTrans.setTransBlock(blockNumber);
+            cusTrans.setTransStatus("已上链");
+            cusTransMapper.insertCusTrans(cusTrans);
+        } else {
+            log.error(functionName + "操作交易失败");
+        }
+        return success;
+    }
+
+    /**
+     * 修改加工过程管理
+     *
+     * @param cusProcessReport 加工过程管理
+     * @return 结果
+     */
+    @Override
+    public int updateCusProcessReport(CusProcessReport cusProcessReport)
+    {
+        return cusProcessReportMapper.updateCusProcessReport(cusProcessReport);
+    }
+
+    /**
+     * 批量删除加工过程管理
+     * 
+     * @param ids 需要删除的加工过程管理ID
+     * @return 结果
+     */
+    @Override
+    public int deleteCusProcessReportByIds(Integer[] ids)
+    {
+        return cusProcessReportMapper.deleteCusProcessReportByIds(ids);
+    }
+
+    /**
+     * 删除加工过程管理信息
+     * 
+     * @param id 加工过程管理ID
+     * @return 结果
+     */
+    @Override
+    public int deleteCusProcessReportById(Integer id)
+    {
+        return cusProcessReportMapper.deleteCusProcessReportById(id);
+    }
+
+    @Override
+    public List<CusProcessReport> selectCusProcessReportListByUserAndOrderId(String orderId, String operator) {
+        return cusProcessReportMapper.selectByOrderIdAndOperator(orderId,operator);
+    }
+}

@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -22,7 +23,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import com.fisco.traces.service.handle.customized.ICusOrderService;
+
+import javax.annotation.PreDestroy;
 
 /**
  * 定制订单Service业务层处理
@@ -66,6 +71,14 @@ public class CusOrderServiceImpl implements ICusOrderService
 
     @Autowired
     private CusProcessMapper cusProcessMapper;
+
+
+    @Autowired
+    private CusOrderNoticeMapper cusOrderNoticeMapper;
+
+    // 创建线程池用于处理订单通知
+    private final ExecutorService orderNoticeExecutor = Executors.newFixedThreadPool(5);
+
     /**
      * 查询定制订单
      * 
@@ -97,198 +110,291 @@ public class CusOrderServiceImpl implements ICusOrderService
      * @return 结果
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public HashMap<String, Object> insertCusOrder(CusOrder cusOrder)
     {
+        try {
+            // 使用CompletableFuture并行处理数据库查询
+            CompletableFuture<CusCraft> craftFuture = CompletableFuture.supplyAsync(() -> 
+                cusCraftMapper.selectCusCraftById(cusOrder.getCraftId()));
+            CompletableFuture<CusPattern> patternFuture = CompletableFuture.supplyAsync(() -> 
+                cusPatternMapper.selectCusPatternById(cusOrder.getPatternId()));
+            CompletableFuture<CusMaterial> materialFuture = CompletableFuture.supplyAsync(() -> 
+                cusMaterialMapper.selectCusMaterialById(cusOrder.getMaterialId()));
+            CompletableFuture<SysUser> userFuture = CompletableFuture.supplyAsync(() -> 
+                sysUserMapper.selectUserById(Long.valueOf(cusOrder.getUserId())));
+            CompletableFuture<List<SupplierProcessVo>> supplierFuture = CompletableFuture.supplyAsync(() -> 
+                orderProcessMapper.selectOptimalSuppliers());
 
-        // 查询工艺
-        CusCraft cusCraft = cusCraftMapper.selectCusCraftById(cusOrder.getCraftId());
-        // 查询图案
-        CusPattern cusPattern = cusPatternMapper.selectCusPatternById(cusOrder.getPatternId());
-        // 查询材质
-        CusMaterial cusMaterial = cusMaterialMapper.selectCusMaterialById(cusOrder.getMaterialId());
+            // 等待所有查询完成
+            CompletableFuture.allOf(craftFuture, patternFuture, materialFuture, userFuture, supplierFuture).join();
 
-        // 生成用户订单
-        TraceOrders traceOrders = new TraceOrders();
-        traceOrders.setColor("绿色");
-        traceOrders.setCraft(cusCraft.getName());
-        traceOrders.setMaterial(cusMaterial.getName());
-        traceOrders.setPattern(cusPattern.getImageUrl());
-        traceOrders.setSize(cusOrder.getCustomLength().toString() + " " + cusOrder.getCustomWidth().toString());
-        traceOrders.setQuantity(1L);
-        traceOrders.setProductPrice(cusOrder.getTotalPrice());
-        traceOrders.setProductName("高档丝绸面料旗袍");
-        traceOrders.setUserId(Long.valueOf(cusOrder.getUserId()));
-        traceOrders.setOrderId(IdUtils.simpleUUID());
-        traceOrders.setCreateTime(DateUtils.getNowDate());
+            CusCraft cusCraft = craftFuture.join();
+            CusPattern cusPattern = patternFuture.join();
+            CusMaterial cusMaterial = materialFuture.join();
+            SysUser sysUser = userFuture.join();
+            List<SupplierProcessVo> supplierProcessVoList = supplierFuture.join();
 
-        // 部署订单合约
-        List funcParams = new ArrayList<>();
-        funcParams.add(traceOrders.getOrderId());
-        funcParams.add(traceOrders.getColor());
-        funcParams.add(traceOrders.getSize());
-        funcParams.add(traceOrders.getProductName());
-        funcParams.add(traceOrders.getMaterial());
-        funcParams.add(traceOrders.getCraft());
-        funcParams.add(traceOrders.getCreateTime());
-        funcParams.add(traceOrders.getProductPrice());
-        funcParams.add(traceOrders.getPattern());
-        funcParams.add(traceOrders.getQuantity());
+            // 生成用户订单
+            TraceOrders traceOrders = new TraceOrders();
+            traceOrders.setColor("绿色");
+            traceOrders.setCraft(cusCraft.getName());
+            traceOrders.setMaterial(cusMaterial.getName());
+            traceOrders.setPattern(cusPattern.getImageUrl());
+            traceOrders.setSize(cusOrder.getCustomLength().toString() + " " + cusOrder.getCustomWidth().toString());
+            traceOrders.setQuantity(1L);
+            traceOrders.setProductPrice(cusOrder.getTotalPrice());
+            traceOrders.setProductName("高档丝绸面料旗袍");
+            traceOrders.setUserId(Long.valueOf(cusOrder.getUserId()));
+            traceOrders.setOrderId(IdUtils.simpleUUID());
+            traceOrders.setCreateTime(DateUtils.getNowDate());
 
-        // 调用合约
-        SysUser sysUser = sysUserMapper.selectUserById(Long.valueOf(cusOrder.getUserId()));
-        JSONObject res = TraceWebaseHttpUrl.writeContract(sysUser.getChainAccount(), "createOrder", funcParams);
-        if (res == null) {
-            log.info("createOrder合约接口创建订单失败，信息上链失败");
+            // 部署订单合约
+            List funcParams = new ArrayList<>();
+            funcParams.add(traceOrders.getOrderId());
+            funcParams.add(traceOrders.getColor());
+            funcParams.add(traceOrders.getSize());
+            funcParams.add(traceOrders.getProductName());
+            funcParams.add(traceOrders.getMaterial());
+            funcParams.add(traceOrders.getCraft());
+            funcParams.add(traceOrders.getCreateTime());
+            funcParams.add(traceOrders.getProductPrice());
+            funcParams.add(traceOrders.getPattern());
+            funcParams.add(traceOrders.getQuantity());
+
+            // 调用合约
+            JSONObject res = TraceWebaseHttpUrl.writeContract(sysUser.getChainAccount(), "createOrder", funcParams);
+            if (res == null) {
+                log.error("createOrder合约接口创建订单失败，信息上链失败");
+                throw new RuntimeException("创建订单合约失败");
+            }
+            List _orderId = new ArrayList<>();
+            _orderId.add(traceOrders.getOrderId());
+            JSONArray contractAddress = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), "queryOrderContractAddress", _orderId);
+            traceOrders.setContractAddress(contractAddress.get(0).toString());
+
+            // 并行处理数据库插入
+            CompletableFuture<Void> traceOrderFuture = CompletableFuture.runAsync(() -> {
+                traceOrdersMapper.insertTraceOrders(traceOrders);
+            });
+
+            CompletableFuture<Void> cusOrderFuture = CompletableFuture.runAsync(() -> {
+                cusOrder.setCreateTime(DateUtils.getNowDate());
+                cusOrderMapper.insertCusOrder(cusOrder);
+            });
+
+            // 处理工序指派
+            CusOrderProcess cusOrderProcess = new CusOrderProcess();
+            cusOrderProcess.setOrderId(traceOrders.getOrderId());
+            cusOrderProcess.setProcessAllocation(JSONObject.toJSONString(supplierProcessVoList));
+            
+            CompletableFuture<Void> orderProcessFuture = CompletableFuture.runAsync(() -> {
+                cusOrderProcessMapper.insertCusOrderProcess(cusOrderProcess);
+            });
+
+            // 并行处理工序创建
+            CompletableFuture<CusProcess> weavingFuture = CompletableFuture.supplyAsync(() -> {
+                List WeavingParams = new ArrayList<>();
+                WeavingParams.add(traceOrders.getOrderId());
+                WeavingParams.add("纺织");
+                WeavingParams.add(cusMaterial.getName());
+                WeavingParams.add("使用自动织机进行织造");
+                WeavingParams.add(traceOrders.getProductName());
+                WeavingParams.add(DateUtils.getNowDate().toString());
+
+                JSONObject WeavingTrans = TraceWebaseHttpUrl
+                        .writeContract(sysUser.getChainAccount(), "createWeaving", WeavingParams);
+                if (WeavingTrans == null) {
+                    log.error("createWeaving接口调用失败，信息上链失败");
+                    throw new RuntimeException("创建纺织工序合约失败");
+                }
+
+                CusProcess WeavingProcess = new CusProcess();
+                WeavingProcess.setProcessId(IdUtils.simpleUUID());
+                WeavingProcess.setOrderId(traceOrders.getOrderId());
+                WeavingProcess.setProcessName("纺织");
+                WeavingProcess.setDescription("使用自动织机进行织造");
+                WeavingProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
+                WeavingProcess.setStartTime(DateUtils.getNowDate());
+                WeavingProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
+                WeavingProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(1).getProductionCycle()));
+                return WeavingProcess;
+            });
+
+            CompletableFuture<CusProcess> printFuture = CompletableFuture.supplyAsync(() -> {
+                List PrintdyeingParams = new ArrayList<>();
+                PrintdyeingParams.add(traceOrders.getOrderId());
+                PrintdyeingParams.add("印染");
+                PrintdyeingParams.add(traceOrders.getColor());
+                PrintdyeingParams.add(cusPattern.getName());
+                PrintdyeingParams.add("按照规格进行染色处理");
+                PrintdyeingParams.add(traceOrders.getProductName());
+                PrintdyeingParams.add(DateUtils.getNowDate().toString());
+
+                JSONObject PrintdyeingTrans = TraceWebaseHttpUrl
+                        .writeContract(sysUser.getChainAccount(), "createPrintdyeing", PrintdyeingParams);
+                if (PrintdyeingTrans == null) {
+                    log.error("createPrintdyeing接口调用失败，信息上链失败");
+                    throw new RuntimeException("创建印染工序合约失败");
+                }
+
+                CusProcess PrintProcess = new CusProcess();
+                PrintProcess.setProcessId(IdUtils.simpleUUID());
+                PrintProcess.setOrderId(traceOrders.getOrderId());
+                PrintProcess.setProcessName("印染");
+                PrintProcess.setDescription("按照规格进行染色处理");
+                PrintProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
+                PrintProcess.setStartTime(DateUtils.getNowDate());
+                PrintProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
+                PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
+                return PrintProcess;
+            });
+
+            CompletableFuture<CusProcess> seamFuture = CompletableFuture.supplyAsync(() -> {
+                List SeamParams = new ArrayList<>();
+                SeamParams.add(traceOrders.getOrderId());
+                SeamParams.add("缝制");
+                SeamParams.add(traceOrders.getSize());
+                SeamParams.add("面料整理和质量检查");
+                SeamParams.add(traceOrders.getProductName());
+                SeamParams.add(DateUtils.getNowDate().toString());
+
+                JSONObject SeamTrans = TraceWebaseHttpUrl
+                        .writeContract(sysUser.getChainAccount(), "createSeam", SeamParams);
+                if (SeamTrans == null) {
+                    log.error("createSeam接口调用失败，信息上链失败");
+                    throw new RuntimeException("创建缝制工序合约失败");
+                }
+
+                CusProcess SeamProcess = new CusProcess();
+                SeamProcess.setProcessId(IdUtils.simpleUUID());
+                SeamProcess.setOrderId(traceOrders.getOrderId());
+                SeamProcess.setProcessName("缝制");
+                SeamProcess.setDescription("面料整理和质量检查");
+                SeamProcess.setDuration(supplierProcessVoList.get(3).getProductionCycle().toString() + "天");
+                SeamProcess.setStartTime(DateUtils.getNowDate());
+                SeamProcess.setSupplier(supplierProcessVoList.get(3).getSupplierName());
+                SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(3).getProductionCycle()));
+                return SeamProcess;
+            });
+
+            CompletableFuture<CusProcess> packageFuture = CompletableFuture.supplyAsync(() -> {
+                List PackageParams = new ArrayList<>();
+                PackageParams.add(traceOrders.getOrderId());
+                PackageParams.add("包装");
+                PackageParams.add("瓦楞纸箱");
+                PackageParams.add(IdUtils.randomUUID());
+                PackageParams.add("按照标准进行包装");
+                PackageParams.add(traceOrders.getProductName());
+                PackageParams.add(DateUtils.getNowDate().toString());
+
+                JSONObject PackageTrans = TraceWebaseHttpUrl
+                        .writeContract(sysUser.getChainAccount(), "createPackag", PackageParams);
+                if (PackageTrans == null) {
+                    log.error("createPackag接口调用失败，信息上链失败");
+                    throw new RuntimeException("创建包装工序合约失败");
+                }
+
+                CusProcess PackageProcess = new CusProcess();
+                PackageProcess.setProcessId(IdUtils.simpleUUID());
+                PackageProcess.setOrderId(traceOrders.getOrderId());
+                PackageProcess.setProcessName("包装");
+                PackageProcess.setDescription("按照标准进行包装");
+                PackageProcess.setDuration(supplierProcessVoList.get(4).getProductionCycle().toString() + "天");
+                PackageProcess.setStartTime(DateUtils.getNowDate());
+                PackageProcess.setSupplier(supplierProcessVoList.get(4).getSupplierName());
+                PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(4).getProductionCycle()));
+                return PackageProcess;
+            });
+
+            // 等待所有工序创建完成
+            CompletableFuture.allOf(weavingFuture, printFuture, seamFuture, packageFuture).join();
+
+            CusProcess WeavingProcess = weavingFuture.join();
+            CusProcess PrintProcess = printFuture.join();
+            CusProcess SeamProcess = seamFuture.join();
+            CusProcess PackageProcess = packageFuture.join();
+
+            // 获取合约地址
+            List queryParams = new ArrayList<>();
+            queryParams.add(traceOrders.getOrderId());
+            JSONArray processAddressList = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), "getProcessAddress", queryParams);
+            WeavingProcess.setContractAddress(processAddressList.get(0).toString());
+            PrintProcess.setContractAddress(processAddressList.get(1).toString());
+            SeamProcess.setContractAddress(processAddressList.get(2).toString());
+            PackageProcess.setContractAddress(processAddressList.get(3).toString());
+
+            // 并行处理工序插入
+            CompletableFuture<Void> processInsertFuture = CompletableFuture.runAsync(() -> {
+                cusProcessMapper.insertCusProcess(WeavingProcess);
+                cusProcessMapper.insertCusProcess(PrintProcess);
+                cusProcessMapper.insertCusProcess(SeamProcess);
+                cusProcessMapper.insertCusProcess(PackageProcess);
+            });
+
+            // 处理订单通知 - 异步执行
+            List<CusProcess> processes = Arrays.asList(WeavingProcess, PrintProcess, SeamProcess, PackageProcess);
+            handleOrderNotices(processes);
+
+            // 等待所有操作完成（不包括订单通知）
+            CompletableFuture.allOf(traceOrderFuture, cusOrderFuture, orderProcessFuture, processInsertFuture).join();
+
+            HashMap<String, Object> result = new HashMap<>();
+            result.put("TraceOrder", traceOrders);
+            result.put("SupplierProcessVoList", supplierProcessVoList);
+            result.put("WeavingProcess", WeavingProcess);
+            result.put("PrintProcess", PrintProcess);
+            result.put("SeamProcess", SeamProcess);
+            result.put("PackageProcess", PackageProcess);
+            return result;
+        } catch (Exception e) {
+            log.error("创建定制订单失败", e);
+            TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+            throw new RuntimeException("创建定制订单失败: " + e.getMessage());
         }
-        List _orderId = new ArrayList<>();
-        _orderId.add(traceOrders.getOrderId());
-        JSONArray contractAddress = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), "queryOrderContractAddress", _orderId);
-        traceOrders.setContractAddress(contractAddress.get(0).toString());
+    }
 
-        traceOrdersMapper.insertTraceOrders(traceOrders);
-        cusOrder.setCreateTime(DateUtils.getNowDate());
-        cusOrderMapper.insertCusOrder(cusOrder);
+    /**
+     * 处理订单通知
+     * @param process 工序信息
+     */
+    private void handleOrderNotice(CusProcess process) {
+        try {
+            CusOrderNotice existingOrder = cusOrderNoticeMapper.getNewOrderByDeptName(process.getSupplier());
+            CusOrderNotice orderNotice = new CusOrderNotice();
+            orderNotice.setDept(process.getSupplier());
+            orderNotice.setOrderNumber(process.getOrderId());
+            orderNotice.setOrderTime(DateUtils.getNowDate());
+            
+            if (existingOrder == null) {
+                orderNotice.setOrderCount(1);
+                cusOrderNoticeMapper.insertCusOrderNotice(orderNotice);
+            } else {
+                Integer orderCount = existingOrder.getOrderCount() == null ? 0 : existingOrder.getOrderCount();
+                existingOrder.setOrderCount(orderCount + 1);
+                existingOrder.setOrderNumber(process.getOrderId());
+                existingOrder.setOrderTime(DateUtils.getNowDate());
+                cusOrderNoticeMapper.updateCusOrderNotice(existingOrder);
+            }
 
-
-        // 查询当前的五个工序指派
-        List<SupplierProcessVo> supplierProcessVoList = orderProcessMapper.selectOptimalSuppliers();
-        CusOrderProcess cusOrderProcess = new CusOrderProcess();
-        cusOrderProcess.setOrderId(traceOrders.getOrderId());
-        cusOrderProcess.setProcessAllocation(JSONObject.toJSONString(supplierProcessVoList));
-        cusOrderProcessMapper.insertCusOrderProcess(cusOrderProcess);
-
-        // 添加当前的订单和对应的五个工序指派
-        // 纺织
-        List WeavingParams = new ArrayList<>();
-        WeavingParams.add(traceOrders.getOrderId());
-        WeavingParams.add("纺织");
-        WeavingParams.add(cusMaterial.getName());
-        WeavingParams.add("使用自动织机进行织造");
-        WeavingParams.add(traceOrders.getProductName());
-        WeavingParams.add(DateUtils.getNowDate().toString());
-
-
-        JSONObject WeavingTrans = TraceWebaseHttpUrl
-                .writeContract(sysUser.getChainAccount(), "createWeaving", WeavingParams);
-        if (WeavingTrans == null) {
-            log.info("createWeaving接口调用失败，信息上链失败");
+            log.info("处理订单通知成功 - 工序: {}, 订单号: {}", process.getProcessName(), process.getOrderId());
+        } catch (Exception e) {
+            log.error("处理订单通知失败 - 工序: {}, 订单号: {}", process.getProcessName(), process.getOrderId(), e);
         }
+    }
 
-        CusProcess WeavingProcess = new CusProcess();
-        WeavingProcess.setProcessId(IdUtils.simpleUUID());
-        WeavingProcess.setOrderId(traceOrders.getOrderId());
-        WeavingProcess.setProcessName("纺织");
-        WeavingProcess.setDescription("使用自动织机进行织造");
-        WeavingProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
-        WeavingProcess.setStartTime(DateUtils.getNowDate());
-        WeavingProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
-        WeavingProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(1).getProductionCycle()));
-
-
-        // 印染
-        List PrintdyeingParams = new ArrayList<>();
-        PrintdyeingParams.add(traceOrders.getOrderId());
-        PrintdyeingParams.add("印染");
-        PrintdyeingParams.add(traceOrders.getColor());
-        PrintdyeingParams.add(cusPattern.getName());
-        PrintdyeingParams.add("按照规格进行染色处理");
-        PrintdyeingParams.add(traceOrders.getProductName());
-        PrintdyeingParams.add(DateUtils.getNowDate().toString());
-
-
-        JSONObject PrintdyeingTrans = TraceWebaseHttpUrl
-                .writeContract(sysUser.getChainAccount(), "createPrintdyeing", PrintdyeingParams);
-        if (PrintdyeingTrans == null) {
-            log.info("createPrintdyeing接口调用失败，信息上链失败");
-        }
-
-        CusProcess PrintProcess = new CusProcess();
-        PrintProcess.setProcessId(IdUtils.simpleUUID());
-        PrintProcess.setOrderId(traceOrders.getOrderId());
-        PrintProcess.setProcessName("印染");
-        PrintProcess.setDescription("按照规格进行染色处理");
-        PrintProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
-        PrintProcess.setStartTime(DateUtils.getNowDate());
-        PrintProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
-        PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
-
-
-        // 缝制
-        List SeamParams = new ArrayList<>();
-        SeamParams.add(traceOrders.getOrderId());
-        SeamParams.add("缝制");
-        SeamParams.add(traceOrders.getSize());
-        SeamParams.add("面料整理和质量检查");
-        SeamParams.add(traceOrders.getProductName());
-        SeamParams.add(DateUtils.getNowDate().toString());
-
-        JSONObject SeamTrans = TraceWebaseHttpUrl
-                .writeContract(sysUser.getChainAccount(), "createSeam", SeamParams);
-        if (SeamTrans == null) {
-            log.info("createSeam接口调用失败，信息上链失败");
-        }
-
-        CusProcess SeamProcess = new CusProcess();
-        SeamProcess.setProcessId(IdUtils.simpleUUID());
-        SeamProcess.setOrderId(traceOrders.getOrderId());
-        SeamProcess.setProcessName("缝制");
-        SeamProcess.setDescription("面料整理和质量检查");
-        SeamProcess.setDuration(supplierProcessVoList.get(3).getProductionCycle().toString() + "天");
-        SeamProcess.setStartTime(DateUtils.getNowDate());
-        SeamProcess.setSupplier(supplierProcessVoList.get(3).getSupplierName());
-        SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(3).getProductionCycle()));
-
-
-        // 包装
-        List PackageParams = new ArrayList<>();
-        PackageParams.add(traceOrders.getOrderId());
-        PackageParams.add("包装");
-        PackageParams.add("瓦楞纸箱");
-        PackageParams.add(IdUtils.randomUUID());
-        PackageParams.add("按照标准进行包装");
-        PackageParams.add(traceOrders.getProductName());
-        PackageParams.add(DateUtils.getNowDate().toString());
-
-        JSONObject PackageTrans = TraceWebaseHttpUrl
-                .writeContract(sysUser.getChainAccount(), "createPackag", PackageParams);
-        if (PackageTrans == null) {
-            log.info("createPackag接口调用失败，信息上链失败");
-        }
-
-        CusProcess PackageProcess = new CusProcess();
-        PackageProcess.setProcessId(IdUtils.simpleUUID());
-        PackageProcess.setOrderId(traceOrders.getOrderId());
-        PackageProcess.setProcessName("包装");
-        PackageProcess.setDescription("按照标准进行包装");
-        PackageProcess.setDuration(supplierProcessVoList.get(4).getProductionCycle().toString() + "天");
-        PackageProcess.setStartTime(DateUtils.getNowDate());
-        PackageProcess.setSupplier(supplierProcessVoList.get(4).getSupplierName());
-        PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(4).getProductionCycle()));
-
-
-        // 获取合约地址
-        List queryParams = new ArrayList<>();
-        queryParams.add(traceOrders.getOrderId());
-        JSONArray processAddressList = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), "getProcessAddress", queryParams);
-        WeavingProcess.setContractAddress(processAddressList.get(0).toString());
-        PrintProcess.setContractAddress(processAddressList.get(1).toString());
-        SeamProcess.setContractAddress(processAddressList.get(2).toString());
-        PackageProcess.setContractAddress(processAddressList.get(3).toString());
-
-        cusProcessMapper.insertCusProcess(WeavingProcess);
-        cusProcessMapper.insertCusProcess(PrintProcess);
-        cusProcessMapper.insertCusProcess(SeamProcess);
-        cusProcessMapper.insertCusProcess(PackageProcess);
-
-
-        HashMap<String, Object> result = new HashMap<>();
-        result.put("TraceOrder",traceOrders);
-        result.put("SupplierProcessVoList",supplierProcessVoList);
-        result.put("WeavingProcess",WeavingProcess);
-        result.put("PrintProcess",PrintProcess);
-        result.put("SeamProcess",SeamProcess);
-        result.put("PackageProcess",PackageProcess);
-        return result;
+    /**
+     * 批量处理订单通知
+     * @param processes 工序列表
+     */
+    private void handleOrderNotices(List<CusProcess> processes) {
+        CompletableFuture.runAsync(() -> {
+            try {
+                processes.forEach(this::handleOrderNotice);
+            } catch (Exception e) {
+                log.error("批量处理订单通知失败", e);
+            }
+        }, orderNoticeExecutor);
     }
 
     /**
@@ -339,6 +445,22 @@ public class CusOrderServiceImpl implements ICusOrderService
     public List<SupplierProcessVo> selectOrderProcessList(String orderId) {
         List<SupplierProcessVo> supplierProcessVos = orderProcessMapper.selectOptimalSuppliers();
         return supplierProcessVos;
+    }
+
+    /**
+     * 在服务销毁时关闭线程池
+     */
+    @PreDestroy
+    public void destroy() {
+        orderNoticeExecutor.shutdown();
+        try {
+            if (!orderNoticeExecutor.awaitTermination(60, TimeUnit.SECONDS)) {
+                orderNoticeExecutor.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            orderNoticeExecutor.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
     }
 
 }

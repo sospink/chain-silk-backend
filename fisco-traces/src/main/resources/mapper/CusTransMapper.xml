@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusTransMapper">
+    
+    <resultMap type="CusTrans" id="CusTransResult">
+        <result property="id"    column="id"    />
+        <result property="type"    column="type"    />
+        <result property="transHash"    column="trans_hash"    />
+        <result property="transBlock"    column="trans_block"    />
+        <result property="transStatus"    column="trans_status"    />
+    </resultMap>
+
+    <sql id="selectCusTransVo">
+        select id, type, trans_hash, trans_block, trans_status from cus_trans
+    </sql>
+
+    <select id="selectCusTransList" parameterType="CusTrans" resultMap="CusTransResult">
+        <include refid="selectCusTransVo"/>
+        <where>  
+            <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="transHash != null  and transHash != ''"> and trans_hash = #{transHash}</if>
+            <if test="transBlock != null "> and trans_block = #{transBlock}</if>
+            <if test="transStatus != null  and transStatus != ''"> and trans_status = #{transStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusTransById" parameterType="String" resultMap="CusTransResult">
+        <include refid="selectCusTransVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusTrans" parameterType="CusTrans">
+        insert into cus_trans
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="type != null">type,</if>
+            <if test="transHash != null">trans_hash,</if>
+            <if test="transBlock != null">trans_block,</if>
+            <if test="transStatus != null">trans_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="type != null">#{type},</if>
+            <if test="transHash != null">#{transHash},</if>
+            <if test="transBlock != null">#{transBlock},</if>
+            <if test="transStatus != null">#{transStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusTrans" parameterType="CusTrans">
+        update cus_trans
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="type != null">type = #{type},</if>
+            <if test="transHash != null">trans_hash = #{transHash},</if>
+            <if test="transBlock != null">trans_block = #{transBlock},</if>
+            <if test="transStatus != null">trans_status = #{transStatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusTransById" parameterType="String">
+        delete from cus_trans where id = #{id}
+    </delete>
+
+    <delete id="deleteCusTransByIds" parameterType="String">
+        delete from cus_trans where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

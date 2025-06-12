@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusOrderNoticeMapper">
+    
+    <resultMap type="CusOrderNotice" id="CusOrderNoticeResult">
+        <result property="id"    column="id"    />
+        <result property="dept"    column="dept"    />
+        <result property="orderCount"    column="order_count"    />
+        <result property="orderNumber"    column="order_number"    />
+        <result property="orderTime"    column="order_time"    />
+    </resultMap>
+
+    <sql id="selectCusOrderNoticeVo">
+        select id, dept, order_count, order_number, order_time from cus_order_notice
+    </sql>
+
+    <select id="selectCusOrderNoticeList" parameterType="CusOrderNotice" resultMap="CusOrderNoticeResult">
+        <include refid="selectCusOrderNoticeVo"/>
+        <where>  
+            <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
+            <if test="orderCount != null "> and order_count = #{orderCount}</if>
+            <if test="orderNumber != null "> and order_number = #{orderNumber}</if>
+            <if test="orderTime != null "> and order_time = #{orderTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusOrderNoticeById" parameterType="Integer" resultMap="CusOrderNoticeResult">
+        <include refid="selectCusOrderNoticeVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusOrderNotice" parameterType="CusOrderNotice" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_order_notice
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dept != null and dept != ''">dept,</if>
+            <if test="orderCount != null">order_count,</if>
+            <if test="orderNumber != null">order_number,</if>
+            <if test="orderTime != null">order_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dept != null and dept != ''">#{dept},</if>
+            <if test="orderCount != null">#{orderCount},</if>
+            <if test="orderNumber != null">#{orderNumber},</if>
+            <if test="orderTime != null">#{orderTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusOrderNotice" parameterType="CusOrderNotice">
+        update cus_order_notice
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dept != null and dept != ''">dept = #{dept},</if>
+            <if test="orderCount != null">order_count = #{orderCount},</if>
+            <if test="orderNumber != null">order_number = #{orderNumber},</if>
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusOrderNoticeById" parameterType="Integer">
+        delete from cus_order_notice where id = #{id}
+    </delete>
+
+    <delete id="deleteCusOrderNoticeByIds" parameterType="String">
+        delete from cus_order_notice where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <select id="getNewOrderByDeptName" parameterType="String" resultMap="CusOrderNoticeResult">
+        <include refid="selectCusOrderNoticeVo"/>
+        where dept = #{dept}
+    </select>
+    
+</mapper>

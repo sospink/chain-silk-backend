@@ -38,7 +38,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectCusProcessVo"/>
         where process_id = #{processId}
     </select>
-        
+
+
+    <select id="selectCusProcessByOrderIdAndName" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        where order_id = #{orderId} AND process_name = #{processName}
+    </select>
+
     <insert id="insertCusProcess" parameterType="CusProcess">
         insert into cus_process
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -90,5 +96,5 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{processId}
         </foreach>
     </delete>
-    
+
 </mapper>
