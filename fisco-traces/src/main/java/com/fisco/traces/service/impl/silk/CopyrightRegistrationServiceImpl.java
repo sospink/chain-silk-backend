@@ -2,14 +2,19 @@ package com.fisco.traces.service.impl.silk;
 
 
 import com.alibaba.fastjson.JSONObject;
+import com.fisco.traces.domain.CopyrightDetail;
 import com.fisco.traces.domain.silk.CopyrightRegistration;
+import com.fisco.traces.domain.vo.CopyrightVo;
+import com.fisco.traces.mapper.CopyrightDetailMapper;
 import com.fisco.traces.mapper.silk.CopyrightRegistrationMapper;
 import com.fisco.traces.service.handle.silk.CopyrightRegistrationService;
 import com.fisco.traces.utils.CopyrightRegistrationWebaseUrl;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
@@ -19,11 +24,33 @@ import java.util.*;
 public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationService {
     @Resource
     CopyrightRegistrationMapper copyrightRegistrationMapper;
+
+    @Autowired
+    private CopyrightDetailMapper copyrightDetailMapper;
     @Override
-    public Boolean createCopyrightRegistration(CopyrightRegistration copyrightRegistration) {
+    public Boolean createCopyrightRegistration(CopyrightVo copyrightVo) {
+        CopyrightRegistration copyrightRegistration = new CopyrightRegistration();
+        copyrightRegistration.setCopyrightWorkName(copyrightVo.getWorkName());
+        copyrightRegistration.setOwner(copyrightVo.getName());
+        copyrightRegistration.setIdCard(copyrightVo.getIdCard());
+        copyrightRegistration.setPhone(copyrightVo.getPhone());
+        copyrightRegistration.setCopyrightWork(copyrightVo.getAddress());
         copyrightRegistration.setCreateTime(String.valueOf(System.currentTimeMillis()));
         copyrightRegistration.setStatus("0");
+
+        CopyrightDetail copyrightDetail = new CopyrightDetail();
+        copyrightDetail.setAddress(copyrightVo.getAddress());
+        copyrightDetail.setEmail(copyrightVo.getEmail());
+        copyrightDetail.setIdCard(copyrightVo.getIdCard());
+        copyrightDetail.setWorkDesc(copyrightVo.getWorkDesc());
+        try {
+            copyrightDetail.setWorkFile(copyrightVo.getWorkFile().getBytes());
+        } catch (IOException e) {
+            throw new RuntimeException("读取艺术家上传的文件失败",e);
+        }
+
         copyrightRegistrationMapper.insert(copyrightRegistration);
+        copyrightDetailMapper.insertCopyrightDetail(copyrightDetail);
         return true;
     }
 

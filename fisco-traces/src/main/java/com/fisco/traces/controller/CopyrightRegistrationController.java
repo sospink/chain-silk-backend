@@ -3,6 +3,7 @@ package com.fisco.traces.controller;
 import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.domain.silk.CopyrightRegistration;
 
+import com.fisco.traces.domain.vo.CopyrightVo;
 import com.fisco.traces.service.handle.silk.CopyrightRegistrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -27,8 +28,9 @@ public class CopyrightRegistrationController {
     }
 
     @PostMapping("/createCopyrightRegistration")
-    public AjaxResult createCopyrightRegistration(@RequestBody CopyrightRegistration copyrightRegistration){
-        Boolean result = copyrightRegistrationService.createCopyrightRegistration(copyrightRegistration);
+    public AjaxResult createCopyrightRegistration(@ModelAttribute CopyrightVo copyrightVo){
+        System.out.println(copyrightVo);
+        Boolean result = copyrightRegistrationService.createCopyrightRegistration(copyrightVo);
         if (result) {
             return AjaxResult.success(true);
         } else {

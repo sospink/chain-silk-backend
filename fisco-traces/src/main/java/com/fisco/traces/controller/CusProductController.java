@@ -36,7 +36,6 @@ public class CusProductController extends BaseController
     /**
      * 查询商品信息列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:goods:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusProduct cusProduct)
     {

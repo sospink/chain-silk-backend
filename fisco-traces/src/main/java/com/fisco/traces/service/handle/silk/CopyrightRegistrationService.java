@@ -1,6 +1,7 @@
 package com.fisco.traces.service.handle.silk;
 
 import com.fisco.traces.domain.silk.CopyrightRegistration;
+import com.fisco.traces.domain.vo.CopyrightVo;
 
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
@@ -9,7 +10,7 @@ import java.util.Objects;
 
 public interface CopyrightRegistrationService {
 
-    Boolean createCopyrightRegistration(CopyrightRegistration copyrightRegistration);
+    Boolean createCopyrightRegistration(CopyrightVo copyrightVo);
 
     Boolean updateCopyrightRegistrationStatus(CopyrightRegistration copyrightRegistration) throws NoSuchAlgorithmException;
 
