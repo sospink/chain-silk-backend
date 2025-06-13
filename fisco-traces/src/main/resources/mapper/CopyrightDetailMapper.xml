@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CopyrightDetailMapper">
+    
+    <resultMap type="CopyrightDetail" id="CopyrightDetailResult">
+        <result property="id"    column="id"    />
+        <result property="idCard"    column="id_card"    />
+        <result property="email"    column="email"    />
+        <result property="address"    column="address"    />
+        <result property="workDesc"    column="work_desc"    />
+        <result property="workFile"    column="work_file"    />
+    </resultMap>
+
+    <sql id="selectCopyrightDetailVo">
+        select id, id_card, email, address, work_desc, work_file from copyright_detail
+    </sql>
+
+    <select id="selectCopyrightDetailList" parameterType="CopyrightDetail" resultMap="CopyrightDetailResult">
+        <include refid="selectCopyrightDetailVo"/>
+        <where>  
+            <if test="idCard != null  and idCard != ''"> and id_card = #{idCard}</if>
+            <if test="email != null  and email != ''"> and email = #{email}</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="workDesc != null  and workDesc != ''"> and work_desc = #{workDesc}</if>
+            <if test="workFile != null  and workFile != ''"> and work_file = #{workFile}</if>
+        </where>
+    </select>
+    
+    <select id="selectCopyrightDetailById" parameterType="Integer" resultMap="CopyrightDetailResult">
+        <include refid="selectCopyrightDetailVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCopyrightDetail" parameterType="CopyrightDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into copyright_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="idCard != null and idCard != ''">id_card,</if>
+            <if test="email != null">email,</if>
+            <if test="address != null">address,</if>
+            <if test="workDesc != null">work_desc,</if>
+            <if test="workFile != null">work_file,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="idCard != null and idCard != ''">#{idCard},</if>
+            <if test="email != null">#{email},</if>
+            <if test="address != null">#{address},</if>
+            <if test="workDesc != null">#{workDesc},</if>
+            <if test="workFile != null">#{workFile},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCopyrightDetail" parameterType="CopyrightDetail">
+        update copyright_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="idCard != null and idCard != ''">id_card = #{idCard},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="workDesc != null">work_desc = #{workDesc},</if>
+            <if test="workFile != null">work_file = #{workFile},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCopyrightDetailById" parameterType="Integer">
+        delete from copyright_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteCopyrightDetailByIds" parameterType="String">
+        delete from copyright_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+</mapper>

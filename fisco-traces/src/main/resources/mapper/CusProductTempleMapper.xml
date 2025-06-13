@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusProductTempleMapper">
+    
+    <resultMap type="CusProductTemple" id="CusProductTempleResult">
+        <result property="id"    column="id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="styles"    column="styles"    />
+        <result property="color"    column="color"    />
+        <result property="size"    column="size"    />
+        <result property="inventory"    column="inventory"    />
+    </resultMap>
+
+    <sql id="selectCusProductTempleVo">
+        select id, product_id, styles, color, size, inventory from cus_product_temple
+    </sql>
+
+    <select id="selectCusProductTempleList" parameterType="CusProductTemple" resultMap="CusProductTempleResult">
+        <include refid="selectCusProductTempleVo"/>
+        <where>  
+            <if test="productId != null  and productId != ''"> and product_id = #{productId}</if>
+            <if test="styles != null  and styles != ''"> and styles = #{styles}</if>
+            <if test="color != null  and color != ''"> and color = #{color}</if>
+            <if test="size != null  and size != ''"> and size = #{size}</if>
+            <if test="inventory != null "> and inventory = #{inventory}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusProductTempleById" parameterType="Integer" resultMap="CusProductTempleResult">
+        <include refid="selectCusProductTempleVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusProductTemple" parameterType="CusProductTemple" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_product_temple
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productId != null and productId != ''">product_id,</if>
+            <if test="styles != null">styles,</if>
+            <if test="color != null">color,</if>
+            <if test="size != null">size,</if>
+            <if test="inventory != null">inventory,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productId != null and productId != ''">#{productId},</if>
+            <if test="styles != null">#{styles},</if>
+            <if test="color != null">#{color},</if>
+            <if test="size != null">#{size},</if>
+            <if test="inventory != null">#{inventory},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusProductTemple" parameterType="CusProductTemple">
+        update cus_product_temple
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productId != null and productId != ''">product_id = #{productId},</if>
+            <if test="styles != null">styles = #{styles},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="size != null">size = #{size},</if>
+            <if test="inventory != null">inventory = #{inventory},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusProductTempleById" parameterType="Integer">
+        delete from cus_product_temple where id = #{id}
+    </delete>
+
+    <delete id="deleteCusProductTempleByIds" parameterType="String">
+        delete from cus_product_temple where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectTempleDetailByProductId" parameterType="string" resultMap="CusProductTempleResult">
+        <include refid="selectCusProductTempleVo"/>
+        where product_id = #{productId}
+    </select>
+
+</mapper>
