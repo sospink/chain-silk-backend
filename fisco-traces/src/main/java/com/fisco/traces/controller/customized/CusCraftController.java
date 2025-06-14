@@ -36,7 +36,6 @@ public class CusCraftController extends BaseController
     /**
      * 查询工艺列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:craft:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusCraft cusCraft)
     {
@@ -61,7 +60,6 @@ public class CusCraftController extends BaseController
     /**
      * 获取工艺详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:craft:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {

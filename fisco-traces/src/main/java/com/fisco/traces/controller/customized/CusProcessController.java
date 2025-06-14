@@ -36,7 +36,6 @@ public class CusProcessController extends BaseController
     /**
      * 查询工序信息列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:process:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusProcess cusProcess)
     {
@@ -61,7 +60,6 @@ public class CusProcessController extends BaseController
     /**
      * 获取工序信息详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:process:query')")
     @GetMapping(value = "/{processId}")
     public AjaxResult getInfo(@PathVariable("processId") String processId)
     {

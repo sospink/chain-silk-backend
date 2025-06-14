@@ -36,7 +36,6 @@ public class CusSizeSpecController extends BaseController
     /**
      * 查询尺寸管理列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:spec:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusSizeSpec cusSizeSpec)
     {
@@ -61,7 +60,6 @@ public class CusSizeSpecController extends BaseController
     /**
      * 获取尺寸管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:spec:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {
