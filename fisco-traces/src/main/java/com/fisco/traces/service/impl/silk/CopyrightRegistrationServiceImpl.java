@@ -12,6 +12,8 @@ import com.fisco.traces.utils.CopyrightRegistrationWebaseUrl;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 import java.io.IOException;
@@ -27,7 +29,9 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
 
     @Autowired
     private CopyrightDetailMapper copyrightDetailMapper;
+
     @Override
+    @Transactional(rollbackFor = RuntimeException.class)
     public Boolean createCopyrightRegistration(CopyrightVo copyrightVo) {
         CopyrightRegistration copyrightRegistration = new CopyrightRegistration();
         copyrightRegistration.setCopyrightWorkName(copyrightVo.getWorkName());
@@ -43,10 +47,18 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
         copyrightDetail.setEmail(copyrightVo.getEmail());
         copyrightDetail.setIdCard(copyrightVo.getIdCard());
         copyrightDetail.setWorkDesc(copyrightVo.getWorkDesc());
+        MultipartFile workFile = copyrightVo.getWorkFile();
+        if (workFile == null || workFile.isEmpty()) {
+            throw new RuntimeException("上传的文件为空");
+        }
+
         try {
-            copyrightDetail.setWorkFile(copyrightVo.getWorkFile().getBytes());
+            byte[] fileBytes = workFile.getBytes();
+            System.out.println("WorkFile: " + workFile.getOriginalFilename() + ", size: " + workFile.getSize());
+            System.out.println("File bytes length: " + fileBytes.length);
+            copyrightDetail.setWorkFile(fileBytes);
         } catch (IOException e) {
-            throw new RuntimeException("读取艺术家上传的文件失败",e);
+            throw new RuntimeException("读取文件失败", e);
         }
 
         copyrightRegistrationMapper.insert(copyrightRegistration);
@@ -104,5 +116,10 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
             copyrightListOptions.add(option);
         });
         return copyrightListOptions;
+    }
+
+    @Override
+    public CopyrightRegistration queryCopyrightRegistrationById(String traceId) {
+        return copyrightRegistrationMapper.queryCopyrightRegistrationById(traceId);
     }
 }

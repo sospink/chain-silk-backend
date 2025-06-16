@@ -47,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="email != null">#{email},</if>
             <if test="address != null">#{address},</if>
             <if test="workDesc != null">#{workDesc},</if>
-            <if test="workFile != null">#{workFile},</if>
+            <if test="workFile != null">#{workFile, jdbcType=LONGBLOB},</if>
          </trim>
     </insert>
 

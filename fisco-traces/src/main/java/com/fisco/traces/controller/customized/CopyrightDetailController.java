@@ -100,4 +100,7 @@ public class CopyrightDetailController extends BaseController
     {
         return toAjax(copyrightDetailService.deleteCopyrightDetailByIds(ids));
     }
+
+
+
 }

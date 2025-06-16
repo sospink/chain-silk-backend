@@ -71,7 +71,6 @@ public class CusProductTempleController extends BaseController
     /**
      * 新增商品模版
      */
-    @PreAuthorize("@ss.hasPermi('traces:temple:add')")
     @Log(title = "商品模版", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody CusProductTemple cusProductTemple)
@@ -105,7 +104,7 @@ public class CusProductTempleController extends BaseController
     /**
      * 根据商品ID查询模板信息
      */
-    @GetMapping("/detail/{productId}")
+        @GetMapping("/detail/{productId}")
     public AjaxResult getTempleDetailByProductId(@PathVariable("productId") String productId)
     {
         return AjaxResult.success(cusProductTempleService.selectTempleDetailByProductId(productId));

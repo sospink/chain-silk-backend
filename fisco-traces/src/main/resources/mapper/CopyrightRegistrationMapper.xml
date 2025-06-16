@@ -52,13 +52,18 @@
     </update>
 
 <!--    &lt;!&ndash; 根据养蚕 ID 查询养蚕信息 &ndash;&gt;-->
-<!--    <select id="selectWormById" parameterType="java.lang.String" resultMap="BaseResultMap">-->
-<!--        SELECT * FROM worm WHERE worm_id = #{wormId}-->
-<!--    </select>-->
 
 
+    <!--    <select id="selectWormById" parameterType="java.lang.String" resultMap="BaseResultMap">-->
+    <!--        SELECT * FROM worm WHERE worm_id = #{wormId}-->
+    <!--    </select>-->
     <!-- 查询所有信息 -->
     <select id="selectAll" resultMap="BaseResultMap">
         SELECT * FROM copyright_registration
+    </select>
+
+
+    <select id="queryCopyrightRegistrationById" parameterType="string" resultMap="BaseResultMap">
+        SELECT * FROM copyright_registration WHERE copyright_registration_num = #{copyrightRegistrationNum}
     </select>
 </mapper>
