@@ -41,7 +41,7 @@ public class IPFSController {
 //                .contentType(MediaType.IMAGE_JPEG) // 根据图片类型调整
 //                .body(new ByteArrayResource(fileData));
 //    }
-    @GetMapping(value = "/ipfs/download/{hash}")
+    @GetMapping(value = "/download/{hash}")
     public ResponseEntity<ByteArrayResource> downloadFile(@PathVariable String hash) throws IOException {
         byte[] fileData = ipfsService.getFile(hash);
         if (fileData == null || fileData.length == 0) {
