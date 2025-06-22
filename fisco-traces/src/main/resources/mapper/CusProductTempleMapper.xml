@@ -28,7 +28,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
     
-    <select id="selectCusProductTempleById" parameterType="Integer" resultMap="CusProductTempleResult">
+    <select id="selectCusProductTempleById" parameterType="String" resultMap="CusProductTempleResult">
         <include refid="selectCusProductTempleVo"/>
         where id = #{id}
     </select>
@@ -36,6 +36,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <insert id="insertCusProductTemple" parameterType="CusProductTemple" useGeneratedKeys="true" keyProperty="id">
         insert into cus_product_temple
         <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null and id != ''">id,</if>
             <if test="productId != null and productId != ''">product_id,</if>
             <if test="styles != null">styles,</if>
             <if test="color != null">color,</if>
@@ -43,6 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="inventory != null">inventory,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null and id != ''">#{id},</if>
             <if test="productId != null and productId != ''">#{productId},</if>
             <if test="styles != null">#{styles},</if>
             <if test="color != null">#{color},</if>
@@ -63,7 +65,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </update>
 
-    <delete id="deleteCusProductTempleById" parameterType="Integer">
+    <delete id="deleteCusProductTempleById" parameterType="string">
         delete from cus_product_temple where id = #{id}
     </delete>
 

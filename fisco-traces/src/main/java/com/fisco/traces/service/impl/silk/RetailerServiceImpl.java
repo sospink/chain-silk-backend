@@ -45,7 +45,6 @@ public class RetailerServiceImpl implements RetailerService {
 
     @Override
     public JSONObject queryBlockTraceByTraceId(String traceId,String userName){
-        System.out.println();
         List funcParams = new ArrayList<>(); //创建参数列表
         funcParams.add(traceId);
         SysUser sysUser = sysUserMapper.selectUserByUserName("admin");

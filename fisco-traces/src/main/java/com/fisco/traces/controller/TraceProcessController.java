@@ -1,0 +1,59 @@
+package com.fisco.traces.controller;
+
+
+import com.fisco.common.core.domain.AjaxResult;
+import com.fisco.traces.service.TraceProcessService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/chain/process/")
+public class TraceProcessController {
+
+    @Autowired
+    private TraceProcessService traceProcessService;
+
+    /**
+     * 查询链上订单的溯源信息
+     */
+    @GetMapping("/queryChainOrderTraceInfo/{orderId}")
+    public AjaxResult queryChainOrderTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryChainOrderTraceInfo(orderId));
+    }
+
+    /**
+     * 查询链上订单的织造工序溯源信息
+     */
+    @GetMapping("/queryWeavingTraceInfo/{orderId}")
+    public AjaxResult queryOrderProcessWeavingTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryOrderProcessWeavingTraceInfo(orderId));
+    }
+
+    /**
+     * 查询链上订单的印染工序溯源信息
+     */
+
+    @GetMapping("/queryPrintTraceInfo/{orderId}")
+    public AjaxResult queryOrderProcessPrintTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryOrderProcessPrintTraceInfo(orderId));
+    }
+    /**
+     * 查询链上订单的缝制工序溯源信息
+     */
+    @GetMapping("/querySeamTraceInfo/{orderId}")
+    public AjaxResult queryOrderProcessSeamTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryOrderProcessSeamTraceInfo(orderId));
+    }
+
+    /**
+     * 查询链上订单的包装工序溯源信息
+     */
+    @GetMapping("/queryPackageTraceInfo/{orderId}")
+    public AjaxResult queryOrderProcessPackageTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryOrderProcessPackageTraceInfo(orderId));
+    }
+}
+

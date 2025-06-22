@@ -17,7 +17,7 @@ public interface CusProductTempleMapper
      * @param id 商品模版ID
      * @return 商品模版
      */
-    public CusProductTemple selectCusProductTempleById(Integer id);
+    public CusProductTemple selectCusProductTempleById(String id);
 
     /**
      * 查询商品模版列表
@@ -49,7 +49,7 @@ public interface CusProductTempleMapper
      * @param id 商品模版ID
      * @return 结果
      */
-    public int deleteCusProductTempleById(Integer id);
+    public int deleteCusProductTempleById(String id);
 
     /**
      * 批量删除商品模版
@@ -57,7 +57,8 @@ public interface CusProductTempleMapper
      * @param ids 需要删除的数据ID
      * @return 结果
      */
-    public int deleteCusProductTempleByIds(Integer[] ids);
+    public int deleteCusProductTempleByIds(String[] ids);
 
     CusProductTemple selectTempleDetailByProductId(String productId);
+
 }

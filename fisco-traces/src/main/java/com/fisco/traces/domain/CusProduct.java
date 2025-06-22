@@ -1,10 +1,13 @@
 package com.fisco.traces.domain;
 
 import java.math.BigDecimal;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
-import com.fisco.common.annotation.Excel;
+
 import com.fisco.common.core.domain.BaseEntity;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import com.fisco.common.annotation.Excel;
+
 
 /**
  * 商品信息对象 cus_product
@@ -12,6 +15,10 @@ import com.fisco.common.core.domain.BaseEntity;
  * @author fisco
  * @date 2025-06-09
  */
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class CusProduct extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -132,302 +139,8 @@ public class CusProduct extends BaseEntity
     @Excel(name = "版权信息ID")
     private String copyrightId;
 
-    public void setId(Integer id) 
-    {
-        this.id = id;
-    }
+    /** 商品所属部门 */
+    @Excel(name = "部门名称")
+    private String dept;
 
-    public Integer getId() 
-    {
-        return id;
-    }
-    public void setName(String name) 
-    {
-        this.name = name;
-    }
-
-    public String getName() 
-    {
-        return name;
-    }
-    public void setTitle(String title) 
-    {
-        this.title = title;
-    }
-
-    public String getTitle() 
-    {
-        return title;
-    }
-    public void setPrice(BigDecimal price) 
-    {
-        this.price = price;
-    }
-
-    public BigDecimal getPrice() 
-    {
-        return price;
-    }
-    public void setStockNum(Integer stockNum) 
-    {
-        this.stockNum = stockNum;
-    }
-
-    public Integer getStockNum() 
-    {
-        return stockNum;
-    }
-    public void setProductNumber(String productNumber) 
-    {
-        this.productNumber = productNumber;
-    }
-
-    public String getProductNumber() 
-    {
-        return productNumber;
-    }
-    public void setSize(String size) 
-    {
-        this.size = size;
-    }
-
-    public String getSize() 
-    {
-        return size;
-    }
-    public void setBigger(Integer bigger) 
-    {
-        this.bigger = bigger;
-    }
-
-    public Integer getBigger() 
-    {
-        return bigger;
-    }
-    public void setMaterial(String material) 
-    {
-        this.material = material;
-    }
-
-    public String getMaterial() 
-    {
-        return material;
-    }
-    public void setOrigin(String origin) 
-    {
-        this.origin = origin;
-    }
-
-    public String getOrigin() 
-    {
-        return origin;
-    }
-    public void setProductionDate(String productionDate) 
-    {
-        this.productionDate = productionDate;
-    }
-
-    public String getProductionDate() 
-    {
-        return productionDate;
-    }
-    public void setTechnology(String technology) 
-    {
-        this.technology = technology;
-    }
-
-    public String getTechnology() 
-    {
-        return technology;
-    }
-    public void setContent1(String content1) 
-    {
-        this.content1 = content1;
-    }
-
-    public String getContent1() 
-    {
-        return content1;
-    }
-    public void setContent2(String content2) 
-    {
-        this.content2 = content2;
-    }
-
-    public String getContent2() 
-    {
-        return content2;
-    }
-    public void setContent3(String content3) 
-    {
-        this.content3 = content3;
-    }
-
-    public String getContent3() 
-    {
-        return content3;
-    }
-    public void setArtistName(String artistName) 
-    {
-        this.artistName = artistName;
-    }
-
-    public String getArtistName() 
-    {
-        return artistName;
-    }
-    public void setArtistImgUrl(String artistImgUrl) 
-    {
-        this.artistImgUrl = artistImgUrl;
-    }
-
-    public String getArtistImgUrl() 
-    {
-        return artistImgUrl;
-    }
-    public void setArtistExperienceYears(Integer artistExperienceYears) 
-    {
-        this.artistExperienceYears = artistExperienceYears;
-    }
-
-    public Integer getArtistExperienceYears() 
-    {
-        return artistExperienceYears;
-    }
-    public void setArtistTags(String artistTags) 
-    {
-        this.artistTags = artistTags;
-    }
-
-    public String getArtistTags() 
-    {
-        return artistTags;
-    }
-    public void setProductionHours(Integer productionHours) 
-    {
-        this.productionHours = productionHours;
-    }
-
-    public Integer getProductionHours() 
-    {
-        return productionHours;
-    }
-    public void setProductionProcesses(String productionProcesses) 
-    {
-        this.productionProcesses = productionProcesses;
-    }
-
-    public String getProductionProcesses() 
-    {
-        return productionProcesses;
-    }
-    public void setModelUrl(String modelUrl) 
-    {
-        this.modelUrl = modelUrl;
-    }
-
-    public String getModelUrl() 
-    {
-        return modelUrl;
-    }
-    public void setZhanshiUrl(String zhanshiUrl) 
-    {
-        this.zhanshiUrl = zhanshiUrl;
-    }
-
-    public String getZhanshiUrl() 
-    {
-        return zhanshiUrl;
-    }
-    public void setImg1Url(String img1Url) 
-    {
-        this.img1Url = img1Url;
-    }
-
-    public String getImg1Url() 
-    {
-        return img1Url;
-    }
-    public void setImg2Url(String img2Url) 
-    {
-        this.img2Url = img2Url;
-    }
-
-    public String getImg2Url() 
-    {
-        return img2Url;
-    }
-    public void setImg3Url(String img3Url) 
-    {
-        this.img3Url = img3Url;
-    }
-
-    public String getImg3Url() 
-    {
-        return img3Url;
-    }
-    public void setImg4Url(String img4Url) 
-    {
-        this.img4Url = img4Url;
-    }
-
-    public String getImg4Url() 
-    {
-        return img4Url;
-    }
-    public void setTraceId(String traceId) 
-    {
-        this.traceId = traceId;
-    }
-
-    public String getTraceId() 
-    {
-        return traceId;
-    }
-    public void setCopyrightId(String copyrightId) 
-    {
-        this.copyrightId = copyrightId;
-    }
-
-    public String getCopyrightId() 
-    {
-        return copyrightId;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("name", getName())
-            .append("title", getTitle())
-            .append("price", getPrice())
-            .append("stockNum", getStockNum())
-            .append("productNumber", getProductNumber())
-            .append("size", getSize())
-            .append("bigger", getBigger())
-            .append("material", getMaterial())
-            .append("origin", getOrigin())
-            .append("productionDate", getProductionDate())
-            .append("technology", getTechnology())
-            .append("content1", getContent1())
-            .append("content2", getContent2())
-            .append("content3", getContent3())
-            .append("artistName", getArtistName())
-            .append("artistImgUrl", getArtistImgUrl())
-            .append("artistExperienceYears", getArtistExperienceYears())
-            .append("artistTags", getArtistTags())
-            .append("productionHours", getProductionHours())
-            .append("productionProcesses", getProductionProcesses())
-            .append("modelUrl", getModelUrl())
-            .append("zhanshiUrl", getZhanshiUrl())
-            .append("img1Url", getImg1Url())
-            .append("img2Url", getImg2Url())
-            .append("img3Url", getImg3Url())
-            .append("img4Url", getImg4Url())
-            .append("createTime", getCreateTime())
-            .append("updateTime", getUpdateTime())
-            .append("traceId", getTraceId())
-            .append("copyrightId", getCopyrightId())
-            .toString();
-    }
 }

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusPtMapper">
+    
+    <resultMap type="CusPt" id="CusPtResult">
+        <result property="id"    column="id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="templeId"    column="temple_id"    />
+        <result property="dept"    column="dept"    />
+    </resultMap>
+
+    <sql id="selectCusPtVo">
+        select id, product_id, temple_id, dept from cus_pt
+    </sql>
+
+    <select id="selectCusPtList" parameterType="CusPt" resultMap="CusPtResult">
+        <include refid="selectCusPtVo"/>
+        <where>  
+            <if test="productId != null  and productId != ''"> and product_id = #{productId}</if>
+            <if test="templeId != null "> and temple_id = #{templeId}</if>
+            <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusPtById" parameterType="Integer" resultMap="CusPtResult">
+        <include refid="selectCusPtVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusPt" parameterType="CusPt">
+        insert into cus_pt
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="templeId != null">temple_id,</if>
+            <if test="dept != null">dept,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="templeId != null">#{templeId},</if>
+            <if test="dept != null">#{dept},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusPt" parameterType="CusPt">
+        update cus_pt
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="templeId != null">temple_id = #{templeId},</if>
+            <if test="dept != null">dept = #{dept},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusPtById" parameterType="Integer">
+        delete from cus_pt where id = #{id}
+    </delete>
+
+    <delete id="deleteCusPtByIds" parameterType="String">
+        delete from cus_pt where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectCusPtByProductNumber" parameterType="String" resultMap="CusPtResult">
+        <include refid="selectCusPtVo"/>
+        where product_id = #{productId}
+    </select>
+
+</mapper>

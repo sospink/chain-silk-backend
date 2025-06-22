@@ -67,7 +67,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="priceAdd != null">price_add = #{priceAdd},</if>
             <if test="duration != null and duration != ''">duration = #{duration},</if>
             <if test="imageUrl != null">image_url = #{imageUrl},</if>
-            <if test="content != null">image_url = #{content},</if>
+            <if test="content != null">content = #{content},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
         </trim>

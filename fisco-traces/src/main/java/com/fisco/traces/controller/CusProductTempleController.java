@@ -63,7 +63,7 @@ public class CusProductTempleController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('traces:temple:query')")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Integer id)
+    public AjaxResult getInfo(@PathVariable("id") String id)
     {
         return AjaxResult.success(cusProductTempleService.selectCusProductTempleById(id));
     }
@@ -95,7 +95,7 @@ public class CusProductTempleController extends BaseController
     @PreAuthorize("@ss.hasPermi('traces:temple:remove')")
     @Log(title = "商品模版", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Integer[] ids)
+    public AjaxResult remove(@PathVariable String[] ids)
     {
         return toAjax(cusProductTempleService.deleteCusProductTempleByIds(ids));
     }
@@ -108,5 +108,16 @@ public class CusProductTempleController extends BaseController
     public AjaxResult getTempleDetailByProductId(@PathVariable("productId") String productId)
     {
         return AjaxResult.success(cusProductTempleService.selectTempleDetailByProductId(productId));
+    }
+
+    /**
+     * 根据当前部门名称查询商品模版列表
+     */
+    @GetMapping("/listByDept")
+    public TableDataInfo listByDept()
+    {
+        startPage();
+        List<CusProductTemple> list = cusProductTempleService.selectCusProductTempleListByDept();
+        return getDataTable(list);
     }
 }
