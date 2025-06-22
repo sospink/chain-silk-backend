@@ -19,4 +19,7 @@ public interface CopyrightRegistrationMapper {
 
 
     List<CopyrightRegistration> selectAll();
+
+    CopyrightRegistration queryCopyrightRegistrationById(String traceId);
+
 }

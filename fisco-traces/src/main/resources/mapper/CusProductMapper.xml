@@ -114,6 +114,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">update_time,</if>
             <if test="traceId != null">trace_id,</if>
             <if test="copyrightId != null">copyright_id,</if>
+            <if test="dept != null">dept,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="name != null and name != ''">#{name},</if>
@@ -146,6 +147,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">#{updateTime},</if>
             <if test="traceId != null">#{traceId},</if>
             <if test="copyrightId != null">#{copyrightId},</if>
+            <if test="dept != null">#{dept},</if>
          </trim>
     </insert>
 
@@ -182,6 +184,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="traceId != null">trace_id = #{traceId},</if>
             <if test="copyrightId != null">copyright_id = #{copyrightId},</if>
+            <if test="dept != null">dept = #{dept},</if>
         </trim>
         where id = #{id}
     </update>
@@ -196,5 +199,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
-    
+
+
+    <select id="selectCusProductByProductNumber" parameterType="String" resultMap="CusProductResult">
+        <include refid="selectCusProductVo"/>
+        where product_number = #{productNumber}
+    </select>
 </mapper>

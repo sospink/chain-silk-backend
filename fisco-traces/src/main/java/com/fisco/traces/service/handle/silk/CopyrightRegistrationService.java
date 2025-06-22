@@ -6,7 +6,6 @@ import com.fisco.traces.domain.vo.CopyrightVo;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 
 public interface CopyrightRegistrationService {
 
@@ -17,5 +16,7 @@ public interface CopyrightRegistrationService {
     List<CopyrightRegistration> queryAllCopyrightRegistration();
 
     List<HashMap<String, Object>> queryAllCopyrightRegistrationOptions();
+
+    CopyrightRegistration queryCopyrightRegistrationById(String traceId);
 }
 

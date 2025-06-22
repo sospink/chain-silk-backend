@@ -36,7 +36,6 @@ public class CusPatternController extends BaseController
     /**
      * 查询图案模板列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:pattern:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusPattern cusPattern)
     {
@@ -61,7 +60,6 @@ public class CusPatternController extends BaseController
     /**
      * 获取图案模板详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:pattern:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {

@@ -36,7 +36,6 @@ public class CusMaterialController extends BaseController
     /**
      * 查询丝绸材质列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:material:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusMaterial cusMaterial)
     {
@@ -61,7 +60,6 @@ public class CusMaterialController extends BaseController
     /**
      * 获取丝绸材质详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:material:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {

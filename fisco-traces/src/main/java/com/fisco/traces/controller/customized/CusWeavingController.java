@@ -36,7 +36,6 @@ public class CusWeavingController extends BaseController
     /**
      * 查询织造工艺列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:weaving:list')")
     @GetMapping("/list")
     public TableDataInfo list(CusWeaving cusWeaving)
     {
@@ -61,7 +60,6 @@ public class CusWeavingController extends BaseController
     /**
      * 获取织造工艺详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:weaving:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {

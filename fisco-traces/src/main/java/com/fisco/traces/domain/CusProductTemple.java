@@ -16,7 +16,7 @@ public class CusProductTemple
     private static final long serialVersionUID = 1L;
 
     /** 模板信息ID */
-    private Integer id;
+    private String  id;
 
     /** 商品ID */
     @Excel(name = "商品ID")
@@ -38,12 +38,12 @@ public class CusProductTemple
     @Excel(name = "商品库存")
     private Integer inventory;
 
-    public void setId(Integer id) 
+    public void setId(String id)
     {
         this.id = id;
     }
 
-    public Integer getId() 
+    public String getId()
     {
         return id;
     }

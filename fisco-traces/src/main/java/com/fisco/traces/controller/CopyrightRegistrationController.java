@@ -7,6 +7,7 @@ import com.fisco.traces.domain.vo.CopyrightVo;
 import com.fisco.traces.service.handle.silk.CopyrightRegistrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.NoSuchAlgorithmException;
 
@@ -28,8 +29,8 @@ public class CopyrightRegistrationController {
     }
 
     @PostMapping("/createCopyrightRegistration")
-    public AjaxResult createCopyrightRegistration(@ModelAttribute CopyrightVo copyrightVo){
-        System.out.println(copyrightVo);
+    public AjaxResult createCopyrightRegistration(@RequestParam("file") MultipartFile file,CopyrightVo copyrightVo) {
+        copyrightVo.setWorkFile(file);
         Boolean result = copyrightRegistrationService.createCopyrightRegistration(copyrightVo);
         if (result) {
             return AjaxResult.success(true);
@@ -47,10 +48,10 @@ public class CopyrightRegistrationController {
     public AjaxResult queryAllCopyrightRegistrationOptions(){
         return AjaxResult.success(copyrightRegistrationService.queryAllCopyrightRegistrationOptions());
     }
-//
-//    @GetMapping("/queryBlockTraceByTraceId")
-//    public AjaxResult queryBlockTraceByTraceId(@RequestParam(value="traceId") String traceId,@RequestParam(value="userName") String userName){
-//        return AjaxResult.success(retailerService.queryBlockTraceByTraceId(traceId,userName));
-//    }
+
+    @GetMapping("/queryCopyrightRegistrationById")
+    public AjaxResult queryCopyrightRegistrationById(@RequestParam(value="traceId") String traceId){
+        return AjaxResult.success(copyrightRegistrationService.queryCopyrightRegistrationById(traceId));
+    }
 
 }

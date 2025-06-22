@@ -1,6 +1,8 @@
 package com.fisco.traces.controller;
 
 import java.util.List;
+
+import com.fisco.traces.domain.vo.ProductTempleVo;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -75,7 +77,6 @@ public class CusProductController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody CusProduct cusProduct)
     {
-        System.out.println(cusProduct);
         return toAjax(cusProductService.insertCusProduct(cusProduct));
     }
 
@@ -101,4 +102,28 @@ public class CusProductController extends BaseController
         return toAjax(cusProductService.deleteCusProductByIds(ids));
     }
 
+
+    /**
+     * 根据当前部门信息获取商品列表
+     */
+    @GetMapping("/listByDept")
+    public TableDataInfo listByDept()
+    {
+        startPage();
+        List<CusProduct> list = cusProductService.selectCusProductListByDeptName();
+        return getDataTable(list);
+    }
+
+
+    /**
+     * 获取快速定制的商品信息和模板信息
+     */
+
+    @GetMapping("/listByTemple")
+    public TableDataInfo listByTemple()
+    {
+        startPage();
+        List<ProductTempleVo> list = cusProductService.selectCusProductListByTemple();
+        return getDataTable(list);
+    }
 }

@@ -58,4 +58,6 @@ public interface CusProductMapper
      * @return 结果
      */
     public int deleteCusProductByIds(Long[] ids);
+
+    public CusProduct selectCusProductByProductNumber(String productNumber);
 }

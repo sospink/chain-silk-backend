@@ -2,6 +2,7 @@ package com.fisco.traces.service;
 
 import java.util.List;
 import com.fisco.traces.domain.CusProduct;
+import com.fisco.traces.domain.vo.ProductTempleVo;
 
 /**
  * 商品信息Service接口
@@ -58,4 +59,10 @@ public interface ICusProductService
      * @return 结果
      */
     public int deleteCusProductById(Long id);
+
+    List<CusProduct> selectCusProductListByDeptName();
+
+
+    List<ProductTempleVo> selectCusProductListByTemple();
+
 }

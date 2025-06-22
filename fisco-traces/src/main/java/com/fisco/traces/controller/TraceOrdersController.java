@@ -73,7 +73,6 @@ public class TraceOrdersController extends BaseController
     /**
      * 新增orders
      */
-    @PreAuthorize("@ss.hasPermi('traces:orders:add')")
     @Log(title = "orders", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody TraceOrders traceOrders)
