@@ -3,8 +3,9 @@ package com.fisco.traces.domain.customized;
 import java.math.BigDecimal;
 import java.util.Date;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import com.fisco.common.annotation.Excel;
 import com.fisco.common.core.domain.BaseEntity;
 
@@ -14,6 +15,10 @@ import com.fisco.common.core.domain.BaseEntity;
  * @author fisco
  * @date 2025-05-27
  */
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class CusOrder extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -62,149 +67,13 @@ public class CusOrder extends BaseEntity
     private BigDecimal totalPrice;
 
     /** 订单状态（待支付/已支付/生产中/已完成） */
-    @Excel(name = "订单状态", readConverterExp = "待=支付/已支付/生产中/已完成")
+    @Excel(name = "订单状态", readConverterExp = "待支付/已支付/生产中/已完成")
     private String status;
 
     /** 支付时间（status=已支付时更新） */
     @Excel(name = "支付时间", readConverterExp = "status=已支付时更新")
     private Date paymentTime;
 
-    public void setId(Integer id) 
-    {
-        this.id = id;
-    }
+    private String dept;
 
-    public Integer getId() 
-    {
-        return id;
-    }
-    public void setUserId(Integer userId) 
-    {
-        this.userId = userId;
-    }
-
-    public Integer getUserId() 
-    {
-        return userId;
-    }
-    public void setMaterialId(Integer materialId) 
-    {
-        this.materialId = materialId;
-    }
-
-    public Integer getMaterialId() 
-    {
-        return materialId;
-    }
-    public void setWeavingId(Integer weavingId) 
-    {
-        this.weavingId = weavingId;
-    }
-
-    public Integer getWeavingId() 
-    {
-        return weavingId;
-    }
-    public void setPatternId(Integer patternId) 
-    {
-        this.patternId = patternId;
-    }
-
-    public Integer getPatternId() 
-    {
-        return patternId;
-    }
-    public void setSizeId(Integer sizeId) 
-    {
-        this.sizeId = sizeId;
-    }
-
-    public Integer getSizeId() 
-    {
-        return sizeId;
-    }
-    public void setCraftId(Integer craftId) 
-    {
-        this.craftId = craftId;
-    }
-
-    public Integer getCraftId() 
-    {
-        return craftId;
-    }
-    public void setCustomPatternUrl(String customPatternUrl) 
-    {
-        this.customPatternUrl = customPatternUrl;
-    }
-
-    public String getCustomPatternUrl() 
-    {
-        return customPatternUrl;
-    }
-    public void setCustomLength(BigDecimal customLength) 
-    {
-        this.customLength = customLength;
-    }
-
-    public BigDecimal getCustomLength() 
-    {
-        return customLength;
-    }
-    public void setCustomWidth(BigDecimal customWidth) 
-    {
-        this.customWidth = customWidth;
-    }
-
-    public BigDecimal getCustomWidth() 
-    {
-        return customWidth;
-    }
-    public void setTotalPrice(BigDecimal totalPrice) 
-    {
-        this.totalPrice = totalPrice;
-    }
-
-    public BigDecimal getTotalPrice() 
-    {
-        return totalPrice;
-    }
-    public void setStatus(String status) 
-    {
-        this.status = status;
-    }
-
-    public String getStatus() 
-    {
-        return status;
-    }
-    public void setPaymentTime(Date paymentTime) 
-    {
-        this.paymentTime = paymentTime;
-    }
-
-    public Date getPaymentTime() 
-    {
-        return paymentTime;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("userId", getUserId())
-            .append("materialId", getMaterialId())
-            .append("weavingId", getWeavingId())
-            .append("patternId", getPatternId())
-            .append("sizeId", getSizeId())
-            .append("craftId", getCraftId())
-            .append("customPatternUrl", getCustomPatternUrl())
-            .append("customLength", getCustomLength())
-            .append("customWidth", getCustomWidth())
-            .append("totalPrice", getTotalPrice())
-            .append("status", getStatus())
-            .append("paymentTime", getPaymentTime())
-            .append("createTime", getCreateTime())
-            .append("updateTime", getUpdateTime())
-            .toString();
-    }
 }

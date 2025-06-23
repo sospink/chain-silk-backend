@@ -9,6 +9,7 @@ import com.fisco.traces.domain.customized.PackageTraceInfo;
 import com.fisco.traces.domain.customized.PrintTraceInfo;
 import com.fisco.traces.domain.customized.SeamTraceInfo;
 import com.fisco.traces.domain.customized.WeavingTraceInfo;
+import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
 import com.fisco.traces.domain.vo.TraceOrderVo;
 import com.fisco.traces.service.TraceProcessService;
 import com.fisco.traces.utils.TimeUtils;
@@ -125,5 +126,26 @@ public class TraceProcessServiceImpl implements TraceProcessService {
         packageTraceInfo.setStatus(res.getString(6));
         packageTraceInfo.setPackagTime(res.getString(7));
         return packageTraceInfo;
+    }
+
+    @Override
+    public RawMaterialTraceInfo queryRawMaterialTraceInfo(String orderId) {
+        SysUser sysUser = getSysUser();
+        ArrayList<Object> funcParams = new ArrayList<>();
+        funcParams.add(orderId);
+        JSONArray res = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), "getRawMaterialDetails", funcParams);
+
+        RawMaterialTraceInfo rawMaterialTraceInfo = new RawMaterialTraceInfo();
+        rawMaterialTraceInfo.setProductId(orderId);
+        rawMaterialTraceInfo.setStepName(res.getString(1));
+        rawMaterialTraceInfo.setBatchNumber(res.getString(2));
+        rawMaterialTraceInfo.setMaterialType(res.getString(3));
+        rawMaterialTraceInfo.setMaterialSource(res.getString(4));
+        rawMaterialTraceInfo.setQuality(res.getString(5));
+        rawMaterialTraceInfo.setResult(res.getString(6));
+        rawMaterialTraceInfo.setStatus(res.getString(7));
+        rawMaterialTraceInfo.setPurchaseTime(res.getString(8));
+
+        return rawMaterialTraceInfo;
     }
 }

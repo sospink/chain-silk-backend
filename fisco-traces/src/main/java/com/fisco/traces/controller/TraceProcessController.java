@@ -25,6 +25,14 @@ public class TraceProcessController {
     }
 
     /**
+     * 查询链上订单的原料采购溯源信息
+     */
+    @GetMapping("/queryRawMaterialTraceInfo/{orderId}")
+    public AjaxResult queryRawMaterialTraceInfo(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryRawMaterialTraceInfo(orderId));
+    }
+
+    /**
      * 查询链上订单的织造工序溯源信息
      */
     @GetMapping("/queryWeavingTraceInfo/{orderId}")
@@ -55,5 +63,6 @@ public class TraceProcessController {
     public AjaxResult queryOrderProcessPackageTraceInfo(@PathVariable(value = "orderId") String orderId){
         return AjaxResult.success(traceProcessService.queryOrderProcessPackageTraceInfo(orderId));
     }
+
 }
 

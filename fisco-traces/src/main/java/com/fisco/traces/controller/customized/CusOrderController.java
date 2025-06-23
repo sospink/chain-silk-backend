@@ -1,6 +1,8 @@
 package com.fisco.traces.controller.customized;
 
 import java.util.List;
+
+import com.fisco.traces.domain.CusProduct;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -71,7 +73,6 @@ public class CusOrderController extends BaseController
     /**
      * 新增定制订单
      */
-    @PreAuthorize("@ss.hasPermi('traces:order:add')")
     @Log(title = "定制订单", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody CusOrder cusOrder)
@@ -108,4 +109,18 @@ public class CusOrderController extends BaseController
         return AjaxResult.success(cusOrderService.selectOrderProcessList(orderId));
     }
 
+    /**
+     * 立即购买生成订单
+     */
+    @Log(title = "立即购买生成订单", businessType = BusinessType.INSERT)
+    @PostMapping("/buyOrder")
+    public AjaxResult buyOrder(@RequestBody CusProduct cusProduct)
+    {
+        return AjaxResult.success(cusOrderService.insertCusOrderByBuyGenerate(cusProduct));
+    }
+
+
+    /**
+     * 快速定制生成订单
+     */
 }

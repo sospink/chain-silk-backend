@@ -57,6 +57,9 @@ public class TraceOrders extends BaseEntity
     @Excel(name = "合约地址")
     private String contractAddress;
 
+
+    private String dept;
+
     public void setOrderId(String orderId) 
     {
         this.orderId = orderId;
@@ -156,6 +159,14 @@ public class TraceOrders extends BaseEntity
         this.userId = userId;
     }
 
+
+    public void setDept(String dept) {
+        this.dept = dept;
+    }
+
+    public String getDept(){
+        return dept;
+    }
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -171,6 +182,7 @@ public class TraceOrders extends BaseEntity
             .append("productPrice", getProductPrice())
             .append("contractAddress", getContractAddress())
             .append("createTime", getCreateTime())
+            .append("dept", getDept())
             .toString();
     }
 }
