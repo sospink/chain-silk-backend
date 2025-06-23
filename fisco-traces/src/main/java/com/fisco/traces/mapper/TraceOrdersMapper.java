@@ -60,4 +60,6 @@ public interface TraceOrdersMapper
     public int deleteTraceOrdersByIds(String[] orderIds);
 
     public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
+
+    List<TraceOrders> selectTraceOrdersByDept(String deptName);
 }

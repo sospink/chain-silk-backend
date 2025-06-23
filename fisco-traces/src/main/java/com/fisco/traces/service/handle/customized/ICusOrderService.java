@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import com.fisco.common.core.domain.AjaxResult;
+import com.fisco.traces.domain.CusProduct;
 import com.fisco.traces.domain.customized.CusOrder;
 import com.fisco.traces.domain.TraceOrders;
 import com.fisco.traces.domain.vo.SupplierProcessVo;
@@ -65,4 +66,6 @@ public interface ICusOrderService
     public int deleteCusOrderById(Integer id);
 
     public List<SupplierProcessVo> selectOrderProcessList(String orderId);
+
+    HashMap<String, Object> insertCusOrderByBuyGenerate(CusProduct cusProduct);
 }

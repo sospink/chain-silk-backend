@@ -22,6 +22,9 @@ contract ProductionInfoContract {
     }
     // 用于存储 ProductionInfo 结构体的映射，以 wormId 为键
     mapping(string => ProductionInfo) public productionInfos;
+    
+
+    
 
     // 创建新的 ProductionInfo 记录的函数
     function createProductionInfo(
@@ -63,4 +66,7 @@ contract ProductionInfoContract {
         // 获取对应的 ProductionInfo 记录
         return productionInfos[_wormId];
     }
+    
+    
+    
 }

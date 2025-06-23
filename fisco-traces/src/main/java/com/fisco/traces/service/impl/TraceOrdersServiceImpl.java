@@ -134,6 +134,11 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
             TraceOrders traceOrders = traceOrdersMapper.selectTraceOrdersById(process.getOrderId());
             traceOrdersList.add(traceOrders);
         }
+        if (traceOrdersList.isEmpty()) {
+            // 是零售商
+            traceOrdersList = traceOrdersMapper.selectTraceOrdersByDept(deptName);
+            return traceOrdersList;
+        }
         return traceOrdersList;
     }
 }
