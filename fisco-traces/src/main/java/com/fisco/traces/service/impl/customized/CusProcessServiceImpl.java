@@ -3,10 +3,13 @@ package com.fisco.traces.service.impl.customized;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.common.core.domain.model.LoginUser;
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.CusTrans;
 import com.fisco.traces.domain.TraceOrders;
+import com.fisco.traces.mapper.CusTransMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.mapper.customized.CusProcessMapper;
@@ -28,6 +31,9 @@ public class CusProcessServiceImpl implements ICusProcessService
     @Autowired
     private TokenService tokenService;
 
+    @Autowired
+    private CusTransMapper cusTransMapper;
+
     /**
      * 查询工序信息
      * 
@@ -42,7 +48,7 @@ public class CusProcessServiceImpl implements ICusProcessService
 
     /**
      * 查询工序信息列表
-     * 
+     *
      * @param cusProcess 工序信息
      * @return 工序信息
      */
@@ -110,5 +116,14 @@ public class CusProcessServiceImpl implements ICusProcessService
         cusProcess.setSupplier(deptName);
         List<CusProcess> cusProcessList = cusProcessMapper.selectCusProcessList(cusProcess);
         return cusProcessList;
+    }
+
+    @Override
+    public AjaxResult getIsRawMaterial() {
+        Long parentId = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getParentId();
+        if (parentId == 119) {
+            return AjaxResult.success("true");
+        }
+        return AjaxResult.success("false");
     }
 }

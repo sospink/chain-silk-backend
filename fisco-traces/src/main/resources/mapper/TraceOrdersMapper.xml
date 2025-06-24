@@ -17,6 +17,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="productPrice"    column="product_price"    />
         <result property="contractAddress"    column="contract_address"    />
         <result property="createTime"    column="create_time"    />
+        <result property="dept"    column="dept"    />
     </resultMap>
 
     <sql id="selectTraceOrdersVo">
@@ -27,7 +28,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectTraceOrdersVo"/>
         <where>
             <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
-            <if test="userId != null  and userId != ''"> and color = #{userId}</if>
+            <if test="userId != null  and userId != ''"> and userId = #{userId}</if>
             <if test="color != null  and color != ''"> and color = #{color}</if>
             <if test="size != null  and size != ''"> and size = #{size}</if>
             <if test="material != null  and material != ''"> and material = #{material}</if>
@@ -36,6 +37,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="quantity != null "> and quantity = #{quantity}</if>
             <if test="productPrice != null "> and product_price = #{productPrice}</if>
             <if test="contractAddress != null  and contractAddress != ''"> and contract_address = #{contractAddress}</if>
+            <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
         </where>
     </select>
     
@@ -64,6 +66,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productPrice != null">product_price,</if>
             <if test="contractAddress != null">contract_address,</if>
             <if test="createTime != null">create_time,</if>
+            <if test="dept != null">dept,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="orderId != null">#{orderId},</if>
@@ -78,6 +81,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productPrice != null">#{productPrice},</if>
             <if test="contractAddress != null">#{contractAddress},</if>
             <if test="createTime != null">#{createTime},</if>
+            <if test="dept != null">#{dept},</if>
          </trim>
     </insert>
 
@@ -95,6 +99,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productPrice != null">product_price = #{productPrice},</if>
             <if test="contractAddress != null">contract_address = #{contractAddress},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="dept != null">dept = #{dept},</if>
         </trim>
         where order_id = #{orderId}
     </update>
@@ -109,5 +114,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{orderId}
         </foreach>
     </delete>
-    
+
+
+    <select id="selectTraceOrdersByDept" parameterType="String" resultMap="TraceOrdersResult">
+        <include refid="selectTraceOrdersVo"/>
+        where dept = #{dept}
+    </select>
+
 </mapper>

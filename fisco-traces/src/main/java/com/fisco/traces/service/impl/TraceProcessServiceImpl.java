@@ -4,12 +4,15 @@ import com.alibaba.fastjson.JSONArray;
 import com.fisco.common.core.domain.entity.SysUser;
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.CusTrans;
 import com.fisco.traces.domain.TraceOrders;
 import com.fisco.traces.domain.customized.PackageTraceInfo;
 import com.fisco.traces.domain.customized.PrintTraceInfo;
 import com.fisco.traces.domain.customized.SeamTraceInfo;
 import com.fisco.traces.domain.customized.WeavingTraceInfo;
+import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
 import com.fisco.traces.domain.vo.TraceOrderVo;
+import com.fisco.traces.mapper.CusTransMapper;
 import com.fisco.traces.service.TraceProcessService;
 import com.fisco.traces.utils.TimeUtils;
 import com.fisco.traces.utils.TraceWebaseHttpUrl;
@@ -18,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 
 @Service
@@ -26,6 +30,9 @@ public class TraceProcessServiceImpl implements TraceProcessService {
 
     @Autowired
     private TokenService  tokenService;
+
+    @Autowired
+    private CusTransMapper cusTransMapper;
 
 
     @Override
@@ -125,5 +132,62 @@ public class TraceProcessServiceImpl implements TraceProcessService {
         packageTraceInfo.setStatus(res.getString(6));
         packageTraceInfo.setPackagTime(res.getString(7));
         return packageTraceInfo;
+    }
+
+    @Override
+    public HashMap<String, Object> queryRawMaterialTraceInfo(String orderId) {
+        JSONArray res = getObjects(orderId,"getRawMaterialDetails");
+
+        RawMaterialTraceInfo rawMaterialTraceInfo = new RawMaterialTraceInfo();
+        rawMaterialTraceInfo.setProductId(orderId);
+        rawMaterialTraceInfo.setStepName(res.getString(1));
+        rawMaterialTraceInfo.setBatchNumber(res.getString(2));
+        rawMaterialTraceInfo.setMaterialType(res.getString(3));
+        rawMaterialTraceInfo.setMaterialSource(res.getString(4));
+        rawMaterialTraceInfo.setQuality(res.getString(5));
+        rawMaterialTraceInfo.setResult(res.getString(6));
+        rawMaterialTraceInfo.setStatus(res.getString(7));
+        rawMaterialTraceInfo.setPurchaseTime(res.getString(8));
+
+        CusTrans cusTran =  cusTransMapper.selectCusTransById(rawMaterialTraceInfo.getBatchNumber());
+        HashMap<String, Object> hashMap = new HashMap<>();
+        hashMap.put("RawMaterialTraceInfo",rawMaterialTraceInfo);
+        hashMap.put("CusTran",cusTran);
+        return hashMap;
+    }
+
+    private JSONArray getObjects(String orderId,String funcName) {
+        SysUser sysUser = getSysUser();
+        ArrayList<Object> funcParams = new ArrayList<>();
+        funcParams.add(orderId);
+        JSONArray res = TraceWebaseHttpUrl.readContract(sysUser.getChainAccount(), funcName, funcParams);
+        return res;
+    }
+
+    @Override
+    public ArrayList<Integer> queryAllProcessStatus(String orderId) {
+        JSONArray rawMaterialDetails = getObjects(orderId, "getRawMaterialDetails");
+        JSONArray weavingDetails = getObjects(orderId, "getWeavingDetails");
+        JSONArray printDyeingDetails = getObjects(orderId, "getPrintDyeingDetails");
+        JSONArray seamDetails = getObjects(orderId, "getSeamDetails");
+        JSONArray packagDetails = getObjects(orderId, "getPackagDetails");
+
+        ArrayList<String> status = new ArrayList<>();
+        status.add(rawMaterialDetails.getString(7));
+        status.add(weavingDetails.getString(5));
+        status.add(printDyeingDetails.getString(6));
+        status.add(seamDetails.getString(5));
+        status.add(packagDetails.getString(6));
+
+        ArrayList<Integer> processStatus = new ArrayList<>();
+        status.forEach(s -> {
+            if (s.equals("已完成")) {
+                processStatus.add(2);
+            }else {
+                processStatus.add(1);
+            }
+        });
+
+        return processStatus;
     }
 }

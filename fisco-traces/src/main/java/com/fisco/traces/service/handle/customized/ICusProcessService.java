@@ -1,6 +1,9 @@
 package com.fisco.traces.service.handle.customized;
 
+import java.util.HashMap;
 import java.util.List;
+
+import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.domain.customized.CusProcess;
 
 /**
@@ -13,7 +16,7 @@ public interface ICusProcessService
 {
     /**
      * 查询工序信息
-     * 
+     *
      * @param processId 工序信息ID
      * @return 工序信息
      */
@@ -21,7 +24,7 @@ public interface ICusProcessService
 
     /**
      * 查询工序信息列表
-     * 
+     *
      * @param cusProcess 工序信息
      * @return 工序信息集合
      */
@@ -29,7 +32,7 @@ public interface ICusProcessService
 
     /**
      * 新增工序信息
-     * 
+     *
      * @param cusProcess 工序信息
      * @return 结果
      */
@@ -37,7 +40,7 @@ public interface ICusProcessService
 
     /**
      * 修改工序信息
-     * 
+     *
      * @param cusProcess 工序信息
      * @return 结果
      */
@@ -45,7 +48,7 @@ public interface ICusProcessService
 
     /**
      * 批量删除工序信息
-     * 
+     *
      * @param processIds 需要删除的工序信息ID
      * @return 结果
      */
@@ -53,12 +56,14 @@ public interface ICusProcessService
 
     /**
      * 删除工序信息信息
-     * 
+     *
      * @param processId 工序信息ID
      * @return 结果
      */
     public int deleteCusProcessById(String processId);
 
     public List<CusProcess> selectCusProcessListBySupplierName();
+
+    public AjaxResult getIsRawMaterial();
 
 }

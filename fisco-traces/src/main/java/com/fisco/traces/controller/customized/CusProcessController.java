@@ -107,5 +107,10 @@ public class CusProcessController extends BaseController
         return getDataTable(list);
     }
 
+    @GetMapping("/isRawMaterial")
+    public AjaxResult getIsRawMaterial()
+    {
+        return cusProcessService.getIsRawMaterial();
+    }
 
 }

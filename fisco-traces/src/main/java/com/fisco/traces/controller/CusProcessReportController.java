@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.RawMaterialPurchase;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -86,6 +87,7 @@ public class CusProcessReportController extends BaseController
     /**
      * 新增加工过程管理
      */
+    // TODO: 工序数据上报管理
     @Log(title = "加工过程管理", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody CusProcessReport cusProcessReport)
@@ -117,6 +119,17 @@ public class CusProcessReportController extends BaseController
         return toAjax(cusProcessReportService.deleteCusProcessReportByIds(ids));
     }
 
+
+    // TODO: 原料采购完成接口
+    /**
+     * 原料采购完成
+     */
+    @Log(title = "加工过程管理", businessType = BusinessType.INSERT)
+    @PostMapping("/completedSupply")
+    public AjaxResult rawMaterialSupply(@RequestBody RawMaterialPurchase rawMaterialPurchase)
+    {
+        return toAjax(cusProcessReportService.insertCusProcessReportByRawMaterialSupply(rawMaterialPurchase));
+    }
 
 
 

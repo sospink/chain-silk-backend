@@ -11,6 +11,7 @@ import com.fisco.common.utils.uuid.IdUtils;
 import com.fisco.framework.web.service.TokenService;
 import com.fisco.traces.domain.CusOrderProcess;
 import com.fisco.traces.domain.CusTrans;
+import com.fisco.traces.domain.RawMaterialPurchase;
 import com.fisco.traces.domain.customized.CusProcess;
 import com.fisco.traces.mapper.CusOrderProcessMapper;
 import com.fisco.traces.mapper.CusTransMapper;
@@ -163,5 +164,42 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
     @Override
     public List<CusProcessReport> selectCusProcessReportListByUserAndOrderId(String orderId, String operator) {
         return cusProcessReportMapper.selectByOrderIdAndOperator(orderId,operator);
+    }
+
+    @Override
+    public int insertCusProcessReportByRawMaterialSupply(RawMaterialPurchase rawMaterialPurchase) {
+        // 原料的批次号也是交易记录的
+        String uuid = IdUtils.fastSimpleUUID();
+        rawMaterialPurchase.setBatchNumber(uuid);
+
+        ArrayList<Object> params = new ArrayList<>();
+        params.add(rawMaterialPurchase.getOrderId());
+        params.add(rawMaterialPurchase.getBatchNumber());
+        params.add(rawMaterialPurchase.getMaterialType());
+        params.add(rawMaterialPurchase.getMaterialSource());
+        params.add(rawMaterialPurchase.getQuality());
+        params.add(rawMaterialPurchase.getResult() + "," + rawMaterialPurchase.getImageUrl());
+        params.add(rawMaterialPurchase.getPurchaseTime());
+
+        SysUser user = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
+        // 更新区块交易同步到数据库交易记录表中
+        JSONObject transaction = TraceWebaseHttpUrl
+                .writeContract(user.getChainAccount(), "updateRawMaterialStatus", params);
+
+        if (transaction != null) {
+            String blockHash = transaction.getString("blockHash");
+            Integer blockNumber = transaction.getInteger("blockNumber");
+            CusTrans cusTrans = new CusTrans();
+            // 上报数据的ID作为交易的主键
+            cusTrans.setId(uuid);
+            cusTrans.setType("原料采购");
+            cusTrans.setTransHash(blockHash);
+            cusTrans.setTransBlock(blockNumber);
+            cusTrans.setTransStatus("已上链");
+            return cusTransMapper.insertCusTrans(cusTrans);
+        } else {
+            log.error("updateRawMaterialStatus操作交易失败");
+            return 0;
+        }
     }
 }

@@ -2,6 +2,7 @@ package com.fisco.traces.service;
 
 import java.util.List;
 import com.fisco.traces.domain.CusProcessReport;
+import com.fisco.traces.domain.RawMaterialPurchase;
 
 /**
  * 加工过程管理Service接口
@@ -61,4 +62,5 @@ public interface ICusProcessReportService
 
     List<CusProcessReport> selectCusProcessReportListByUserAndOrderId(String orderId, String operator);
 
+    int insertCusProcessReportByRawMaterialSupply(RawMaterialPurchase rawMaterialPurchase);
 }
