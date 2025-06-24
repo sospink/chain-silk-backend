@@ -4,6 +4,10 @@ import com.fisco.traces.domain.TraceOrders;
 import com.fisco.traces.domain.customized.*;
 import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
 import com.fisco.traces.domain.vo.TraceOrderVo;
+import org.omg.CORBA.INTERNAL;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public interface TraceProcessService {
     TraceOrderVo queryChainOrderTraceInfo(String orderId);
@@ -16,5 +20,8 @@ public interface TraceProcessService {
 
     PackageTraceInfo queryOrderProcessPackageTraceInfo(String orderId);
 
-    RawMaterialTraceInfo queryRawMaterialTraceInfo(String orderId);
+    HashMap<String, Object> queryRawMaterialTraceInfo(String orderId);
+
+    ArrayList<Integer> queryAllProcessStatus(String orderId);
+
 }

@@ -218,9 +218,12 @@ public class CusOrderServiceImpl implements ICusOrderService
                     log.error("createRawMaterial接口调用失败，信息上链失败");
                     throw new RuntimeException("创建原料供应商采购合约失败");
                 }
+                
+                // 添加调试日志，输出完整的交易响应对象
+                log.debug("FISCO BCOS交易响应完整信息: {}", RawMaterialTrans.toJSONString());
 
                 rawMaterialTrans.setTransBlock(RawMaterialTrans.getInteger("blockNumber"));
-                rawMaterialTrans.setTransHash(RawMaterialTrans.getString("blockHash"));
+                rawMaterialTrans.setTransHash(getTransactionHash(RawMaterialTrans));
                 rawMaterialTrans.setTransStatus("已上链");
                 rawMaterialTrans.setType("原料供应合约");
 
@@ -254,7 +257,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 }
 
                 weavingTrans.setTransBlock(WeavingTrans.getInteger("blockNumber"));
-                weavingTrans.setTransHash(WeavingTrans.getString("blockHash"));
+                weavingTrans.setTransHash(getTransactionHash(WeavingTrans));
                 weavingTrans.setTransStatus("已上链");
                 weavingTrans.setType("纺织合约");
 
@@ -288,7 +291,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 }
 
                 printTrans.setTransBlock(PrintdyeingTrans.getInteger("blockNumber"));
-                printTrans.setTransHash(PrintdyeingTrans.getString("blockHash"));
+                printTrans.setTransHash(getTransactionHash(PrintdyeingTrans));
                 printTrans.setTransStatus("已上链");
                 printTrans.setType("印染合约");
 
@@ -321,7 +324,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 }
 
                 seamTrans.setTransBlock(SeamTrans.getInteger("blockNumber"));
-                seamTrans.setTransHash(SeamTrans.getString("blockHash"));
+                seamTrans.setTransHash(getTransactionHash(SeamTrans));
                 seamTrans.setTransStatus("已上链");
                 seamTrans.setType("缝制合约");
 
@@ -355,7 +358,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 }
 
                 packageTrans.setTransBlock(PackageTrans.getInteger("blockNumber"));
-                packageTrans.setTransHash(PackageTrans.getString("blockHash"));
+                packageTrans.setTransHash(getTransactionHash(PackageTrans));
                 packageTrans.setTransStatus("已上链");
                 packageTrans.setType("包装合约");
 
@@ -396,7 +399,19 @@ public class CusOrderServiceImpl implements ICusOrderService
             seamTrans.setId(processAddressList.get(3).toString());
             packageTrans.setId(processAddressList.get(4).toString());
 
+            // 记录每个交易对象的唯一标识
+            log.info("各工序交易唯一标识 - 原料供应: {}, 纺织: {}, 印染: {}, 缝制: {}, 包装: {}", 
+                rawMaterialTrans.getTransHash(), 
+                weavingTrans.getTransHash(), 
+                printTrans.getTransHash(), 
+                seamTrans.getTransHash(), 
+                packageTrans.getTransHash());
 
+            log.info(rawMaterialTrans.toString());
+            log.info(weavingTrans.toString());
+            log.info(printTrans.toString());
+            log.info(seamTrans.toString());
+            log.info(packageTrans.toString());
             // 并行处理工序插入
             CompletableFuture<Void> processInsertFuture = CompletableFuture.runAsync(() -> {
                 cusProcessMapper.insertCusProcess(RawMaterialProcess);
@@ -559,6 +574,30 @@ public class CusOrderServiceImpl implements ICusOrderService
             orderNoticeExecutor.shutdownNow();
             Thread.currentThread().interrupt();
         }
+    }
+
+    /**
+     * 从交易响应中获取交易哈希
+     * @param transResponse 交易响应对象
+     * @return 交易哈希
+     */
+    private String getTransactionHash(JSONObject transResponse) {
+        if (transResponse == null) {
+            return null;
+        }
+        
+        // 优先使用transactionHash字段
+        if (transResponse.containsKey("transactionHash") && transResponse.getString("transactionHash") != null) {
+            return transResponse.getString("transactionHash");
+        }
+        
+        // 其次尝试使用hash字段
+        if (transResponse.containsKey("hash") && transResponse.getString("hash") != null) {
+            return transResponse.getString("hash");
+        }
+        
+        // 最后使用blockHash作为备选（不推荐，但保持兼容性）
+        return transResponse.getString("blockHash");
     }
 
 }

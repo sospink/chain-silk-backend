@@ -64,5 +64,10 @@ public class TraceProcessController {
         return AjaxResult.success(traceProcessService.queryOrderProcessPackageTraceInfo(orderId));
     }
 
+    @GetMapping("/queryAllProcessStatus/{orderId}")
+    public AjaxResult queryAllProcessStatus(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.queryAllProcessStatus(orderId));
+    }
+
 }
 

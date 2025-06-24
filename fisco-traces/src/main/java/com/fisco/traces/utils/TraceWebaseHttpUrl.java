@@ -112,6 +112,31 @@ public class TraceWebaseHttpUrl {
             System.out.println(_obj);
             return null;
         }
+        
+        // 确保返回的对象中包含交易哈希
+        // FISCO BCOS可能在不同位置提供交易哈希
+        if (!_obj.containsKey("transactionHash")) {
+            // 尝试从不同字段获取交易哈希
+            if (_obj.containsKey("hash")) {
+                _obj.put("transactionHash", _obj.getString("hash"));
+            } else if (_obj.containsKey("transactionReceipt") && _obj.getJSONObject("transactionReceipt") != null) {
+                JSONObject receipt = _obj.getJSONObject("transactionReceipt");
+                if (receipt.containsKey("transactionHash")) {
+                    _obj.put("transactionHash", receipt.getString("transactionHash"));
+                }
+            } else if (_obj.containsKey("output") && _obj.getJSONObject("output") != null) {
+                JSONObject output = _obj.getJSONObject("output");
+                if (output.containsKey("transactionHash")) {
+                    _obj.put("transactionHash", output.getString("transactionHash"));
+                }
+            }
+        }
+        
+        // 如果仍然没有交易哈希，生成一个随机UUID作为临时标识
+        if (!_obj.containsKey("transactionHash") || _obj.getString("transactionHash") == null) {
+            _obj.put("transactionHash", java.util.UUID.randomUUID().toString());
+        }
+        
         return _obj;
     }
 

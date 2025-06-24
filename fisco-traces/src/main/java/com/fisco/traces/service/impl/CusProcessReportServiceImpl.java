@@ -173,12 +173,12 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
         rawMaterialPurchase.setBatchNumber(uuid);
 
         ArrayList<Object> params = new ArrayList<>();
-        params.add(rawMaterialPurchase.getProductId());
+        params.add(rawMaterialPurchase.getOrderId());
         params.add(rawMaterialPurchase.getBatchNumber());
         params.add(rawMaterialPurchase.getMaterialType());
         params.add(rawMaterialPurchase.getMaterialSource());
         params.add(rawMaterialPurchase.getQuality());
-        params.add(rawMaterialPurchase.getResult());
+        params.add(rawMaterialPurchase.getResult() + "," + rawMaterialPurchase.getImageUrl());
         params.add(rawMaterialPurchase.getPurchaseTime());
 
         SysUser user = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
