@@ -62,4 +62,6 @@ public interface CusProcessReportMapper
 
 
     List<CusProcessReport> selectByOrderIdAndOperator(@Param("orderId") String orderId, @Param("operator") String operator);
+
+    CusProcessReport selectCusProcessReportByOrderIdAndProcessName(@Param("orderId") String orderId, @Param("processName") String processName);
 }

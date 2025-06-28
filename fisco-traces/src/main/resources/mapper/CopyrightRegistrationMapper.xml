@@ -66,4 +66,8 @@
     <select id="queryCopyrightRegistrationById" parameterType="string" resultMap="BaseResultMap">
         SELECT * FROM copyright_registration WHERE copyright_registration_num = #{copyrightRegistrationNum}
     </select>
+
+    <select id="queryCopyrightRegistrationByIdCard" parameterType="string" resultMap="BaseResultMap">
+        SELECT * FROM copyright_registration WHERE id_card = #{idCard}
+    </select>
 </mapper>

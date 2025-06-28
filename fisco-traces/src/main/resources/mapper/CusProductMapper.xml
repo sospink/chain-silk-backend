@@ -36,10 +36,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateTime"    column="update_time"    />
         <result property="traceId"    column="trace_id"    />
         <result property="copyrightId"    column="copyright_id"    />
+        <result property="dept"    column="dept"    />
+        <result property="color"    column="color"    />
+        <result property="weavingMethod"    column="weaving_method"    />
+
     </resultMap>
 
     <sql id="selectCusProductVo">
-        select id, name, title, price, stock_num, product_number, size, bigger, material, origin, production_date, technology, content1, content2, content3, artist_name, artist_img_url, artist_experience_years, artist_tags, production_hours, production_processes, model_url, zhanshi_url, img1_url, img2_url, img3_url, img4_url, create_time, update_time, trace_id, copyright_id from cus_product
+        select id, name, title, price, stock_num, product_number, size, bigger, material, origin, production_date, technology, content1, content2, content3, artist_name, artist_img_url, artist_experience_years, artist_tags, production_hours, production_processes, model_url, zhanshi_url, img1_url, img2_url, img3_url, img4_url, create_time, update_time, trace_id, copyright_id,dept,color,weaving_method from cus_product
     </sql>
 
     <select id="selectCusProductList" parameterType="CusProduct" resultMap="CusProductResult">
@@ -73,6 +77,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="img4Url != null  and img4Url != ''"> and img4_url = #{img4Url}</if>
             <if test="traceId != null  and traceId != ''"> and trace_id = #{traceId}</if>
             <if test="copyrightId != null  and copyrightId != ''"> and copyright_id = #{copyrightId}</if>
+            <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
+            <if test="color != null  and color != ''"> and color = #{color}</if>
+            <if test="weavingMethod != null  and weavingMethod != ''"> and weaving_method = #{weavingMethod}</if>
         </where>
     </select>
     
@@ -115,6 +122,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="traceId != null">trace_id,</if>
             <if test="copyrightId != null">copyright_id,</if>
             <if test="dept != null">dept,</if>
+            <if test="color != null">color,</if>
+            <if test="weavingMethod != null">weaving_method,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="name != null and name != ''">#{name},</if>
@@ -148,6 +157,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="traceId != null">#{traceId},</if>
             <if test="copyrightId != null">#{copyrightId},</if>
             <if test="dept != null">#{dept},</if>
+            <if test="color != null">#{color},</if>
+            <if test="weavingMethod != null">#{weavingMethod},</if>
          </trim>
     </insert>
 
@@ -185,6 +196,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="traceId != null">trace_id = #{traceId},</if>
             <if test="copyrightId != null">copyright_id = #{copyrightId},</if>
             <if test="dept != null">dept = #{dept},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="weavingMethod != null">weaving_method = #{weavingMethod},</if>
         </trim>
         where id = #{id}
     </update>

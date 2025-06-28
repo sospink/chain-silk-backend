@@ -41,27 +41,14 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
         copyrightRegistration.setCopyrightWork(copyrightVo.getAddress());
         copyrightRegistration.setCreateTime(String.valueOf(System.currentTimeMillis()));
         copyrightRegistration.setStatus("0");
+        copyrightRegistrationMapper.insert(copyrightRegistration);
 
         CopyrightDetail copyrightDetail = new CopyrightDetail();
         copyrightDetail.setAddress(copyrightVo.getAddress());
         copyrightDetail.setEmail(copyrightVo.getEmail());
         copyrightDetail.setIdCard(copyrightVo.getIdCard());
         copyrightDetail.setWorkDesc(copyrightVo.getWorkDesc());
-        MultipartFile workFile = copyrightVo.getWorkFile();
-        if (workFile == null || workFile.isEmpty()) {
-            throw new RuntimeException("上传的文件为空");
-        }
-
-        try {
-            byte[] fileBytes = workFile.getBytes();
-            System.out.println("WorkFile: " + workFile.getOriginalFilename() + ", size: " + workFile.getSize());
-            System.out.println("File bytes length: " + fileBytes.length);
-            copyrightDetail.setWorkFile(fileBytes);
-        } catch (IOException e) {
-            throw new RuntimeException("读取文件失败", e);
-        }
-
-        copyrightRegistrationMapper.insert(copyrightRegistration);
+        copyrightDetail.setWorkFile(copyrightVo.getWorkFile());
         copyrightDetailMapper.insertCopyrightDetail(copyrightDetail);
         return true;
     }
@@ -121,5 +108,10 @@ public class CopyrightRegistrationServiceImpl implements CopyrightRegistrationSe
     @Override
     public CopyrightRegistration queryCopyrightRegistrationById(String traceId) {
         return copyrightRegistrationMapper.queryCopyrightRegistrationById(traceId);
+    }
+
+    @Override
+    public CopyrightRegistration queryCopyrightRegistrationByIdCard(String idCard) {
+        return copyrightRegistrationMapper.queryCopyrightRegistrationByIdCard(idCard);
     }
 }

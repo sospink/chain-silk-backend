@@ -62,7 +62,6 @@ public class CusProductController extends BaseController
     /**
      * 获取商品信息详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:goods:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Integer id)
     {

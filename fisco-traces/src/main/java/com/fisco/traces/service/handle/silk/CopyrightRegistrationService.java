@@ -18,5 +18,7 @@ public interface CopyrightRegistrationService {
     List<HashMap<String, Object>> queryAllCopyrightRegistrationOptions();
 
     CopyrightRegistration queryCopyrightRegistrationById(String traceId);
+
+    CopyrightRegistration queryCopyrightRegistrationByIdCard(String idCard);
 }
 

@@ -143,4 +143,11 @@ public class CusProduct extends BaseEntity
     @Excel(name = "部门名称")
     private String dept;
 
+    /** 商品的颜色 */
+    @Excel(name = "商品颜色")
+    private String color;
+
+    /** 织造方式 */
+    private String weavingMethod;
+
 }

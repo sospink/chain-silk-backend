@@ -58,4 +58,6 @@ public interface ICusTransService
      * @return 结果
      */
     public int deleteCusTransById(String id);
+
+    List<CusTrans> getOrderAllTrans(String id);
 }

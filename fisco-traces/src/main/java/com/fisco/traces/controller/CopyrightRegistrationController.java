@@ -29,8 +29,7 @@ public class CopyrightRegistrationController {
     }
 
     @PostMapping("/createCopyrightRegistration")
-    public AjaxResult createCopyrightRegistration(@RequestParam("file") MultipartFile file,CopyrightVo copyrightVo) {
-        copyrightVo.setWorkFile(file);
+    public AjaxResult createCopyrightRegistration(@RequestBody CopyrightVo copyrightVo) {
         Boolean result = copyrightRegistrationService.createCopyrightRegistration(copyrightVo);
         if (result) {
             return AjaxResult.success(true);
@@ -38,7 +37,6 @@ public class CopyrightRegistrationController {
             return AjaxResult.error();
         }
     }
-//
     @GetMapping("/queryAllCopyrightRegistration")
     public AjaxResult queryAllCopyrightRegistration(){
         return AjaxResult.success(copyrightRegistrationService.queryAllCopyrightRegistration());
@@ -52,6 +50,11 @@ public class CopyrightRegistrationController {
     @GetMapping("/queryCopyrightRegistrationById")
     public AjaxResult queryCopyrightRegistrationById(@RequestParam(value="traceId") String traceId){
         return AjaxResult.success(copyrightRegistrationService.queryCopyrightRegistrationById(traceId));
+    }
+
+    @GetMapping("/queryCopyrightRegistrationByIdCard")
+    public AjaxResult queryCopyrightRegistrationByIdCard(@RequestParam(value="idCard") String idCard){
+        return AjaxResult.success(copyrightRegistrationService.queryCopyrightRegistrationByIdCard(idCard));
     }
 
 }

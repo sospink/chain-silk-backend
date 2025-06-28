@@ -24,4 +24,5 @@ public interface TraceProcessService {
 
     ArrayList<Integer> queryAllProcessStatus(String orderId);
 
+    int delivery(String orderId);
 }

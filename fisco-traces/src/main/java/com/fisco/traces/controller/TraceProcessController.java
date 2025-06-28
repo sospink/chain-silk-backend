@@ -4,10 +4,7 @@ package com.fisco.traces.controller;
 import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.service.TraceProcessService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/chain/process/")
@@ -69,5 +66,12 @@ public class TraceProcessController {
         return AjaxResult.success(traceProcessService.queryAllProcessStatus(orderId));
     }
 
+    /**
+     * 确认发货
+     */
+    @PostMapping("/delivery/{orderId}")
+    public AjaxResult delivery(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.delivery(orderId));
+    }
 }
 

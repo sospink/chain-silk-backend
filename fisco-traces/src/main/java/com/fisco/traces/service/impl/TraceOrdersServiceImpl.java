@@ -1,16 +1,23 @@
 package com.fisco.traces.service.impl;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 
-import com.fisco.common.core.domain.entity.SysDept;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.TypeReference;
 import com.fisco.common.core.domain.model.LoginUser;
 import com.fisco.common.utils.DateUtils;
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.common.utils.uuid.IdUtils;
 import com.fisco.framework.web.service.TokenService;
-import com.fisco.traces.domain.customized.CusOrder;
+import com.fisco.traces.domain.CusOrderProcess;
 import com.fisco.traces.domain.customized.CusProcess;
+import com.fisco.traces.domain.vo.SupplierProcessVo;
+import com.fisco.traces.mapper.CusOrderProcessMapper;
+import com.fisco.traces.mapper.SupplierProcessMapper;
 import com.fisco.traces.mapper.customized.CusProcessMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,7 +45,8 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
     @Autowired
     private CusProcessMapper cusProcessMapper;
 
-
+    @Autowired
+    private CusOrderProcessMapper cusOrderProcessMapper;
     /**
      * 查询orders
      * 
@@ -139,6 +147,50 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
             traceOrdersList = traceOrdersMapper.selectTraceOrdersByDept(deptName);
             return traceOrdersList;
         }
+        return traceOrdersList;
+    }
+
+    @Override
+    public HashMap<String, Object> selectSmartProductInfoByOrderId(String orderId) {
+        // 查询订单溯源信息
+        TraceOrders traceOrder = traceOrdersMapper.selectTraceOrdersById(orderId);
+
+        // 查询订单的所有工序溯源
+        CusProcess cusProcess = new CusProcess();
+        cusProcess.setOrderId(orderId);
+        List<CusProcess> cusProcesses = cusProcessMapper.selectCusProcessList(cusProcess);
+
+        // 查询订单的工序匹配溯源信息
+        CusOrderProcess cusOrderProcess = cusOrderProcessMapper.selectCusOrderProcessByOrderId(orderId);
+        List<SupplierProcessVo> supplierProcessVoList = JSON.parseObject(
+                cusOrderProcess.getProcessAllocation(),
+                new TypeReference<List<SupplierProcessVo>>() {}
+        );
+
+        HashMap<String, Object> hashMap = new HashMap<>();
+        hashMap.put("TraceOrder",traceOrder);
+        hashMap.put("SupplierProcessVoList",supplierProcessVoList);
+
+        for (CusProcess process : cusProcesses) {
+            if (process.getProcessName().equals("原料准备")) {
+                hashMap.put("RawMaterialProcess",process);
+            }else if (process.getProcessName().equals("织造")) {
+                hashMap.put("WeavingProcess",process);
+            }else if (process.getProcessName().equals("印染")) {
+                hashMap.put("PrintProcess",process);
+            }else if (process.getProcessName().equals("缝制")) {
+                hashMap.put("SeamProcess",process);
+            }else if (process.getProcessName().equals("包装")) {
+                hashMap.put("PackageProcess",process);
+            }
+        }
+        return hashMap;
+    }
+
+    @Override
+    public List<TraceOrders> selectTraceOrderListByUserId() {
+        Long userId = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getUserId();
+        List<TraceOrders> traceOrdersList = traceOrdersMapper.selectTraceOrderListByUserId(userId);
         return traceOrdersList;
     }
 }

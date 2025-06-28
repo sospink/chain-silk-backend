@@ -1,6 +1,8 @@
 package com.fisco.traces.domain.vo;
 
 
+import com.fisco.traces.domain.CusProcessReport;
+import com.fisco.traces.domain.CusTrans;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,4 +20,8 @@ public class RawMaterialTraceInfo {
     public String result;        // 检验结果
     public String status;        // 状态（如"采购中"/"已完成"）
     public String purchaseTime;  // 采购时间
+
+    private CusProcessReport cusProcessReport;
+
+    private CusTrans cusTrans;
 }
