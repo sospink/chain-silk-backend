@@ -11,7 +11,7 @@ import com.fisco.common.core.domain.BaseEntity;
  * @author fisco
  * @date 2025-06-10
  */
-public class CusProcessReport extends BaseEntity
+public class CusProcessReport
 {
     private static final long serialVersionUID = 1L;
 

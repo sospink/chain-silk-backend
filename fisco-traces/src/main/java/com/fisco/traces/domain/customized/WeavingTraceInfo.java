@@ -1,5 +1,7 @@
 package com.fisco.traces.domain.customized;
 
+import com.fisco.traces.domain.CusProcessReport;
+import com.fisco.traces.domain.CusTrans;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,4 +18,7 @@ public class WeavingTraceInfo {
     public String  producerName;  // 加工厂商
     public String  status;        // 状态（如"未开始"/"完成"）
     public String  weavingTime;   // 织造时间
+
+    private CusProcessReport cusProcessReport;
+    private CusTrans cusTrans;
 }

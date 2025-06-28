@@ -53,4 +53,14 @@ public class CusTransController extends BaseController
         return toAjax(cusTransService.insertCusTrans(cusTrans));
     }
 
+    /**
+     * 获取区块链交易记录信息详细信息
+     */
+    @GetMapping(value = "/queryAll/{id}")
+    public AjaxResult getOrderAllTrans(@PathVariable("id") String id)
+    {
+        return AjaxResult.success(cusTransService.getOrderAllTrans(id));
+    }
+
+
 }

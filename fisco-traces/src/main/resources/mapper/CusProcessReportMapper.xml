@@ -45,8 +45,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
           AND operator = #{operator}
     </select>
 
-
-        
     <insert id="insertCusProcessReport" parameterType="CusProcessReport" useGeneratedKeys="true" keyProperty="id">
         insert into cus_process_report
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -95,5 +93,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
-    
+
+
+    <!-- Query records by order_id and processName -->
+    <select id="selectCusProcessReportByOrderIdAndProcessName" resultMap="CusProcessReportResult">
+        <include refid="selectCusProcessReportVo"/>
+        WHERE
+        order_id = #{orderId}
+        AND process_name = #{processName}
+    </select>
+
 </mapper>

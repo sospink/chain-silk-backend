@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.domain.CusProduct;
+import com.fisco.traces.domain.OrderRequestParams;
 import com.fisco.traces.domain.customized.CusOrder;
 import com.fisco.traces.domain.TraceOrders;
 import com.fisco.traces.domain.vo.SupplierProcessVo;
@@ -36,10 +37,10 @@ public interface ICusOrderService
     /**
      * 新增定制订单
      *
-     * @param cusOrder 定制订单
+     * @param orderRequestParams 定制订单
      * @return 结果
      */
-    public HashMap<String, Object> insertCusOrder(CusOrder cusOrder);
+    public HashMap<String, Object> insertCusOrder(OrderRequestParams orderRequestParams);
 
     /**
      * 修改定制订单

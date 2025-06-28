@@ -18,10 +18,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="contractAddress"    column="contract_address"    />
         <result property="createTime"    column="create_time"    />
         <result property="dept"    column="dept"    />
+        <result property="productImage"    column="product_image"    />
     </resultMap>
 
     <sql id="selectTraceOrdersVo">
-        select order_id,user_id,product_name, color, size, material, craft, pattern, quantity, product_price, contract_address, create_time from trace_orders
+        select order_id,user_id,product_name, color, size, material, craft, pattern, quantity, product_price, contract_address, create_time,dept,product_image,weaving_method,status from trace_orders
     </sql>
 
     <select id="selectTraceOrdersList" parameterType="TraceOrders" resultMap="TraceOrdersResult">
@@ -38,6 +39,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="productPrice != null "> and product_price = #{productPrice}</if>
             <if test="contractAddress != null  and contractAddress != ''"> and contract_address = #{contractAddress}</if>
             <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
+            <if test="productImage != null  and productImage != ''"> and product_image = #{productImage}</if>
+            <if test="weavingMethod != null  and weavingMethod != ''"> and weaving_method = #{weavingMethod}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+
         </where>
     </select>
     
@@ -67,6 +72,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractAddress != null">contract_address,</if>
             <if test="createTime != null">create_time,</if>
             <if test="dept != null">dept,</if>
+            <if test="productImage != null">product_image,</if>
+            <if test="weavingMethod != null">weaving_method,</if>
+            <if test="status != null">status,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="orderId != null">#{orderId},</if>
@@ -82,6 +90,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractAddress != null">#{contractAddress},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="dept != null">#{dept},</if>
+            <if test="productImage != null">#{productImage},</if>
+            <if test="weavingMethod != null">#{weavingMethod},</if>
+            <if test="status != null">#{status},</if>
          </trim>
     </insert>
 
@@ -100,6 +111,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="contractAddress != null">contract_address = #{contractAddress},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="dept != null">dept = #{dept},</if>
+            <if test="productImage != null">product_image = #{productImage},</if>
+            <if test="weavingMethod != null">weaving_method = #{weavingMethod},</if>
+            <if test="status != null">status = #{status},</if>
         </trim>
         where order_id = #{orderId}
     </update>
@@ -119,6 +133,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectTraceOrdersByDept" parameterType="String" resultMap="TraceOrdersResult">
         <include refid="selectTraceOrdersVo"/>
         where dept = #{dept}
+    </select>
+
+
+
+    <select id="selectTraceOrderListByUserId" parameterType="Long" resultMap="TraceOrdersResult">
+        <include refid="selectTraceOrdersVo"/>
+        where user_id = #{userId}
     </select>
 
 </mapper>

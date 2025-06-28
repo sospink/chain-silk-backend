@@ -22,4 +22,5 @@ public interface CopyrightRegistrationMapper {
 
     CopyrightRegistration queryCopyrightRegistrationById(String traceId);
 
+    CopyrightRegistration queryCopyrightRegistrationByIdCard(String idCard);
 }

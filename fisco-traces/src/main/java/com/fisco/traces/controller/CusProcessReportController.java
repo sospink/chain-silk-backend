@@ -94,7 +94,7 @@ public class CusProcessReportController extends BaseController
     {
         String operator = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getNickName();
         cusProcessReport.setOperator(operator);
-        return toAjax(cusProcessReportService.insertCusProcessReport(cusProcessReport));
+        return AjaxResult.success(cusProcessReportService.insertCusProcessReport(cusProcessReport));
     }
 
     /**

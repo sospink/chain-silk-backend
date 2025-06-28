@@ -2,6 +2,7 @@ package com.fisco.traces.mapper.customized;
 
 import java.util.List;
 import com.fisco.traces.domain.customized.CusPattern;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 图案模板Mapper接口
@@ -58,4 +59,6 @@ public interface CusPatternMapper
      * @return 结果
      */
     public int deleteCusPatternByIds(Integer[] ids);
+
+    CusPattern selectCusPatternByName(@Param(value = "name") String name);
 }

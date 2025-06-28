@@ -3,6 +3,7 @@ package com.fisco.traces.controller.customized;
 import java.util.List;
 
 import com.fisco.traces.domain.CusProduct;
+import com.fisco.traces.domain.OrderRequestParams;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -75,9 +76,9 @@ public class CusOrderController extends BaseController
      */
     @Log(title = "定制订单", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody CusOrder cusOrder)
+    public AjaxResult add(@RequestBody OrderRequestParams orderRequestParams)
     {
-        return AjaxResult.success(cusOrderService.insertCusOrder(cusOrder));
+        return AjaxResult.success(cusOrderService.insertCusOrder(orderRequestParams));
     }
 
     /**

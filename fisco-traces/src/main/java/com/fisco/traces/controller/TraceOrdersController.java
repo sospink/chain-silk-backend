@@ -118,4 +118,25 @@ public class TraceOrdersController extends BaseController
     }
 
 
+    /**
+     * 根据订单ID查询智慧生产所有的信息
+     */
+
+    @GetMapping("/product/chain/{orderId}")
+    public AjaxResult selectSmartProductInfoByOrderId(@PathVariable(value = "orderId") String orderId) {
+        return AjaxResult.success(traceOrdersService.selectSmartProductInfoByOrderId(orderId));
+    }
+
+
+
+    /**
+     * 根据订单ID查询智慧生产所有的信息
+     */
+
+    @GetMapping("/listByUserId")
+    public TableDataInfo selectTraceOrderListByUserId() {
+        startPage();
+        List<TraceOrders> traceOrdersList = traceOrdersService.selectTraceOrderListByUserId();
+        return getDataTable(traceOrdersList);
+    }
 }

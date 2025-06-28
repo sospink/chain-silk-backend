@@ -58,4 +58,6 @@ public interface CusOrderProcessMapper
      * @return 结果
      */
     public int deleteCusOrderProcessByIds(Long[] ids);
+
+    CusOrderProcess selectCusOrderProcessByOrderId(String orderId);
 }

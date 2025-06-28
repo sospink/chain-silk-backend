@@ -11,7 +11,7 @@ import com.fisco.common.core.domain.BaseEntity;
  * @author fisco
  * @date 2025-06-11
  */
-public class CusTrans extends BaseEntity
+public class CusTrans
 {
     private static final long serialVersionUID = 1L;
 

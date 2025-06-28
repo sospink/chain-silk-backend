@@ -28,9 +28,12 @@ public class CopyrightVo {
 
     private String workName;
 
+    private String workType;
+
+    private String workTime;
+
     private String workDesc;
 
-    private MultipartFile workFile;
-
+    private String workFile;
 
 }

@@ -76,5 +76,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
-    
+
+
+
+    <select id="selectCusPatternByName" parameterType="String" resultMap="CusPatternResult">
+        <include refid="selectCusPatternVo"/>
+        where name = #{name}
+    </select>
 </mapper>

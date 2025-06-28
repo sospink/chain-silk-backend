@@ -1,5 +1,6 @@
 package com.fisco.traces.service.handle.customized;
 
+import java.util.HashMap;
 import java.util.List;
 import com.fisco.traces.domain.TraceOrders;
 
@@ -62,5 +63,9 @@ public interface ITraceOrdersService
     public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
 
     public List<TraceOrders> selectOrderListBySupplierName();
+
+    HashMap<String,Object> selectSmartProductInfoByOrderId(String orderId);
+
+    List<TraceOrders> selectTraceOrderListByUserId();
 
 }

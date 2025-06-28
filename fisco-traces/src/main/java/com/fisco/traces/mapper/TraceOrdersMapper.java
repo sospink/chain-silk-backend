@@ -62,4 +62,7 @@ public interface TraceOrdersMapper
     public List<TraceOrders> selectTraceOrdersByUserId(Integer userId);
 
     List<TraceOrders> selectTraceOrdersByDept(String deptName);
+
+    List<TraceOrders> selectTraceOrderListByUserId(Long userId);
+
 }
