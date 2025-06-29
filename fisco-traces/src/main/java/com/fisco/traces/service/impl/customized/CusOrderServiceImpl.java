@@ -278,6 +278,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 RawMaterialProcess.setStartTime(DateUtils.getNowDate());
                 RawMaterialProcess.setSupplier(supplierProcessVoList.get(0).getSupplierName());
                 RawMaterialProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(0).getProductionCycle()));
+                RawMaterialProcess.setRawStatus(0);
                 return RawMaterialProcess;
             });
 
@@ -313,6 +314,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 WeavingProcess.setStartTime(DateUtils.getNowDate());
                 WeavingProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
                 WeavingProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(1).getProductionCycle()));
+                WeavingProcess.setWeavingStatus(0);
                 return WeavingProcess;
             });
 
@@ -348,6 +350,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 PrintProcess.setStartTime(DateUtils.getNowDate());
                 PrintProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
                 PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
+                PrintProcess.setPrintStatus(0);
                 return PrintProcess;
             });
 
@@ -382,6 +385,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 SeamProcess.setStartTime(DateUtils.getNowDate());
                 SeamProcess.setSupplier(supplierProcessVoList.get(3).getSupplierName());
                 SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(3).getProductionCycle()));
+                SeamProcess.setSeamStatus(0);
                 return SeamProcess;
             });
 
@@ -416,6 +420,7 @@ public class CusOrderServiceImpl implements ICusOrderService
                 PackageProcess.setStartTime(DateUtils.getNowDate());
                 PackageProcess.setSupplier(supplierProcessVoList.get(4).getSupplierName());
                 PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(4).getProductionCycle()));
+                PackageProcess.setPackageStatus(0);
                 return PackageProcess;
             });
 

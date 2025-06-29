@@ -1,4 +1,4 @@
-package com.fisco.traces.controller;
+package com.fisco.traces.controller.customized;
 
 import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;

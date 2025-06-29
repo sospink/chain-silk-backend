@@ -96,7 +96,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
                 // 过滤请求
                 .authorizeRequests().antMatchers("/ipfs/**").permitAll()
-                // 对于登录login 验证码captchaImage 允许匿名访问
+                .antMatchers("/traces/goods/**").permitAll()
+                    // 对于登录login 验证码captchaImage 允许匿名访问
                 .antMatchers("/system/login", "/system/captchaImage").anonymous()
                 .antMatchers(
                         HttpMethod.GET,

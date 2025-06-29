@@ -2,6 +2,7 @@ package com.fisco.traces.mapper.customized;
 
 import java.util.List;
 import com.fisco.traces.domain.customized.CusProcess;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 工序信息Mapper接口
@@ -64,5 +65,5 @@ public interface CusProcessMapper
      * 查询工序信息根据订单ID和工序
      */
 
-    public CusProcess selectCusProcessByOrderIdAndName(String orderId,String processName);
+    public CusProcess selectCusProcessByOrderIdAndName(@Param(value = "orderId") String orderId, @Param(value = "processName") String processName);
 }

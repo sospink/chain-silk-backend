@@ -1,4 +1,4 @@
-package com.fisco.traces.controller;
+package com.fisco.traces.controller.silk;
 
 import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.domain.silk.CopyrightRegistration;
@@ -7,7 +7,6 @@ import com.fisco.traces.domain.vo.CopyrightVo;
 import com.fisco.traces.service.handle.silk.CopyrightRegistrationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.security.NoSuchAlgorithmException;
 
