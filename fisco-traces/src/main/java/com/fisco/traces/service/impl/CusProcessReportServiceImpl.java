@@ -16,9 +16,7 @@ import com.fisco.traces.domain.*;
 import com.fisco.traces.domain.customized.CusProcess;
 import com.fisco.traces.domain.silk.TraceTransport;
 import com.fisco.traces.domain.vo.WormVo;
-import com.fisco.traces.mapper.CusOrderProcessMapper;
-import com.fisco.traces.mapper.CusTransMapper;
-import com.fisco.traces.mapper.TraceOrdersMapper;
+import com.fisco.traces.mapper.*;
 import com.fisco.traces.mapper.customized.CusProcessMapper;
 import com.fisco.traces.mapper.silk.TraceTransportMapper;
 import com.fisco.traces.service.handle.silk.FarmerService;
@@ -29,7 +27,6 @@ import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.fisco.traces.mapper.CusProcessReportMapper;
 import com.fisco.traces.service.ICusProcessReportService;
 
 /**
@@ -62,6 +59,9 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
 
     @Autowired
     private CusProcessMapper cusProcessMapper;
+
+    @Autowired
+    private CusOrderTraceMapMapper cusOrderTraceMapMapper;
 
     /**
      * 查询加工过程管理
@@ -96,6 +96,7 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
     @Override
     public int insertCusProcessReport(CusProcessReport cusProcessReport)
     {
+        System.out.println(cusProcessReport);
         // 查询当前的用户
         SysUser user = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
 
@@ -117,6 +118,7 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             if (processName.equals("织造")) {
                 // 查询原材料的加工过程是否已经完成
                 JSONArray getRawMaterialDetails = getProcessStatusByOrderId(orderId, "getRawMaterialDetails");
+                System.out.println(getRawMaterialDetails.getString(7));
                 if (getRawMaterialDetails == null || !getRawMaterialDetails.getString(7).equals("已完成")) {
                     log.info("原材料阶段未完成，无法上报织造工序，订单ID: " + orderId);
                     return 0;
@@ -300,6 +302,12 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
 
             // 同步工序状态
             cusProcess.setRawStatus(1);
+
+            CusOrderTraceMap cusOrderTraceMap = new CusOrderTraceMap();
+            cusOrderTraceMap.setOrderId(rawMaterialPurchase.getOrderId());
+            cusOrderTraceMap.setTraceId(wormVo.getWormId());
+
+            cusOrderTraceMapMapper.insertCusOrderTraceMap(cusOrderTraceMap);
 
             traceOrdersMapper.updateTraceOrders(traceOrders);
             cusProcessMapper.updateCusProcess(cusProcess);

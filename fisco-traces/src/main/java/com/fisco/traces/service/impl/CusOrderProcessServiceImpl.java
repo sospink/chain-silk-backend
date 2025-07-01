@@ -90,4 +90,9 @@ public class CusOrderProcessServiceImpl implements ICusOrderProcessService
     {
         return cusOrderProcessMapper.deleteCusOrderProcessById(id);
     }
+
+    @Override
+    public CusOrderProcess getInfoByOrderId(String orderId) {
+        return cusOrderProcessMapper.selectCusOrderProcessByOrderId(orderId);
+    }
 }

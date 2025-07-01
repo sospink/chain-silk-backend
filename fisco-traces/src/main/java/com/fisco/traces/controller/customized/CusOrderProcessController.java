@@ -61,7 +61,6 @@ public class CusOrderProcessController extends BaseController
     /**
      * 获取订单工序分配详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:allocation:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id)
     {
@@ -99,5 +98,14 @@ public class CusOrderProcessController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(cusOrderProcessService.deleteCusOrderProcessByIds(ids));
+    }
+
+    /**
+     * 获取订单工序分配详细信息通过订单ID
+     */
+    @GetMapping(value = "/detail/{orderId}")
+    public AjaxResult getInfoByOrderId(@PathVariable("orderId") String orderId)
+    {
+        return AjaxResult.success(cusOrderProcessService.getInfoByOrderId(orderId));
     }
 }

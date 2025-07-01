@@ -63,6 +63,9 @@ public class CusProcess extends BaseEntity
     private Integer printStatus;
     private Integer seamStatus;
     private Integer packageStatus;
+
+    // 溯源ID
+    private String traceId;
 }
 
 

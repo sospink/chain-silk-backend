@@ -73,5 +73,13 @@ public class TraceProcessController {
     public AjaxResult delivery(@PathVariable(value = "orderId") String orderId){
         return AjaxResult.success(traceProcessService.delivery(orderId));
     }
+
+    /**
+     * 根据订单ID查询溯源ID
+     */
+    @GetMapping("/traceId/{orderId}")
+    public AjaxResult getTraceIdByOrderId(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.getTraceIdByOrderId(orderId));
+    }
 }
 

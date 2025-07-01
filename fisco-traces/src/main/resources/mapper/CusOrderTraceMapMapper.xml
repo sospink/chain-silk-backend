@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.CusOrderTraceMapMapper">
+    
+    <resultMap type="CusOrderTraceMap" id="CusOrderTraceMapResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="traceId"    column="trace_id"    />
+    </resultMap>
+
+    <sql id="selectCusOrderTraceMapVo">
+        select id, order_id, trace_id from cus_order_trace_map
+    </sql>
+
+    <select id="selectCusOrderTraceMapList" parameterType="CusOrderTraceMap" resultMap="CusOrderTraceMapResult">
+        <include refid="selectCusOrderTraceMapVo"/>
+        <where>  
+            <if test="orderId != null  and orderId != ''"> and order_id = #{orderId}</if>
+            <if test="traceId != null  and traceId != ''"> and trace_id = #{traceId}</if>
+        </where>
+    </select>
+    
+    <select id="selectCusOrderTraceMapById" parameterType="Integer" resultMap="CusOrderTraceMapResult">
+        <include refid="selectCusOrderTraceMapVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCusOrderTraceMap" parameterType="CusOrderTraceMap" useGeneratedKeys="true" keyProperty="id">
+        insert into cus_order_trace_map
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="traceId != null">trace_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="traceId != null">#{traceId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCusOrderTraceMap" parameterType="CusOrderTraceMap">
+        update cus_order_trace_map
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="traceId != null">trace_id = #{traceId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCusOrderTraceMapById" parameterType="Integer">
+        delete from cus_order_trace_map where id = #{id}
+    </delete>
+
+    <delete id="deleteCusOrderTraceMapByIds" parameterType="String">
+        delete from cus_order_trace_map where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectCusOrderTraceMapByOrderId" parameterType="String" resultMap="CusOrderTraceMapResult">
+        <include refid="selectCusOrderTraceMapVo"/>
+        where order_id = #{orderId}
+    </select>
+</mapper>

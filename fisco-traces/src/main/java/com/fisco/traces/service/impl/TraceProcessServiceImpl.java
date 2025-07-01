@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.fisco.common.core.domain.entity.SysUser;
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.CusOrderTraceMap;
 import com.fisco.traces.domain.CusProcessReport;
 import com.fisco.traces.domain.CusTrans;
 import com.fisco.traces.domain.TraceOrders;
@@ -13,6 +14,7 @@ import com.fisco.traces.domain.customized.SeamTraceInfo;
 import com.fisco.traces.domain.customized.WeavingTraceInfo;
 import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
 import com.fisco.traces.domain.vo.TraceOrderVo;
+import com.fisco.traces.mapper.CusOrderTraceMapMapper;
 import com.fisco.traces.mapper.CusProcessReportMapper;
 import com.fisco.traces.mapper.CusTransMapper;
 import com.fisco.traces.mapper.TraceOrdersMapper;
@@ -43,6 +45,9 @@ public class TraceProcessServiceImpl implements TraceProcessService {
 
     @Autowired
     private TraceOrdersMapper traceOrdersMapper;
+
+    @Autowired
+    private CusOrderTraceMapMapper cusOrderTraceMapMapper;
 
 
 
@@ -220,7 +225,6 @@ public class TraceProcessServiceImpl implements TraceProcessService {
             if (res == null) {
                 return new HashMap<>();
             }
-            
             RawMaterialTraceInfo rawMaterialTraceInfo = new RawMaterialTraceInfo();
             rawMaterialTraceInfo.setProductId(orderId);
             rawMaterialTraceInfo.setStepName(res.getString(1));
@@ -236,7 +240,8 @@ public class TraceProcessServiceImpl implements TraceProcessService {
             if (rawMaterialTraceInfo.getBatchNumber() != null) {
                 cusTran = cusTransMapper.selectCusTransById(rawMaterialTraceInfo.getBatchNumber());
             }
-            
+
+            System.out.println(rawMaterialTraceInfo);
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("RawMaterialTraceInfo", rawMaterialTraceInfo);
             hashMap.put("CusTran", cusTran);
@@ -301,5 +306,10 @@ public class TraceProcessServiceImpl implements TraceProcessService {
         TraceOrders traceOrders = traceOrdersMapper.selectTraceOrdersById(orderId);
         traceOrders.setStatus(OrderStatus.SHIPPED.STATUS);
         return traceOrdersMapper.updateTraceOrders(traceOrders);
+    }
+
+    @Override
+    public CusOrderTraceMap getTraceIdByOrderId(String orderId) {
+        return cusOrderTraceMapMapper.selectCusOrderTraceMapByOrderId(orderId);
     }
 }

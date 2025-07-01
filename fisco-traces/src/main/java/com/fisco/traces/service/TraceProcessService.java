@@ -1,5 +1,6 @@
 package com.fisco.traces.service;
 
+import com.fisco.traces.domain.CusOrderTraceMap;
 import com.fisco.traces.domain.TraceOrders;
 import com.fisco.traces.domain.customized.*;
 import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
@@ -25,4 +26,6 @@ public interface TraceProcessService {
     ArrayList<Integer> queryAllProcessStatus(String orderId);
 
     int delivery(String orderId);
+
+    CusOrderTraceMap getTraceIdByOrderId(String orderId);
 }
