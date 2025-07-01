@@ -5,6 +5,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.fisco.common.annotation.DataScope;
@@ -52,6 +53,14 @@ public class SysUserServiceImpl implements ISysUserService
 
     @Autowired
     private ISysConfigService configService;
+
+    private static String ownerAddress;
+
+
+    @Value("${system.contract.owner.address}")
+    private void setOwnerAddress(String _addr) {
+        ownerAddress = _addr;
+    }
 
     /**
      * 根据条件分页查询用户列表
@@ -211,6 +220,7 @@ public class SysUserServiceImpl implements ISysUserService
     @Transactional
     public int insertUser(SysUser user)
     {
+        user.setChainAccount(ownerAddress);
         // 新增用户信息
         int rows = userMapper.insertUser(user);
         // 新增用户岗位关联

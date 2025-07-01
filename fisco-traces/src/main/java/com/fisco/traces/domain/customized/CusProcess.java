@@ -2,6 +2,9 @@ package com.fisco.traces.domain.customized;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.fisco.common.annotation.Excel;
@@ -13,6 +16,9 @@ import com.fisco.common.core.domain.BaseEntity;
  * @author fisco
  * @date 2025-05-29
  */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class CusProcess extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -52,99 +58,14 @@ public class CusProcess extends BaseEntity
     @Excel(name = "合约地址")
     private String contractAddress;
 
-    public void setProcessId(String processId) 
-    {
-        this.processId = processId;
-    }
+    private Integer rawStatus;
+    private Integer weavingStatus;
+    private Integer printStatus;
+    private Integer seamStatus;
+    private Integer packageStatus;
 
-    public String getProcessId() 
-    {
-        return processId;
-    }
-    public void setProcessName(String processName) 
-    {
-        this.processName = processName;
-    }
-
-    public String getProcessName() 
-    {
-        return processName;
-    }
-    public void setDescription(String description) 
-    {
-        this.description = description;
-    }
-
-    public String getDescription() 
-    {
-        return description;
-    }
-    public void setDuration(String duration) 
-    {
-        this.duration = duration;
-    }
-
-    public String getDuration() 
-    {
-        return duration;
-    }
-    public void setStartTime(Date startTime) 
-    {
-        this.startTime = startTime;
-    }
-
-    public Date getStartTime() 
-    {
-        return startTime;
-    }
-    public void setOverTime(Date overTime) 
-    {
-        this.overTime = overTime;
-    }
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
-    }
-
-    public String getOrderId() {
-        return orderId;
-    }
-
-    public Date getOverTime()
-    {
-        return overTime;
-    }
-    public void setContractAddress(String contractAddress) 
-    {
-        this.contractAddress = contractAddress;
-    }
-
-    public String getContractAddress() 
-    {
-        return contractAddress;
-    }
-
-
-    public void setSupplier(String supplier)
-    {
-        this.supplier = supplier;
-    }
-
-    public String  getSupplier()
-    {
-        return supplier;
-    }
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("processId", getProcessId())
-            .append("orderId", getOrderId())
-            .append("supplier", getOrderId())
-            .append("processName", getProcessName())
-            .append("description", getDescription())
-            .append("duration", getDuration())
-            .append("startTime", getStartTime())
-            .append("overTime", getOverTime())
-            .append("contractAddress", getContractAddress())
-            .toString();
-    }
+    // 溯源ID
+    private String traceId;
 }
+
+

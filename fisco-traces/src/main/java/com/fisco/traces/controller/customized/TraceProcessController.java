@@ -1,4 +1,4 @@
-package com.fisco.traces.controller;
+package com.fisco.traces.controller.customized;
 
 
 import com.fisco.common.core.domain.AjaxResult;
@@ -72,6 +72,14 @@ public class TraceProcessController {
     @PostMapping("/delivery/{orderId}")
     public AjaxResult delivery(@PathVariable(value = "orderId") String orderId){
         return AjaxResult.success(traceProcessService.delivery(orderId));
+    }
+
+    /**
+     * 根据订单ID查询溯源ID
+     */
+    @GetMapping("/traceId/{orderId}")
+    public AjaxResult getTraceIdByOrderId(@PathVariable(value = "orderId") String orderId){
+        return AjaxResult.success(traceProcessService.getTraceIdByOrderId(orderId));
     }
 }
 

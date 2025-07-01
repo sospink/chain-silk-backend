@@ -14,10 +14,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="startTime"    column="start_time"    />
         <result property="overTime"    column="over_time"    />
         <result property="contractAddress"    column="contract_address"    />
+        <result property="rawStatus"    column="raw_status"    />
+        <result property="weavingStatus"    column="weaving_status"    />
+        <result property="printStatus"    column="print_status"    />
+        <result property="seamStatus"    column="seam_status"    />
+        <result property="packageStatus"    column="package_status"    />
     </resultMap>
 
     <sql id="selectCusProcessVo">
-        select process_id,order_id,supplier, process_name, description, duration, start_time, over_time, contract_address from cus_process
+        select process_id,order_id,supplier, process_name, description, duration, start_time, over_time, contract_address,raw_status,weaving_status,print_status,seam_status,package_status from cus_process
     </sql>
 
     <select id="selectCusProcessList" parameterType="CusProcess" resultMap="CusProcessResult">
@@ -57,6 +62,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="startTime != null">start_time,</if>
             <if test="overTime != null">over_time,</if>
             <if test="contractAddress != null">contract_address,</if>
+            <if test="rawStatus != null">raw_status,</if>
+            <if test="weavingStatus != null">weaving_status,</if>
+            <if test="printStatus  != null">print_status,</if>
+            <if test="seamStatus  != null">seam_status,</if>
+            <if test="packageStatus != null">package_status,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="processId != null">#{processId},</if>
@@ -68,6 +78,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="startTime != null">#{startTime},</if>
             <if test="overTime != null">#{overTime},</if>
             <if test="contractAddress != null">#{contractAddress},</if>
+            <if test="rawStatus != null">#{rawStatus},</if>
+            <if test="weavingStatus != null">#{weavingStatus},</if>
+            <if test="printStatus  != null">#{printStatus},</if>
+            <if test="seamStatus  != null">#{seamStatus},</if>
+            <if test="packageStatus != null">#{packageStatus},</if>
          </trim>
     </insert>
 
@@ -82,6 +97,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="startTime != null">start_time = #{startTime},</if>
             <if test="overTime != null">over_time = #{overTime},</if>
             <if test="contractAddress != null">contract_address = #{contractAddress},</if>
+            <if test="rawStatus != null">raw_status = #{rawStatus},</if>
+            <if test="weavingStatus != null">weaving_status = #{weavingStatus},</if>
+            <if test="printStatus  != null">print_status = #{printStatus},</if>
+            <if test="seamStatus  != null">seam_status = #{seamStatus},</if>
+            <if test="packageStatus != null">package_status = #{packageStatus},</if>
         </trim>
         where process_id = #{processId}
     </update>

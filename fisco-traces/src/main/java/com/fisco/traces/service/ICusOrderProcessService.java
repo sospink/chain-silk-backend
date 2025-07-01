@@ -58,4 +58,6 @@ public interface ICusOrderProcessService
      * @return 结果
      */
     public int deleteCusOrderProcessById(Long id);
+
+    CusOrderProcess getInfoByOrderId(String orderId);
 }
