@@ -482,7 +482,15 @@ contract ChainStartCareer {
     // 构造函数：初始化原料步骤
     function createRawMaterial(
         string memory _productId,
-        string memory _stepName,
+        string memory _stepName
+    ) public {
+        RawMaterialItem RawMaterial = new RawMaterialItem(_productId,_stepName);
+        RawMaterialAddressMap[_productId] = address(RawMaterial);
+    }
+
+    // 仅加工方更新状态
+    function updateRawMaterialStatus(
+        string memory _productId,        
         string memory _batchNumber,
         string memory _materialType,
         string memory _materialSource,
@@ -490,14 +498,8 @@ contract ChainStartCareer {
         string memory _result,
         string memory _purchaseTime
     ) public {
-        RawMaterialItem RawMaterial = new RawMaterialItem(_productId,_stepName,_batchNumber,_materialType,_materialSource,_quality,_result,_purchaseTime);
-        RawMaterialAddressMap[_productId] = address(RawMaterial);
-    }
-
-    // 仅加工方更新状态
-    function updateRawMaterialStatus(string memory _productId,string memory newStatus,string memory newPurchaseTime) public {
         RawMaterialItem RawMaterial = RawMaterialItem(RawMaterialAddressMap[_productId]);
-        RawMaterial.updateStatus(newStatus,newPurchaseTime);
+        RawMaterial.updateStatus(_batchNumber,_materialType,_materialSource,_quality,_result,_purchaseTime);
     }
     
     // 查询织造详细
