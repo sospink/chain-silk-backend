@@ -14,35 +14,35 @@ contract RawMaterialItem {
     string public materialSource;// 原料来源
     string public quality;       // 质量等级
     string public result;        // 检验结果
-    string public status;        // 状态（如"采购中"/"已出库"）
+    string public status;        // 状态（如"采购中"/"已完成"）
     string public purchaseTime;  // 采购时间
 
     // 构造函数：初始化原料步骤
     constructor(
         string memory _productId,
-        string memory _stepName,
+        string memory _stepName
+    ) public {
+        productId = _productId;
+        stepName = _stepName;
+        status = "采购中";
+    }
+
+    // 仅加工方更新状态
+    function updateStatus(        
         string memory _batchNumber,
         string memory _materialType,
         string memory _materialSource,
         string memory _quality,
         string memory _result,
         string memory _purchaseTime
-    ) public {
-        productId = _productId;
-        stepName = _stepName;
+    ) external {
         batchNumber = _batchNumber;
         materialType = _materialType;
         materialSource = _materialSource;
         quality = _quality;
         result = _result;
-        status = "采购中";
+        status = "已完成";
         purchaseTime = _purchaseTime;
-    }
-
-    // 仅加工方更新状态
-    function updateStatus(string memory newStatus,string memory newPurchaseTime) external {
-        status = newStatus;
-        purchaseTime = newPurchaseTime;
     }
     
     // 查询织造详细
