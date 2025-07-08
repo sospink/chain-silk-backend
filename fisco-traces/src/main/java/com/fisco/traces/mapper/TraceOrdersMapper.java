@@ -2,6 +2,7 @@ package com.fisco.traces.mapper;
 
 import java.util.List;
 import com.fisco.traces.domain.TraceOrders;
+import com.fisco.traces.domain.vo.OrderNewVo;
 
 /**
  * ordersMapper接口
@@ -65,4 +66,13 @@ public interface TraceOrdersMapper
 
     List<TraceOrders> selectTraceOrderListByUserId(Long userId);
 
+    Integer selectOrderTotal();
+
+    Integer selectOrderOverTotal();
+
+    Integer selectOrderNotOverTotal();
+
+    List<TraceOrders> selectTraceOrdersListNew();
+
+    TraceOrders getLatestOrder();
 }

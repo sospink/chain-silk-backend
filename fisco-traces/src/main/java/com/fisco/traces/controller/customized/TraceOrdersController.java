@@ -36,7 +36,6 @@ public class TraceOrdersController extends BaseController
     /**
      * 查询orders列表
      */
-    @PreAuthorize("@ss.hasPermi('traces:orders:list')")
     @GetMapping("/list")
     public TableDataInfo list(TraceOrders traceOrders)
     {
@@ -61,7 +60,6 @@ public class TraceOrdersController extends BaseController
     /**
      * 获取orders详细信息
      */
-    @PreAuthorize("@ss.hasPermi('traces:orders:query')")
     @GetMapping(value = "/{orderId}")
     public AjaxResult getInfo(@PathVariable("orderId") String orderId)
     {
@@ -136,5 +134,14 @@ public class TraceOrdersController extends BaseController
         startPage();
         List<TraceOrders> traceOrdersList = traceOrdersService.selectTraceOrderListByUserId();
         return getDataTable(traceOrdersList);
+    }
+
+    /**
+     * 获取最新订单溯源详细信息
+     */
+    @GetMapping(value = "/latest")
+    public AjaxResult getLatestOrder()
+    {
+        return AjaxResult.success(traceOrdersService.getLatestOrder());
     }
 }

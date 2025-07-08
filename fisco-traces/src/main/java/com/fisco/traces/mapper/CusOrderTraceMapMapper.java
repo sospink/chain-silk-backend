@@ -60,4 +60,7 @@ public interface CusOrderTraceMapMapper
     public int deleteCusOrderTraceMapByIds(Integer[] ids);
 
     CusOrderTraceMap selectCusOrderTraceMapByOrderId(String orderId);
+
+    CusOrderTraceMap selectCusOrderTraceMapByTraceId(String traceId);
+
 }
