@@ -68,4 +68,5 @@ public interface ITraceOrdersService
 
     List<TraceOrders> selectTraceOrderListByUserId();
 
+    TraceOrders getLatestOrder();
 }

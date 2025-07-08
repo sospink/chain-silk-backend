@@ -1,7 +1,11 @@
 package com.fisco.traces.service.impl.customized;
 
 import java.util.List;
+
+import com.fisco.common.core.domain.entity.SysDept;
 import com.fisco.common.utils.DateUtils;
+import com.fisco.common.utils.ServletUtils;
+import com.fisco.framework.web.service.TokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.mapper.customized.CusOrderTraceMapper;
@@ -19,6 +23,8 @@ public class CusOrderTraceServiceImpl implements ICusOrderTraceService
 {
     @Autowired
     private CusOrderTraceMapper cusOrderTraceMapper;
+    @Autowired
+    private TokenService tokenService;
 
     /**
      * 查询订单溯源
@@ -92,4 +98,5 @@ public class CusOrderTraceServiceImpl implements ICusOrderTraceService
     {
         return cusOrderTraceMapper.deleteCusOrderTraceById(id);
     }
+
 }

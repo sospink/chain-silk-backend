@@ -8,6 +8,7 @@ import java.util.List;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
+import com.fisco.common.core.domain.entity.SysDept;
 import com.fisco.common.core.domain.model.LoginUser;
 import com.fisco.common.utils.DateUtils;
 import com.fisco.common.utils.ServletUtils;
@@ -192,5 +193,23 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
         Long userId = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getUserId();
         List<TraceOrders> traceOrdersList = traceOrdersMapper.selectTraceOrderListByUserId(userId);
         return traceOrdersList;
+    }
+
+    @Override
+    public TraceOrders getLatestOrder() {
+        SysDept dept = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept();
+        String deptName = dept.getDeptName();
+        Integer deptId = Math.toIntExact(dept.getDeptId());
+        if (deptId == 137 || deptId == 112) {
+            return new TraceOrders();
+        }
+        TraceOrders traceOrder = traceOrdersMapper.getLatestOrder();
+        String orderId = traceOrder.getOrderId();
+
+        List<CusProcess> cusProcesses = cusProcessMapper.selectCusProcessByOrderIdAndSupplier(orderId, deptName);
+        if (cusProcesses.isEmpty()) {
+            return  new TraceOrders();
+        }
+        return traceOrder;
     }
 }

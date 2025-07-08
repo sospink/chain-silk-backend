@@ -50,6 +50,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where order_id = #{orderId} AND process_name = #{processName}
     </select>
 
+    <select id="selectCusProcessByOrderIdAndSupplier" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        where order_id = #{orderId} AND supplier = #{supplier}
+    </select>
+
     <insert id="insertCusProcess" parameterType="CusProcess">
         insert into cus_process
         <trim prefix="(" suffix=")" suffixOverrides=",">

@@ -63,4 +63,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectCusOrderTraceMapVo"/>
         where order_id = #{orderId}
     </select>
+
+
+
+    <select id="selectCusOrderTraceMapByTraceId" parameterType="String" resultMap="CusOrderTraceMapResult">
+        <include refid="selectCusOrderTraceMapVo"/>
+        where trace_id = #{traceId}
+    </select>
 </mapper>

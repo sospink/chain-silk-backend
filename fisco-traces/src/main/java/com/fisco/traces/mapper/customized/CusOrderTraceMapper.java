@@ -58,4 +58,7 @@ public interface CusOrderTraceMapper
      * @return 结果
      */
     public int deleteCusOrderTraceByIds(Integer[] ids);
+
+
+
 }

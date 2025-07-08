@@ -81,5 +81,22 @@ public class TraceProcessController {
     public AjaxResult getTraceIdByOrderId(@PathVariable(value = "orderId") String orderId){
         return AjaxResult.success(traceProcessService.getTraceIdByOrderId(orderId));
     }
+
+    /**
+     * 查询溯源时查询所有的工序溯源
+     */
+    @GetMapping("/allTrace/{traceId}")
+    public AjaxResult getProcessAllTraceByOrderId(@PathVariable(value = "traceId") String traceId){
+        return AjaxResult.success(traceProcessService.getProcessAllTraceByOrderId(traceId));
+    }
+
+    /**
+     * Kuhn-Munkres算法最优匹配调度
+     */
+    @GetMapping("/Kuhn-Munkres")
+    public AjaxResult getKuhnMunkres(){
+        return AjaxResult.success(traceProcessService.queryByKuhnMunkres());
+    }
+
 }
 

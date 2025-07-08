@@ -185,10 +185,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             }
             // 如果是选择专业定制的方式
             if (isCustomized == 1) {
-                CusPattern cusPattern = cusPatternMapper.selectCusPatternByName(pattern);
-                if (cusPattern != null) {
-                    traceOrders.setPattern(cusPattern.getImageUrl());
-                }
+                traceOrders.setPattern(pattern);
                 traceOrders.setMaterial(material);
                 traceOrders.setCraft(craft);
                 traceOrders.setSize(size);
@@ -200,6 +197,10 @@ public class CusOrderServiceImpl implements ICusOrderService
             // 等待所有查询完成
             CompletableFuture.allOf(supplierFuture).join();
             List<SupplierProcessVo> supplierProcessVoList = supplierFuture.join();
+
+            // 处理织造、印染、缝制、包装
+            String[] weavingAndPrint = supplierProcessVoList.get(1).getProcess().split(",");
+            String[] seamAndPackage = supplierProcessVoList.get(2).getProcess().split(",");
 
             // 部署订单合约
             List funcParams = new ArrayList<>();
@@ -246,6 +247,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             cusOrderProcess.setProcessAllocation(JSONObject.toJSONString(supplierProcessVoList));
             
             CompletableFuture<Void> orderProcessFuture = CompletableFuture.runAsync(() -> {
+                System.out.println(cusOrderProcess);
                 cusOrderProcessMapper.insertCusOrderProcess(cusOrderProcess);
             });
 
@@ -346,10 +348,10 @@ public class CusOrderServiceImpl implements ICusOrderService
                 PrintProcess.setOrderId(traceOrders.getOrderId());
                 PrintProcess.setProcessName("印染");
                 PrintProcess.setDescription("按照规格进行染色处理");
-                PrintProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
+                PrintProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
                 PrintProcess.setStartTime(DateUtils.getNowDate());
-                PrintProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
-                PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
+                PrintProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
+                PrintProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(1).getProductionCycle()));
                 PrintProcess.setPrintStatus(0);
                 return PrintProcess;
             });
@@ -381,10 +383,10 @@ public class CusOrderServiceImpl implements ICusOrderService
                 SeamProcess.setOrderId(traceOrders.getOrderId());
                 SeamProcess.setProcessName("缝制");
                 SeamProcess.setDescription("面料整理和质量检查");
-                SeamProcess.setDuration(supplierProcessVoList.get(3).getProductionCycle().toString() + "天");
+                SeamProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
                 SeamProcess.setStartTime(DateUtils.getNowDate());
-                SeamProcess.setSupplier(supplierProcessVoList.get(3).getSupplierName());
-                SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(3).getProductionCycle()));
+                SeamProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
+                SeamProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
                 SeamProcess.setSeamStatus(0);
                 return SeamProcess;
             });
@@ -416,10 +418,10 @@ public class CusOrderServiceImpl implements ICusOrderService
                 PackageProcess.setOrderId(traceOrders.getOrderId());
                 PackageProcess.setProcessName("包装");
                 PackageProcess.setDescription("按照标准进行包装");
-                PackageProcess.setDuration(supplierProcessVoList.get(4).getProductionCycle().toString() + "天");
+                PackageProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
                 PackageProcess.setStartTime(DateUtils.getNowDate());
-                PackageProcess.setSupplier(supplierProcessVoList.get(4).getSupplierName());
-                PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(4).getProductionCycle()));
+                PackageProcess.setSupplier(supplierProcessVoList.get(2).getSupplierName());
+                PackageProcess.setOverTime(DateUtils.addDays(DateUtils.getNowDate(), supplierProcessVoList.get(2).getProductionCycle()));
                 PackageProcess.setPackageStatus(0);
                 return PackageProcess;
             });

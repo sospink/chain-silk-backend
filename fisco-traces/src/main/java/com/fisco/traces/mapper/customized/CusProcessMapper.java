@@ -66,4 +66,6 @@ public interface CusProcessMapper
      */
 
     public CusProcess selectCusProcessByOrderIdAndName(@Param(value = "orderId") String orderId, @Param(value = "processName") String processName);
+
+    public List<CusProcess> selectCusProcessByOrderIdAndSupplier(@Param(value = "orderId") String orderId, @Param(value = "supplier") String supplier);
 }

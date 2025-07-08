@@ -58,4 +58,7 @@ public interface ICusOrderTraceService
      * @return 结果
      */
     public int deleteCusOrderTraceById(Integer id);
+
+
+
 }
