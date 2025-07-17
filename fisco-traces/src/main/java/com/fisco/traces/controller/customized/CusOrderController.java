@@ -120,8 +120,12 @@ public class CusOrderController extends BaseController
         return AjaxResult.success(cusOrderService.insertCusOrderByBuyGenerate(cusProduct));
     }
 
-
     /**
-     * 快速定制生成订单
+     * 查询零售商已经发货状态
      */
+    @GetMapping("/getOrderStatus/{orderId}")
+    public AjaxResult getOrderStatus(@PathVariable(value = "orderId") String orderId)
+    {
+        return AjaxResult.success(cusOrderService.getOrderStatus(orderId));
+    }
 }

@@ -40,4 +40,6 @@ public interface TraceProcessService {
 
     List<SupplierProcessVo> queryByKuhnMunkres();
 
+    Integer querySupplierStatus();
+
 }

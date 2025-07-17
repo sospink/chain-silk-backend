@@ -98,5 +98,13 @@ public class TraceProcessController {
         return AjaxResult.success(traceProcessService.queryByKuhnMunkres());
     }
 
+    /**
+     * 查询当前部门的工序状态
+     */
+    @GetMapping("/querySupplierStatus")
+    public AjaxResult querySupplierStatus(){
+        return AjaxResult.success(traceProcessService.querySupplierStatus());
+    }
+
 }
 

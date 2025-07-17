@@ -68,4 +68,29 @@ public interface CusProcessMapper
     public CusProcess selectCusProcessByOrderIdAndName(@Param(value = "orderId") String orderId, @Param(value = "processName") String processName);
 
     public List<CusProcess> selectCusProcessByOrderIdAndSupplier(@Param(value = "orderId") String orderId, @Param(value = "supplier") String supplier);
+
+
+    List<CusProcess> getWeavingStatusList(
+            @Param(value = "deptName") String deptName,
+            @Param(value = "processName") String processName,
+            @Param(value = "processStatus") Integer processStatus
+    );
+
+    List<CusProcess> getPrintStatusList(
+            @Param(value = "deptName") String deptName,
+            @Param(value = "processName") String processName,
+            @Param(value = "processStatus") Integer processStatus
+    );
+
+    List<CusProcess> getSeamStatusList(
+            @Param(value = "deptName") String deptName,
+            @Param(value = "processName") String processName,
+            @Param(value = "processStatus") Integer processStatus
+    );
+
+    List<CusProcess> getPackageStatusList(
+            @Param(value = "deptName") String deptName,
+            @Param(value = "processName") String processName,
+            @Param(value = "processStatus") Integer processStatus
+    );
 }

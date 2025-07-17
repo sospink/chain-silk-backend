@@ -97,6 +97,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
                 // 过滤请求
                 .authorizeRequests().antMatchers("/ipfs/**").permitAll()
                 .antMatchers("/traces/goods/**").permitAll()
+                .antMatchers("/security/test").permitAll()
                     // 对于登录login 验证码captchaImage 允许匿名访问
                 .antMatchers("/system/login", "/system/captchaImage").anonymous()
                 .antMatchers(

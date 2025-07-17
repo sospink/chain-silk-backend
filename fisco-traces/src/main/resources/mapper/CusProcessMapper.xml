@@ -122,4 +122,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </delete>
 
+    <select id="getWeavingStatusList" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        WHERE supplier = #{deptName} AND process_name = #{processName} AND weaving_status = #{processStatus};
+    </select>
+    <select id="getPrintStatusList" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        WHERE supplier = #{deptName} AND process_name = #{processName} AND print_status = #{processStatus};
+    </select>
+    <select id="getSeamStatusList" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        WHERE supplier = #{deptName} AND process_name = #{processName} AND seam_status = #{processStatus};
+    </select>
+    <select id="getPackageStatusList" resultMap="CusProcessResult">
+        <include refid="selectCusProcessVo"/>
+        WHERE supplier = #{deptName} AND process_name = #{processName} AND package_status = #{processStatus};
+    </select>
 </mapper>

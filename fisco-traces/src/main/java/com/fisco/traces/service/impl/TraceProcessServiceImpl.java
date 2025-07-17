@@ -4,10 +4,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.fisco.common.core.domain.entity.SysUser;
 import com.fisco.common.utils.ServletUtils;
 import com.fisco.framework.web.service.TokenService;
-import com.fisco.traces.domain.CusOrderTraceMap;
-import com.fisco.traces.domain.CusProcessReport;
-import com.fisco.traces.domain.CusTrans;
-import com.fisco.traces.domain.TraceOrders;
+import com.fisco.traces.domain.*;
 import com.fisco.traces.domain.customized.PackageTraceInfo;
 import com.fisco.traces.domain.customized.PrintTraceInfo;
 import com.fisco.traces.domain.customized.SeamTraceInfo;
@@ -16,10 +13,7 @@ import com.fisco.traces.domain.vo.OrderNewVo;
 import com.fisco.traces.domain.vo.RawMaterialTraceInfo;
 import com.fisco.traces.domain.vo.SupplierProcessVo;
 import com.fisco.traces.domain.vo.TraceOrderVo;
-import com.fisco.traces.mapper.CusOrderTraceMapMapper;
-import com.fisco.traces.mapper.CusProcessReportMapper;
-import com.fisco.traces.mapper.CusTransMapper;
-import com.fisco.traces.mapper.TraceOrdersMapper;
+import com.fisco.traces.mapper.*;
 import com.fisco.traces.mapper.customized.OrderProcessMapper;
 import com.fisco.traces.service.TraceProcessService;
 import com.fisco.traces.utils.OrderStatus;
@@ -65,6 +59,9 @@ public class TraceProcessServiceImpl implements TraceProcessService {
     @Autowired
     private OrderProcessMapper orderProcessMapper;
 
+
+    @Autowired
+    private SupplierProcessMapper supplierProcessMapper;
 
 
 
@@ -495,7 +492,28 @@ public class TraceProcessServiceImpl implements TraceProcessService {
         log.info("最终选择了 {} 个供应商", optimalSuppliers.size());
         return optimalSuppliers;
     }
-    
+
+    @Override
+    public Integer querySupplierStatus() {
+        String deptName = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getDeptName();
+
+        SupplierProcess supplierProcess = supplierProcessMapper.querySupplierStatus(deptName);
+        if (supplierProcess == null) {
+            return 0;
+        }
+        if (supplierProcess.getProcess().equals("原料生产"))
+        {
+            return 1;
+        }
+        if (supplierProcess.getProcess().equals("织造,印染")) {
+            return 2;
+        }
+        if (supplierProcess.getProcess().equals("缝制,包装")) {
+            return 3;
+        }
+        return 0;
+    }
+
     /**
      * Kuhn-Munkres算法实现类
      * 用于解决二分图的最优匹配问题

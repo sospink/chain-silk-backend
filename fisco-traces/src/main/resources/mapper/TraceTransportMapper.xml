@@ -75,6 +75,17 @@
   <select id="listCrops" parameterType="java.lang.String" resultMap="BaseResultMap">
     select * from trace_transport where status = 2 and factory_id = #{deptId,jdbcType=INTEGER}
   </select>
+
+
+  <select id="getTraceTransportInfoByTraceId" resultMap="BaseResultMap">
+    select * from trace_transport where crops_id = #{traceId} AND factory_id = #{deptId,jdbcType=INTEGER}
+  </select>
+
+
+  <select id="getRawMaterialIsOutFactory" resultMap="BaseResultMap">
+    select * from trace_transport where crops_id = #{traceId} AND farmer_dept = #{deptName} AND factory_id = #{deptId}
+  </select>
+
   <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
     <!--
       WARNING - @mbg.generated
