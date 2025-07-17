@@ -1,6 +1,13 @@
 package com.fisco.traces.service.impl;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+
+import com.fisco.common.utils.ServletUtils;
+import com.fisco.framework.web.service.TokenService;
+import com.fisco.traces.domain.TraceOrders;
+import com.fisco.traces.mapper.TraceOrdersMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.fisco.traces.mapper.CusOrderProcessMapper;
@@ -18,6 +25,12 @@ public class CusOrderProcessServiceImpl implements ICusOrderProcessService
 {
     @Autowired
     private CusOrderProcessMapper cusOrderProcessMapper;
+
+    @Autowired
+    private TokenService tokenService;
+
+    @Autowired
+    private TraceOrdersMapper traceOrdersMapper;
 
     /**
      * 查询订单工序分配
@@ -94,5 +107,19 @@ public class CusOrderProcessServiceImpl implements ICusOrderProcessService
     @Override
     public CusOrderProcess getInfoByOrderId(String orderId) {
         return cusOrderProcessMapper.selectCusOrderProcessByOrderId(orderId);
+    }
+
+    @Override
+    public List<CusOrderProcess> getListByDeptName() {
+        String deptName = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getDeptName();
+        List<TraceOrders> traceOrdersList = traceOrdersMapper.selectTraceOrdersByDept(deptName);
+
+        ArrayList<CusOrderProcess> cusOrderProcessArrayList = new ArrayList<>();
+        // 查询每一个订单的对应工序匹配
+        for (TraceOrders traceOrders : traceOrdersList) {
+            CusOrderProcess cusOrderProcess = cusOrderProcessMapper.selectCusOrderProcessByOrderId(traceOrders.getOrderId());
+            cusOrderProcessArrayList.add(cusOrderProcess);
+        }
+        return cusOrderProcessArrayList;
     }
 }

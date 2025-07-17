@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fisco.common.core.domain.AjaxResult;
 import com.fisco.traces.domain.customized.CusProcess;
+import com.fisco.traces.domain.silk.TraceTransport;
 
 /**
  * 工序信息Service接口
@@ -65,5 +66,20 @@ public interface ICusProcessService
     public List<CusProcess> selectCusProcessListBySupplierName();
 
     public AjaxResult getIsRawMaterial();
+
+    List<CusProcess> selectProcessSupplierListDescOverStatus();
+
+    TraceTransport selectTraceTransportInfoByOrderId(String orderId);
+
+    List<CusProcess> getWeavingStatusList();
+
+    List<CusProcess> getPrintStatusList();
+
+    List<CusProcess> getSeamStatusList();
+
+    List<CusProcess> getPackageStatusList();
+
+    Integer getRawMaterialIsOutFactory(String traceId);
+
 
 }

@@ -47,6 +47,11 @@ public class MaterialServiceImpl implements MaterialService {
         return saveMaching2Chain(checkInfo);
     }
 
+    @Override
+    public TraceTransport getTraceTransportInfoByTraceIdAndDeptId(String traceId,Integer deptId) {
+        return traceTransportMapper.getTraceTransportInfoByTraceId(traceId,deptId);
+    }
+
     private Boolean saveMaching2Chain(MachingCheckInfo checkInfo) {
         List funcParams = new ArrayList<>(); //创建参数列表
         funcParams.add(checkInfo.getId());

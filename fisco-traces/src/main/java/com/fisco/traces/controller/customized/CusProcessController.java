@@ -99,6 +99,10 @@ public class CusProcessController extends BaseController
         return toAjax(cusProcessService.deleteCusProcessByIds(processIds));
     }
 
+    /**
+     * 查询供应商的工序列表
+     * @return
+     */
     @GetMapping("/supplier/list")
     public TableDataInfo getProcessSupplierList()
     {
@@ -107,10 +111,90 @@ public class CusProcessController extends BaseController
         return getDataTable(list);
     }
 
+    /**
+     * 查询供应商已完成的工序列表
+     * @return
+     */
+    @GetMapping("/supplier/list/hasFinish")
+    public TableDataInfo getProcessSupplierListDescOverStatus()
+    {
+        startPage();
+        List<CusProcess> list = cusProcessService.selectProcessSupplierListDescOverStatus();
+        return getDataTable(list);
+    }
+
+    /**
+     * 是否为原料厂商角色
+     * @return
+     */
     @GetMapping("/isRawMaterial")
     public AjaxResult getIsRawMaterial()
     {
         return cusProcessService.getIsRawMaterial();
+    }
+
+    /**
+     * 通过订单ID查询运输溯源信息
+     */
+    @GetMapping("/traceTransportInfo/{orderId}")
+    public AjaxResult getTraceTransportInfoByOrderId(@PathVariable("orderId") String orderId)
+    {
+        return AjaxResult.success(cusProcessService.selectTraceTransportInfoByOrderId(orderId));
+    }
+
+    /**
+     * 查询织造状态中的工序列表
+     */
+    @GetMapping("/getWeavingStatusList")
+    public TableDataInfo getWeavingStatusList()
+    {
+        startPage();
+        List<CusProcess> weavingStatusList = cusProcessService.getWeavingStatusList();
+        return getDataTable(weavingStatusList);
+    }
+
+    /**
+     * 查询印染状态中的工序列表
+     */
+    @GetMapping("/getPrintStatusList")
+    public TableDataInfo getPrintStatusList()
+    {
+        startPage();
+        List<CusProcess> printStatusList = cusProcessService.getPrintStatusList();
+        return getDataTable(printStatusList);
+    }
+
+    /**
+     * 查询缝制状态中的工序列表
+     */
+    @GetMapping("/getSeamStatusList")
+    public TableDataInfo getSeamStatusList()
+    {
+        startPage();
+        List<CusProcess> seamStatusList = cusProcessService.getSeamStatusList();
+        return getDataTable(seamStatusList);
+    }
+
+
+    /**
+     * 查询包装状态中的工序列表
+     */
+    @GetMapping("/getPackageStatusList")
+    public TableDataInfo getPackageStatusList()
+    {
+        startPage();
+        List<CusProcess> packageStatusList = cusProcessService.getPackageStatusList();
+        return getDataTable(packageStatusList);
+    }
+
+    /**
+     *  查询原料是否出库
+     */
+    @GetMapping("/getRawMaterialIsOutFactory/{traceId}")
+    public AjaxResult getRawMaterialIsOutFactory(@PathVariable(value = "traceId") String traceId)
+    {
+        return AjaxResult.success(cusProcessService.getRawMaterialIsOutFactory(traceId));
+
     }
 
 }

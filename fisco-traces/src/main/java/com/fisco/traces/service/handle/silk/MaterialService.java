@@ -13,4 +13,6 @@ public interface MaterialService {
     int addTransport(TraceTransport traceTransport);
 
     Boolean createMaching(MachingCheckInfo checkInfo);
+
+    TraceTransport getTraceTransportInfoByTraceIdAndDeptId(String traceId,Integer deptId);
 }

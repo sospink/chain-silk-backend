@@ -58,4 +58,6 @@ public interface SupplierProcessMapper
      * @return 结果
      */
     public int deleteSupplierProcessByIds(Long[] ids);
+
+    SupplierProcess querySupplierStatus(String deptName);
 }

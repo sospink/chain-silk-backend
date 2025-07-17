@@ -200,15 +200,24 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
         SysDept dept = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept();
         String deptName = dept.getDeptName();
         Integer deptId = Math.toIntExact(dept.getDeptId());
-        if (deptId == 137 || deptId == 112) {
+        if (deptId == 137 || deptId == 112 || deptId == 125) {
             return new TraceOrders();
         }
         TraceOrders traceOrder = traceOrdersMapper.getLatestOrder();
+        // 添加空值检查，避免空指针异常
+        if (traceOrder == null) {
+            return new TraceOrders();
+        }
+        
         String orderId = traceOrder.getOrderId();
+        // 添加orderId的空值检查
+        if (orderId == null || orderId.isEmpty()) {
+            return new TraceOrders();
+        }
 
         List<CusProcess> cusProcesses = cusProcessMapper.selectCusProcessByOrderIdAndSupplier(orderId, deptName);
-        if (cusProcesses.isEmpty()) {
-            return  new TraceOrders();
+        if (cusProcesses == null || cusProcesses.isEmpty()) {
+            return new TraceOrders();
         }
         return traceOrder;
     }
