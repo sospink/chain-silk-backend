@@ -69,4 +69,6 @@ public interface ICusOrderService
     public List<SupplierProcessVo> selectOrderProcessList(String orderId);
 
     HashMap<String, Object> insertCusOrderByBuyGenerate(CusProduct cusProduct);
+
+    Integer getOrderStatus(String orderId);
 }

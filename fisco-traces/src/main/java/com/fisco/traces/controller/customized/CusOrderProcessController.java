@@ -108,4 +108,18 @@ public class CusOrderProcessController extends BaseController
     {
         return AjaxResult.success(cusOrderProcessService.getInfoByOrderId(orderId));
     }
+
+    /**
+     * 获取订单工序分配详细信息通过零售商部门
+     */
+    @GetMapping(value = "/getListByDeptName/")
+    public TableDataInfo getListByDeptName()
+    {
+        startPage();
+        List<CusOrderProcess> listByDeptName = cusOrderProcessService.getListByDeptName();
+        return getDataTable(listByDeptName);
+    }
+
+
+
 }

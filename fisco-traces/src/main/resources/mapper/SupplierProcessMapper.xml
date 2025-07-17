@@ -82,5 +82,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
-    
+
+    <select id="querySupplierStatus" parameterType="string" resultMap="SupplierProcessResult">
+        <include refid="selectSupplierProcessVo"/>
+        where supplier_name = #{deptName}
+    </select>
 </mapper>

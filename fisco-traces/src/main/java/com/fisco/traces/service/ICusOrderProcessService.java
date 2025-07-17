@@ -60,4 +60,6 @@ public interface ICusOrderProcessService
     public int deleteCusOrderProcessById(Long id);
 
     CusOrderProcess getInfoByOrderId(String orderId);
+
+    List<CusOrderProcess> getListByDeptName();
 }

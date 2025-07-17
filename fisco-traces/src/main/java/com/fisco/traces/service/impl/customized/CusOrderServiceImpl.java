@@ -46,22 +46,6 @@ public class CusOrderServiceImpl implements ICusOrderService
     @Autowired
     private CusOrderMapper cusOrderMapper;
 
-
-    @Autowired
-    private SysUserMapper sysUserMapper;
-
-    // 工艺
-    @Autowired
-    private CusCraftMapper cusCraftMapper;
-
-    // 材质
-    @Autowired
-    private CusMaterialMapper cusMaterialMapper;
-
-    // 图案
-    @Autowired
-    private CusPatternMapper cusPatternMapper;
-
     // 生成订单
     @Autowired
     private TraceOrdersMapper traceOrdersMapper;
@@ -611,6 +595,19 @@ public class CusOrderServiceImpl implements ICusOrderService
 
 
         return null;
+    }
+
+    @Override
+    public Integer getOrderStatus(String orderId) {
+        TraceOrders traceOrders = traceOrdersMapper.selectTraceOrdersById(orderId);
+        if (traceOrders == null) {
+            return 0;
+        }
+        String status = traceOrders.getStatus();
+        if (status.equals("已发货")) {
+            return 1;
+        }
+        return 0;
     }
 
     /**

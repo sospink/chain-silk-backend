@@ -4,6 +4,7 @@ import com.fisco.common.annotation.DataSource;
 import com.fisco.common.enums.DataSourceType;
 import com.fisco.traces.domain.silk.TraceTransport;
 import com.fisco.traces.domain.vo.CropsVo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -68,4 +69,11 @@ public interface TraceTransportMapper {
     List<CropsVo> queryCropsList(Integer deptId);
 
     int updateReceiveStatus(TraceTransport traceTransport);
+
+    TraceTransport getTraceTransportInfoByTraceId(@Param(value = "traceId") String traceId,@Param(value = "deptId") Integer deptId);
+
+    TraceTransport getRawMaterialIsOutFactory(
+            @Param(value = "traceId")String traceId,
+            @Param(value = "deptName") String deptName,
+            @Param(value = "deptId") Integer deptId);
 }

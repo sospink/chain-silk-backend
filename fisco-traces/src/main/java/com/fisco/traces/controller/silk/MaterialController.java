@@ -1,6 +1,7 @@
 package com.fisco.traces.controller.silk;
 
 import com.fisco.common.core.domain.AjaxResult;
+import com.fisco.common.utils.uuid.IdUtils;
 import com.fisco.traces.domain.silk.MachingCheckInfo;
 import com.fisco.traces.domain.silk.TraceTransport;
 import com.fisco.traces.service.handle.silk.MaterialService;
@@ -47,6 +48,8 @@ public class MaterialController {
 
     @PostMapping("/createMaching")
     public AjaxResult createMaching(@RequestBody MachingCheckInfo checkInfo){
+        // 初始化ID
+        checkInfo.setId(IdUtils.simpleUUID());
         Boolean result = materialService.createMaching(checkInfo);
         if (result) {
             return AjaxResult.success(true);
