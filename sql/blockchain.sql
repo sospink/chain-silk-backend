@@ -1,17 +1,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : zgxt
+ Source Server         : localhost_3306
  Source Server Type    : MySQL
- Source Server Version : 80042 (8.0.42-0ubuntu0.20.04.1)
- Source Host           : 159.75.85.67:3306
+ Source Server Version : 80026 (8.0.26)
+ Source Host           : localhost:3306
  Source Schema         : blockchain
 
  Target Server Type    : MySQL
- Target Server Version : 80042 (8.0.42-0ubuntu0.20.04.1)
+ Target Server Version : 80026 (8.0.26)
  File Encoding         : 65001
 
- Date: 08/07/2025 16:57:06
+ Date: 09/01/2026 16:08:00
 */
 
 SET NAMES utf8mb4;
@@ -29,7 +29,7 @@ CREATE TABLE `copyright_detail`  (
   `work_desc` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL COMMENT '作品介绍',
   `work_file` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '作品附件',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 24 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 24 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of copyright_detail
@@ -50,7 +50,7 @@ CREATE TABLE `copyright_registration`  (
   `status` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
   `hash` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
   PRIMARY KEY (`copyright_registration_num`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 113159 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 113159 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of copyright_registration
@@ -72,7 +72,7 @@ CREATE TABLE `cus_craft`  (
   `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
   `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '后处理工艺表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '后处理工艺表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_craft
@@ -95,7 +95,7 @@ CREATE TABLE `cus_material`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '丝绸材质基础表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '丝绸材质基础表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_material
@@ -125,7 +125,7 @@ CREATE TABLE `cus_order`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '下单时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 68 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '定制订单主表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 68 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '定制订单主表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_order
@@ -142,13 +142,13 @@ CREATE TABLE `cus_order_notice`  (
   `order_number` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '最新订单编号',
   `order_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '最新订单时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '商品分类表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '商品分类表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_order_notice
 -- ----------------------------
-INSERT INTO `cus_order_notice` VALUES (4, '江苏纺织品制造厂', 86, 'fa937ca1893343e2ac36c55ab1d7aced', '2025-07-08 15:49:49');
-INSERT INTO `cus_order_notice` VALUES (5, '杭州成品加工厂', 86, 'fa937ca1893343e2ac36c55ab1d7aced', '2025-07-08 15:49:49');
+INSERT INTO `cus_order_notice` VALUES (4, '江苏纺织品制造厂', 94, '92de98a6feae4d75b0e3f9571ebfade8', '2026-01-09 15:37:08');
+INSERT INTO `cus_order_notice` VALUES (5, '杭州成品加工厂', 94, '92de98a6feae4d75b0e3f9571ebfade8', '2026-01-09 15:37:08');
 
 -- ----------------------------
 -- Table structure for cus_order_process
@@ -159,11 +159,15 @@ CREATE TABLE `cus_order_process`  (
   `order_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '订单编号',
   `process_allocation` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL COMMENT '工序分配',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 163 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 167 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_order_process
 -- ----------------------------
+INSERT INTO `cus_order_process` VALUES (163, '875c1ebf7c944a8aba6b427a0025adc1', '[{\"breachCount\":0,\"id\":\"21\",\"isAssigned\":\"1\",\"process\":\"原料生产\",\"productionCycle\":1,\"reputation\":9.7,\"supplierName\":\"嘉兴丝绸原料厂\"},{\"breachCount\":0,\"id\":\"31\",\"isAssigned\":\"1\",\"process\":\"织造,印染\",\"productionCycle\":2,\"reputation\":9.6,\"supplierName\":\"江苏纺织品制造厂\"},{\"breachCount\":0,\"id\":\"33\",\"isAssigned\":\"1\",\"process\":\"缝制,包装\",\"productionCycle\":2,\"reputation\":9.7,\"supplierName\":\"杭州成品加工厂\"}]');
+INSERT INTO `cus_order_process` VALUES (164, '24b8fa07ae4748b48ef4596ef7a2400b', '[{\"breachCount\":0,\"id\":\"21\",\"isAssigned\":\"1\",\"process\":\"原料生产\",\"productionCycle\":1,\"reputation\":9.7,\"supplierName\":\"嘉兴丝绸原料厂\"},{\"breachCount\":0,\"id\":\"31\",\"isAssigned\":\"1\",\"process\":\"织造,印染\",\"productionCycle\":2,\"reputation\":9.6,\"supplierName\":\"江苏纺织品制造厂\"},{\"breachCount\":0,\"id\":\"33\",\"isAssigned\":\"1\",\"process\":\"缝制,包装\",\"productionCycle\":2,\"reputation\":9.7,\"supplierName\":\"杭州成品加工厂\"}]');
+INSERT INTO `cus_order_process` VALUES (165, 'a5efa890fdbe4e27885890c9aa67e1c8', '[{\"breachCount\":0,\"id\":\"21\",\"isAssigned\":\"1\",\"process\":\"原料生产\",\"productionCycle\":1,\"reputation\":9.7,\"supplierName\":\"嘉兴丝绸原料厂\"},{\"breachCount\":0,\"id\":\"31\",\"isAssigned\":\"1\",\"process\":\"织造,印染\",\"productionCycle\":2,\"reputation\":9.6,\"supplierName\":\"江苏纺织品制造厂\"},{\"breachCount\":0,\"id\":\"33\",\"isAssigned\":\"1\",\"process\":\"缝制,包装\",\"productionCycle\":2,\"reputation\":9.7,\"supplierName\":\"杭州成品加工厂\"}]');
+INSERT INTO `cus_order_process` VALUES (166, '92de98a6feae4d75b0e3f9571ebfade8', '[{\"breachCount\":0,\"id\":\"21\",\"isAssigned\":\"1\",\"process\":\"原料生产\",\"productionCycle\":1,\"reputation\":9.7,\"supplierName\":\"嘉兴丝绸原料厂\"},{\"breachCount\":0,\"id\":\"31\",\"isAssigned\":\"1\",\"process\":\"织造,印染\",\"productionCycle\":2,\"reputation\":9.6,\"supplierName\":\"江苏纺织品制造厂\"},{\"breachCount\":0,\"id\":\"33\",\"isAssigned\":\"1\",\"process\":\"缝制,包装\",\"productionCycle\":2,\"reputation\":9.7,\"supplierName\":\"杭州成品加工厂\"}]');
 
 -- ----------------------------
 -- Table structure for cus_order_trace
@@ -180,7 +184,7 @@ CREATE TABLE `cus_order_trace`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上链时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `order_id`(`order_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '订单区块链溯源表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '订单区块链溯源表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_order_trace
@@ -195,7 +199,7 @@ CREATE TABLE `cus_order_trace_map`  (
   `order_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '订单ID',
   `trace_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '溯源ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_order_trace_map
@@ -214,7 +218,7 @@ CREATE TABLE `cus_pattern`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '图案模板表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '图案模板表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_pattern
@@ -256,11 +260,31 @@ CREATE TABLE `cus_process`  (
   `seam_status` int NULL DEFAULT NULL COMMENT '缝制状态',
   `package_status` int NULL DEFAULT NULL COMMENT '包装状态',
   PRIMARY KEY (`process_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '工序信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '工序信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_process
 -- ----------------------------
+INSERT INTO `cus_process` VALUES ('0a25b7afaf48445cb281bd857fce200f', 'a5efa890fdbe4e27885890c9aa67e1c8', '杭州成品加工厂', '包装', '按照标准进行包装', '2天', '2026-01-09 14:22:48', '2026-01-11 14:22:48', '0x4eb5c29aa4c5d0b97a55854e86e21f4c2a7498d7', NULL, NULL, NULL, NULL, 0);
+INSERT INTO `cus_process` VALUES ('0d5e94e12eb34de69aaa54415f21c987', 'a5efa890fdbe4e27885890c9aa67e1c8', '杭州成品加工厂', '缝制', '面料整理和质量检查', '2天', '2026-01-09 14:22:48', '2026-01-11 14:22:48', '0xeabcb1a1d3e75d6c6638ecded7fe6a3976a2640f', NULL, NULL, NULL, 0, NULL);
+INSERT INTO `cus_process` VALUES ('0e21f3fbbe8d44019dc497a7ac9ce4e0', '24b8fa07ae4748b48ef4596ef7a2400b', '嘉兴丝绸原料厂', '原料准备', '正在采购丝绸原料中', '1天', '2025-09-16 19:47:01', '2025-09-17 19:47:01', '0x05573765788cb74f12e4f5081f3f73f4b8a0677c', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('15d1cc9a801747dd98d6150a2953082a', '92de98a6feae4d75b0e3f9571ebfade8', '江苏纺织品制造厂', '织造', '使用自动织机进行织造', '2天', '2026-01-09 15:37:08', '2026-01-11 15:37:08', '0x43bb393396913a65a8a0d7e7bd7246f10c3e8746', NULL, 0, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('29e383cf5cb04c88bfa0acfb481d6fb2', 'a5efa890fdbe4e27885890c9aa67e1c8', '嘉兴丝绸原料厂', '原料准备', '正在采购丝绸原料中', '1天', '2026-01-09 14:22:48', '2026-01-10 14:22:48', '0x50dc29ed3d1eb4b4021e0801bbd5c573266e4eda', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('422e705f821f49ae817dc5f75350049d', '24b8fa07ae4748b48ef4596ef7a2400b', '杭州成品加工厂', '包装', '按照标准进行包装', '2天', '2025-09-16 19:47:01', '2025-09-18 19:47:01', '0xfa16518e12e06b6f5e2acce803cee40c3e218074', NULL, NULL, NULL, NULL, 0);
+INSERT INTO `cus_process` VALUES ('4ef37d8291b4461490f2171be6df8e66', '875c1ebf7c944a8aba6b427a0025adc1', '江苏纺织品制造厂', '织造', '使用自动织机进行织造', '2天', '2025-09-16 19:45:28', '2025-09-18 19:45:28', '0x7a1035db204201007c613adf4d4b7cbbb622d864', NULL, 0, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('5713a7c1565246a58264c3140dac27da', 'a5efa890fdbe4e27885890c9aa67e1c8', '江苏纺织品制造厂', '印染', '按照规格进行染色处理', '2天', '2026-01-09 14:22:48', '2026-01-11 14:22:48', '0xc3da61f552c8d0d2f931b1c9cbfc378e74bc0d50', NULL, NULL, 0, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('5f564e695803475e9f3bdd03c7f262f1', '875c1ebf7c944a8aba6b427a0025adc1', '嘉兴丝绸原料厂', '原料准备', '正在采购丝绸原料中', '1天', '2025-09-16 19:45:28', '2025-09-17 19:45:28', '0xc15c7f004d09e375464f2b68cd9a6263d6632a43', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('600f37577182462f943579910f5c48bd', '92de98a6feae4d75b0e3f9571ebfade8', '嘉兴丝绸原料厂', '原料准备', '正在采购丝绸原料中', '1天', '2026-01-09 15:37:08', '2026-01-10 15:37:08', '0x181de2da4c2eed3b66e61173bd4da1d3589f7641', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('65c266e26503477796699087e5cc975b', '24b8fa07ae4748b48ef4596ef7a2400b', '杭州成品加工厂', '缝制', '面料整理和质量检查', '2天', '2025-09-16 19:47:01', '2025-09-18 19:47:01', '0x5fc3869cb870279f097b25756586440de90b558d', NULL, NULL, NULL, 0, NULL);
+INSERT INTO `cus_process` VALUES ('7976d21792b245849b9fa5e9812e832e', '24b8fa07ae4748b48ef4596ef7a2400b', '江苏纺织品制造厂', '印染', '按照规格进行染色处理', '2天', '2025-09-16 19:47:01', '2025-09-18 19:47:01', '0xeed49216d840cabd7169e604ee9afcc1ecbc6b94', NULL, NULL, 0, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('81767cdbeeac4b2091ae82dc506c0ec2', '875c1ebf7c944a8aba6b427a0025adc1', '杭州成品加工厂', '缝制', '面料整理和质量检查', '2天', '2025-09-16 19:45:28', '2025-09-18 19:45:28', '0x1176e8bc32a4242897fb0e6ecbc1773fafbcb1ce', NULL, NULL, NULL, 0, NULL);
+INSERT INTO `cus_process` VALUES ('86cddfd88ff34181bca85759c6565f62', '24b8fa07ae4748b48ef4596ef7a2400b', '江苏纺织品制造厂', '织造', '使用自动织机进行织造', '2天', '2025-09-16 19:47:01', '2025-09-18 19:47:01', '0xfbcb4b0bfffd3cf7a6df8d36d0dc7310300fc6c6', NULL, 0, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('8b8a895757564995a6e56db87cca37e8', '875c1ebf7c944a8aba6b427a0025adc1', '江苏纺织品制造厂', '印染', '按照规格进行染色处理', '2天', '2025-09-16 19:45:28', '2025-09-18 19:45:28', '0xe442dcba6c3e17255e6114bc4adba56554992f7b', NULL, NULL, 0, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('a14e3be4a4274bc88cff3eaa961bcbd7', '92de98a6feae4d75b0e3f9571ebfade8', '杭州成品加工厂', '包装', '按照标准进行包装', '2天', '2026-01-09 15:37:08', '2026-01-11 15:37:08', '0x19c74b2f95c9f8a4d6a40da89208050792c0abd8', NULL, NULL, NULL, NULL, 0);
+INSERT INTO `cus_process` VALUES ('a639cb6c1832487db8293257912f6de2', '92de98a6feae4d75b0e3f9571ebfade8', '杭州成品加工厂', '缝制', '面料整理和质量检查', '2天', '2026-01-09 15:37:08', '2026-01-11 15:37:08', '0x975a3d8b24f20ff992fb86ac583d23e57607a498', NULL, NULL, NULL, 0, NULL);
+INSERT INTO `cus_process` VALUES ('df3a0f1885794fa59a2493bc51f26d01', '92de98a6feae4d75b0e3f9571ebfade8', '江苏纺织品制造厂', '印染', '按照规格进行染色处理', '2天', '2026-01-09 15:37:08', '2026-01-11 15:37:08', '0x7e457396fde8fa7c114032857eba7e047b0fa770', NULL, NULL, 0, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('e48f76e2351b4efda273536be6c83813', 'a5efa890fdbe4e27885890c9aa67e1c8', '江苏纺织品制造厂', '织造', '使用自动织机进行织造', '2天', '2026-01-09 14:22:48', '2026-01-11 14:22:48', '0x9bd85490811d492c9ddfe3001af7c56e9f1e2f54', NULL, 0, NULL, NULL, NULL);
+INSERT INTO `cus_process` VALUES ('fa5b30224b464a87a1627aefaa8ffbe3', '875c1ebf7c944a8aba6b427a0025adc1', '杭州成品加工厂', '包装', '按照标准进行包装', '2天', '2025-09-16 19:45:28', '2025-09-18 19:45:28', '0x6937b68fbc70085e3d3b4d239239597a3425cd21', NULL, NULL, NULL, NULL, 0);
 
 -- ----------------------------
 -- Table structure for cus_process_report
@@ -276,7 +300,7 @@ CREATE TABLE `cus_process_report`  (
   `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '加工过程',
   `over_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '完成时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_process_report
@@ -323,24 +347,24 @@ CREATE TABLE `cus_product`  (
   `weaving_method` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '织造方式',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `product_number`(`product_number` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '商品信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '商品信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_product
 -- ----------------------------
-INSERT INTO `cus_product` VALUES (7, '月影碎花丝绸旗袍', '《月影碎花旗袍：织就银河落九天的东方密语》', 1999.00, 999, '7336652620422975488', 'S', 0, '100%桑蚕丝', '江苏省苏州市', '2025-06-06 15:18:13', '侧开裾 錾花 织造', '匠人于子夜打捞浸透露水的双宫茧，指尖以太极推手之韵抽丝，九煮九晒方得银河倾泻般的丝缕。每寸绸面暗藏八百道冰裂纹，需用岭南乌木机以0.1秒/针的韵律织造，方能在走动时漾出碎月浮动的光影。', '老匠人以和田玉砑光刀在丝绸背面游走，借光线折射让牡丹暗纹从经纬间苏醒。领口七道隐褶暗合北斗走向，每褶需用冰镇翡翠尺归拔三昼夜，成就月色流淌时的颈部弧光。', '当1286根蚕丝在月光下共鸣，您将触摸到盛唐霓裳羽衣的残韵——这不是衣裳，是匠人用三十年光阴雕琢的、可穿在身上的泠泠月色。', '张明华', 'QmeWpvqggMWxkdiy5ck9LX7ieLmaGbMXgEtsssF9dKWuse', 30, '苏绣非遗传承人', 280, '12道', 'QmR93GsiySmNH1WAbyd8fgCEf1ftp54SDdJVq9AVDw1cRw', 'QmXKX98nUGWSVnW2Zs43Xu8etDfiQ7Q8ZSP8HHuNQ8nkud', 'QmaXUYopL38f1cgsbW3q1ALCACc6H6jTV9BXX4tvTVDb7T', 'QmaVhRVKM2BNQjA9FsyA2zmBb7qzHAR8FfXsrf6Axd7GCb', 'QmUAm5UhYELE2FnoxerXaSREnbDr1feuGgvWBcPdVyMNqv', 'QmR5sdcYaanbAuAWP2ZQaphJztoJtK2FXkqFu54CAHu4pS', '2025-06-09 15:20:48', '2025-07-01 22:02:12', '11054942777345228414', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (8, '白羽仙姿华美丝绸婚纱', '《白羽仙姿婚纱：云梭织羽的千年绝唱》', 2699.00, 1999, '7302298394620334080', 'L', 0, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '丝绸旗袍 仙鹤图案', '江南古巷深处，七代绣帛世家以缫丝声丈量光阴。甄选云雾蚕场头茬双宫茧，经「冰缫」古法淬炼——匠人需在寅时寒露中抽丝，方能凝出比雪色更纯净的泠光丝缕。', '衣身鹤羽纹以失传的「雀羽绣」演绎，老绣娘以左手捻针、右手引线的反手技法，使蚕丝线随走势折射不同银辉。', '当晨光穿透1286枚羽状针脚，您将听见丝线里封存的白鹭清鸣——这不是一件衣裳，而是匠人以银梭为笔、光阴为墨写就的羽化诗篇。', '李玉婷', 'QmfE3u7MtBjG8ye29MVo2jqcAu6a1G9HCj71jWqqvge1hM', 30, '苏绣非遗传承人', 280, '12道', 'QmSMuXsAyDfosdpT98F9b373f6vXpjs58MdtWPtnb3jxLz', 'Qmb7fag9GGCvaKTpvQt5xC4LkKZUdcDR6CkYk7opvDZWd7', 'QmRLeUfVsb67ATX4LtuD8J92NnoFbC1qmBJBVGmjJvkHeo', 'QmNegMnmj6B4ggDWidxmE3CvD7CBiwXNtjqN8L8DK9UY5x', 'QmVzEasVTGhrSYjqwKQkH1KM3TAD9qw9hMY2oLaGPNfP9V', 'QmcopoJyP6tn78p78Nr69xvt2A5xm1VpLC61twsibz6hzv', '2025-06-09 15:31:46', '2025-06-28 16:58:59', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (10, '云禅锦红逸韵旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 1399.00, 299, '7302289512476971008', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmPejHNQxwaiWBWyeimUPduFhXSPHftM9frhdLGZyycZtt', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:32:10', '2025-06-28 16:59:00', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (14, '幽蓝金绽旗袍', '《幽蓝金绽旗袍：一袭星夜鎏金绘山河》', 699.00, 299, '7302289512476971008_01', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '星夜鎏金 幽蓝绽放', '取夜雨初霁之蓝作底，采秋阳淬炼之金为纹。每寸绸面需经九次冷染热蒸，方得深邃如墨而不沉闷的幽色，金丝勾花时须闭气穿针，稍有喘息，花形便失灵韵。', '立领暗嵌七道金线骨法，沿古法‘云肩十八折’手工塑形，袖口金纹非绣而成，乃以秘传蜡染技法反复晕染十二昼夜，使花朵如在光影中徐徐绽放。', '着身回眸之际，裙摆金蕊随步态轻颤，似湖心涟漪荡开星辰——这不是一件旗袍，而是将整片夜空与晨曦披于身上的东方诗篇，是百年技艺凝成的一场静默盛放。', '陈巧玲', 'QmbUrGWgFsxfdFrih1M6htiQXFWw3cGHobgvRtv8XocTfM', 30, '苏绣非遗传承人', 280, '12道', 'QmYkRRR74UBzkhkNm2V1V1BH5LWF4Fq9N44YzLmzERBbMt', 'QmZyqZERJJAYv1mxMCbHf6DwhBFnh3hHi5vHjQpouKTeBp', 'QmPThzYoEcCpZqNmbAnYjff8PhLTo2E36o4Pk5awCv8f5N', 'Qmf7d5XGy7eMvVAhdboQ2WACZgwWRW424didFppTFWyR4h', 'QmRaESSwkeerqPo5QNsCQmwvKtcQ3KUC1SkeeEwuQnGBxe', 'QmVYkQ6WZVhatLY6HCoz5C5MifMx98gVtKhHypDqLZyy1q', '2025-06-09 15:39:23', '2025-06-28 16:59:01', '7342495408905523200', '331004200504202917', '苏州销售点', '蓝色', '平纹织');
-INSERT INTO `cus_product` VALUES (15, '朱砂绮绣旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 2699.00, 299, '7302289512476971008_02', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '程荣华', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmVvz8TTCG5w1xKyauQDbjXjsXgaE2VEMVU4ZE5p7izgcA', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:39:37', '2025-06-28 16:59:02', '7336651506055122944', '331004200504202917', '苏州销售点', '红色', '平纹织');
-INSERT INTO `cus_product` VALUES (16, '翠锦繁花旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 1399.00, 299, '7302289512476971008_03', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '李玉婷', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmU1HgBEFePfswqxpdXwrubUhtprK9YuWGDCzpnQ3fMkrf', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:39:46', '2025-06-28 16:59:03', '7342495408905523200', '331004200504202917', '苏州销售点', '紫色', '平纹织');
-INSERT INTO `cus_product` VALUES (17, '浅绯花韵旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 235.00, 299, '7302289512476971008_04', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmRbwHCrJYE4XiScs5QXytYqRyJ68ai5SAEMvF39R6gnkx', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:04', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (21, '云锦丝巾', '传统云锦工艺制作的丝巾，图案精美，质地柔软。', 699.00, 299, '7302289512476971008_05', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmRmFrAkHsVY35tb7n6rFxDGQPyCYJhDrZDynos4e8Mcnf', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:05', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (23, '江南水乡丝绸床品', '以江南水乡为灵感的丝绸床品套装，舒适透气。', 1299.00, 299, '7302289512476971008_06', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmaWqPMGWjg1bCA4Lk7vJ6zEcASo7V2DSFLs7rzHJBPNYJ', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:06', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (24, '山水画卷丝绸挂毯', '传统山水画风格的丝绸挂毯，意境深远，装饰效果佳。', 1899.00, 299, '7302289512476971008_07', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmcnWehj9upqtBkUMoTctkwBnD2cE8CCoDJ8fLZdBCLPKD', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:06', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (25, '牡丹花开丝绸旗袍', '以牡丹花为主题的现代旗袍，传统与时尚的完美结合。', 2299.00, 299, '7302289512476971008_08', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmZxhKUWFQ9XnthFJkWZpWbJwniwcCWkCwumyH93yc33M8', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:07', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (26, '蝴蝶兰丝巾', '灵感来自蝴蝶兰的丝巾，色彩鲜艳，风格现代。', 599.00, 299, '7302289512476971008_09', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmQbpfsmVWj275PvkQctk7vNmZnPjH7EG8R2dvSJZVwtbq', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:08', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
-INSERT INTO `cus_product` VALUES (27, '竹韵丝绸家居服', '竹叶图案的丝绸家居服，舒适透气，质感上乘。', 899.00, 299, '7302289512476971008_10', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmfVAcxuzPvNL31vXk6AtwLauR6GxtMiTjkhY1VQtd9rYk', 30, '苏绣非遗传承人', 280, '12道', 'QmchrisxL644h2d7xcZztUh3faBnSFBUSuyJLJiEFCr99P', 'QmaBw5M2a6h23RDEoyFRsfxXZfm4sYJ1Szjqbd3sr6uphp', 'QmRXggoYrtiterhjhEqMA9e3JqQKpFYWRHtit4uQNDokpV', 'QmeHk6Tex3jRYGVHtVxQJZqLb17o2KrWoya9ThbRdg5g8v', 'QmRdrTiERVF2ndEWP2VmL2E1w4yXsZvYezZY8Y8cDfeKdK', 'QmWdYgPiMjoa3UPHBqkVeEwJoyRaZutYUbg45fB8EBRb7w', '2025-06-09 15:40:05', '2025-06-28 16:59:10', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (7, '月影碎花丝绸旗袍', '《月影碎花旗袍：织就银河落九天的东方密语》', 1999.00, 999, '7336652620422975488', 'S', 0, '100%桑蚕丝', '江苏省苏州市', '2025-06-06 15:18:13', '侧开裾 錾花 织造', '匠人于子夜打捞浸透露水的双宫茧，指尖以太极推手之韵抽丝，九煮九晒方得银河倾泻般的丝缕。每寸绸面暗藏八百道冰裂纹，需用岭南乌木机以0.1秒/针的韵律织造，方能在走动时漾出碎月浮动的光影。', '老匠人以和田玉砑光刀在丝绸背面游走，借光线折射让牡丹暗纹从经纬间苏醒。领口七道隐褶暗合北斗走向，每褶需用冰镇翡翠尺归拔三昼夜，成就月色流淌时的颈部弧光。', '当1286根蚕丝在月光下共鸣，您将触摸到盛唐霓裳羽衣的残韵——这不是衣裳，是匠人用三十年光阴雕琢的、可穿在身上的泠泠月色。', '张明华', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:20:48', '2025-09-16 19:36:54', '11054942777345228414', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (8, '白羽仙姿华美丝绸婚纱', '《白羽仙姿婚纱：云梭织羽的千年绝唱》', 2699.00, 1999, '7302298394620334080', 'L', 0, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '丝绸旗袍 仙鹤图案', '江南古巷深处，七代绣帛世家以缫丝声丈量光阴。甄选云雾蚕场头茬双宫茧，经「冰缫」古法淬炼——匠人需在寅时寒露中抽丝，方能凝出比雪色更纯净的泠光丝缕。', '衣身鹤羽纹以失传的「雀羽绣」演绎，老绣娘以左手捻针、右手引线的反手技法，使蚕丝线随走势折射不同银辉。', '当晨光穿透1286枚羽状针脚，您将听见丝线里封存的白鹭清鸣——这不是一件衣裳，而是匠人以银梭为笔、光阴为墨写就的羽化诗篇。', '李玉婷', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmVDbr9Gfecy437B6wSQMG2avTdDEb8chFNiJM4RfJtDw2', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:31:46', '2025-09-16 19:38:41', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (10, '云禅锦红逸韵旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 1399.00, 299, '7302289512476971008', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmZrP654Sbd9yhjPj4oDnUEHqCnaXAvEtSmboU2ZiCcY6C', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:32:10', '2025-09-16 19:38:51', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (14, '幽蓝金绽旗袍', '《幽蓝金绽旗袍：一袭星夜鎏金绘山河》', 699.00, 299, '7302289512476971008_01', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '星夜鎏金 幽蓝绽放', '取夜雨初霁之蓝作底，采秋阳淬炼之金为纹。每寸绸面需经九次冷染热蒸，方得深邃如墨而不沉闷的幽色，金丝勾花时须闭气穿针，稍有喘息，花形便失灵韵。', '立领暗嵌七道金线骨法，沿古法‘云肩十八折’手工塑形，袖口金纹非绣而成，乃以秘传蜡染技法反复晕染十二昼夜，使花朵如在光影中徐徐绽放。', '着身回眸之际，裙摆金蕊随步态轻颤，似湖心涟漪荡开星辰——这不是一件旗袍，而是将整片夜空与晨曦披于身上的东方诗篇，是百年技艺凝成的一场静默盛放。', '陈巧玲', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmaUGuonWa8iCqv3jCiM9T3BMriPksEHsFGnfwEwtiMhQa', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:39:23', '2025-09-16 19:39:01', '7342495408905523200', '331004200504202917', '苏州销售点', '蓝色', '平纹织');
+INSERT INTO `cus_product` VALUES (15, '朱砂绮绣旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 2699.00, 299, '7302289512476971008_02', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '程荣华', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeLGpzLCXteF9b9RNbzd7u1pCdR4XcfssmxbEFrhZaFSH', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:39:37', '2025-09-16 19:39:07', '7336651506055122944', '331004200504202917', '苏州销售点', '红色', '平纹织');
+INSERT INTO `cus_product` VALUES (16, '翠锦繁花旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 1399.00, 299, '7302289512476971008_03', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '李玉婷', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:39:46', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '紫色', '平纹织');
+INSERT INTO `cus_product` VALUES (17, '浅绯花韵旗袍', '《绮丽红丝胸衣：血蚕金缕织就的古典焰章》', 235.00, 299, '7302289512476971008_04', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (21, '云锦丝巾', '传统云锦工艺制作的丝巾，图案精美，质地柔软。', 699.00, 299, '7302289512476971008_05', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (23, '江南水乡丝绸床品', '以江南水乡为灵感的丝绸床品套装，舒适透气。', 1299.00, 299, '7302289512476971008_06', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (24, '山水画卷丝绸挂毯', '传统山水画风格的丝绸挂毯，意境深远，装饰效果佳。', 1899.00, 299, '7302289512476971008_07', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (25, '牡丹花开丝绸旗袍', '以牡丹花为主题的现代旗袍，传统与时尚的完美结合。', 2299.00, 299, '7302289512476971008_08', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (26, '蝴蝶兰丝巾', '灵感来自蝴蝶兰的丝巾，色彩鲜艳，风格现代。', 599.00, 299, '7302289512476971008_09', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
+INSERT INTO `cus_product` VALUES (27, '竹韵丝绸家居服', '竹叶图案的丝绸家居服，舒适透气，质感上乘。', 899.00, 299, '7302289512476971008_10', 'XL', 1, '100% 天然桑蚕丝', '江苏省苏州市', '2025-06-08T16:00:00.000Z', '古典胸衣 红丝交织', '匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。', '胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。', '当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。', '王德明', 'QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk', 30, '苏绣非遗传承人', 280, '12道', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', 'Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 'Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG', 'QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6', 'QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK', '2025-06-09 15:40:05', '2025-09-16 19:38:21', '7342495408905523200', '331004200504202917', '苏州销售点', '白色', '平纹织');
 
 -- ----------------------------
 -- Table structure for cus_product_temple
@@ -354,7 +378,7 @@ CREATE TABLE `cus_product_temple`  (
   `size` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '商品尺寸',
   `inventory` int NULL DEFAULT NULL COMMENT '商品库存',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_product_temple
@@ -376,7 +400,7 @@ CREATE TABLE `cus_pt`  (
   `temple_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '模板ID',
   `dept` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '部门',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_pt
@@ -402,7 +426,7 @@ CREATE TABLE `cus_size_spec`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '标准尺寸表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '标准尺寸表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_size_spec
@@ -425,11 +449,35 @@ CREATE TABLE `cus_trans`  (
   `trans_block` int NULL DEFAULT NULL COMMENT '交易块高',
   `trans_status` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_trans
 -- ----------------------------
+INSERT INTO `cus_trans` VALUES ('0x05573765788cb74f12e4f5081f3f73f4b8a0677c', '原料供应合约', '0x8b2396c85b7cf210d22a2b8903b9c51f4082869065f1bcd31dd76e4c8ac90793', 114, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x1176e8bc32a4242897fb0e6ecbc1773fafbcb1ce', '缝制合约', '0x9f3c07e966443912ae69a558b5ab804349414ed242066dccb97a3f8eecc7fb7a', 115, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x181de2da4c2eed3b66e61173bd4da1d3589f7641', '原料供应合约', '0xc17c95f08bd88fdad1f14f65d34f00489523973ba51e6ed1349e090e70a5e880', 3, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x19c74b2f95c9f8a4d6a40da89208050792c0abd8', '包装合约', '0x77244343bf6320824261cabeb81f3575d0ed90e03e569e42905d9143b0b483ed', 7, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x43bb393396913a65a8a0d7e7bd7246f10c3e8746', '织造合约', '0x1808ca907bb50ff190cdf4ac2746d03eb3328a86fe081482f247dee9ccd429b7', 4, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x47ff55409f05d6d35cb1b7c238926325e8bff35b', '订单合约', '0x9fed1952ea223bdafbde4d79902bf14b818407f901a3e5e70bc25680fa5f332b', 2, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x4eb5c29aa4c5d0b97a55854e86e21f4c2a7498d7', '包装合约', '0x3b3d7e8ba10434f7ea10f5f0da7ba55207306f0c6494f0bdbddf01890dd68e6f', 7, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x50dc29ed3d1eb4b4021e0801bbd5c573266e4eda', '原料供应合约', '0x4790063aa08f41d86c2f0abb9f181f6758fd54e920a40c6a35c8911300df51d0', 3, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x5fc3869cb870279f097b25756586440de90b558d', '缝制合约', '0x70f7f9976439754d938e0b48c716ff000de42f60ba618c40ded90cc7e1413a98', 117, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x66040459227208696bd3179b5cb6cf72aa2e11a3', '订单合约', '0xc229996ee00b813bafbfa75f9f5095dabc1c46ca70b39d9ffb01a603b2a537e4', 113, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x68a9e53b52fdccbd40888146860238bbaf09f423', '订单合约', '0x5b64ed966fa960768919ed09779e4a3a1abe458a0c14e968510cb41b75806041', 2, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x6937b68fbc70085e3d3b4d239239597a3425cd21', '包装合约', '0xebe5975bcb97c06103d9faa8ba5601ea91c7205377245261cf805f17fe3fbd2a', 116, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x7a1035db204201007c613adf4d4b7cbbb622d864', '织造合约', '0x486c54e8b718943731f3f03485501e18b6786389872a28d534ac5ba98ccfcae7', 113, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x7e457396fde8fa7c114032857eba7e047b0fa770', '印染合约', '0x073e914bb1a4312b1cd9aa9349d6f00e7522f78006fe8b5497c4ad5b550b2476', 5, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x8202ae9a0876ac0c0b8f4d62a90af1d3c86a3b86', '订单合约', '0xaf49252cb828fe11c33d8455d333499563cc32585216abe4835237e8242d63d5', 111, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x975a3d8b24f20ff992fb86ac583d23e57607a498', '缝制合约', '0x78d71e6aa122a0081c100fbb8b2cdf0d0824b9be80bd46688c51fec7077be2b0', 6, '已上链');
+INSERT INTO `cus_trans` VALUES ('0x9bd85490811d492c9ddfe3001af7c56e9f1e2f54', '织造合约', '0x3aa62dfb9a0c630bc2a9df2efeb3f6eb9950dea894aabb76f00870a9a20e1247', 4, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xc15c7f004d09e375464f2b68cd9a6263d6632a43', '原料供应合约', '0x7e1c9485bf0c83231a48959149b7dafc0f8ac161a830b141f653ff13945bee9a', 112, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xc3da61f552c8d0d2f931b1c9cbfc378e74bc0d50', '印染合约', '0x5cd4e07fd02f28737f7d6d4f1383d01f4f8cacbfb548528c218e710f2cc3d048', 5, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xe442dcba6c3e17255e6114bc4adba56554992f7b', '印染合约', '0xb56afed1520288a6f56047c62bd34e17bb8cb67391a76cb41ee1a4bf1f27e88a', 114, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xeabcb1a1d3e75d6c6638ecded7fe6a3976a2640f', '缝制合约', '0xf2e4246363b7bcf08c7404d861b4a685173bcd60e1d69fc2436308ff1edb9901', 6, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xeed49216d840cabd7169e604ee9afcc1ecbc6b94', '印染合约', '0x555992777872a92b69b9fbdfd5016fc01e84a38aae326d5d5d23916ce244d75e', 116, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xfa16518e12e06b6f5e2acce803cee40c3e218074', '包装合约', '0x5a3102bf38da01b08acf0aff73af6142c0e4b703072339cc623905d83b2f5873', 118, '已上链');
+INSERT INTO `cus_trans` VALUES ('0xfbcb4b0bfffd3cf7a6df8d36d0dc7310300fc6c6', '织造合约', '0xd346d94f65885c5ae677a1748a10dcd9865eba1b17361594f1cd5fcc7259dede', 115, '已上链');
 
 -- ----------------------------
 -- Table structure for cus_weaving
@@ -445,7 +493,7 @@ CREATE TABLE `cus_weaving`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '织造工艺基础表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '织造工艺基础表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cus_weaving
@@ -460,25 +508,25 @@ INSERT INTO `cus_weaving` VALUES (3, '提花织', '利用提花机制作复杂�
 DROP TABLE IF EXISTS `gen_table`;
 CREATE TABLE `gen_table`  (
   `table_id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '表名称',
-  `table_comment` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '表描述',
-  `class_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '实体类名称',
-  `tpl_category` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
-  `package_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '生成包路径',
-  `module_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '生成模块名',
-  `business_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '生成业务名',
-  `function_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '生成功能名',
-  `function_author` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '生成功能作者',
-  `gen_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
-  `gen_path` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
-  `options` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '其它生成选项',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `table_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '表名称',
+  `table_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '表描述',
+  `class_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '实体类名称',
+  `tpl_category` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
+  `package_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '生成包路径',
+  `module_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '生成模块名',
+  `business_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '生成业务名',
+  `function_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '生成功能名',
+  `function_author` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '生成功能作者',
+  `gen_type` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
+  `gen_path` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `options` varchar(1000) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '其它生成选项',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 46 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 46 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '代码生成业务表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table
@@ -491,29 +539,29 @@ INSERT INTO `gen_table` VALUES (45, 'cus_order_trace_map', '订单溯源关系�
 DROP TABLE IF EXISTS `gen_table_column`;
 CREATE TABLE `gen_table_column`  (
   `column_id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_id` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '归属表编号',
-  `column_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '列名称',
-  `column_comment` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '列描述',
-  `column_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '列类型',
-  `java_type` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
-  `java_field` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
-  `is_pk` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
-  `is_increment` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
-  `is_required` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
-  `is_insert` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否为插入字段（1是）',
-  `is_edit` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
-  `is_list` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
-  `is_query` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
-  `query_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
-  `html_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
-  `dict_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
+  `table_id` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '归属表编号',
+  `column_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '列名称',
+  `column_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '列描述',
+  `column_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '列类型',
+  `java_type` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
+  `java_field` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
+  `is_pk` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
+  `is_increment` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
+  `is_required` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
+  `is_insert` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否为插入字段（1是）',
+  `is_edit` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
+  `is_list` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
+  `is_query` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
+  `query_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
+  `html_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  `dict_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
   `sort` int NULL DEFAULT NULL COMMENT '排序',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 374 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 374 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -541,7 +589,7 @@ CREATE TABLE `goods`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '商品信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '商品信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of goods
@@ -623,13 +671,13 @@ CREATE TABLE `production_info`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_blob_triggers`;
 CREATE TABLE `qrtz_blob_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `blob_data` blob NULL,
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `QRTZ_BLOB_TRIGGERS_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_blob_triggers
@@ -640,11 +688,11 @@ CREATE TABLE `qrtz_blob_triggers`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_calendars`;
 CREATE TABLE `qrtz_calendars`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `calendar_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `calendar_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `calendar` blob NOT NULL,
   PRIMARY KEY (`sched_name`, `calendar_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_calendars
@@ -655,14 +703,14 @@ CREATE TABLE `qrtz_calendars`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_cron_triggers`;
 CREATE TABLE `qrtz_cron_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `cron_expression` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `time_zone_id` varchar(80) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `cron_expression` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `time_zone_id` varchar(80) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `QRTZ_CRON_TRIGGERS_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_cron_triggers
@@ -676,21 +724,21 @@ INSERT INTO `qrtz_cron_triggers` VALUES ('fabricScheduler', 'TASK_CLASS_NAME3', 
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_fired_triggers`;
 CREATE TABLE `qrtz_fired_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `entry_id` varchar(95) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `instance_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `entry_id` varchar(95) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `instance_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `fired_time` bigint NOT NULL,
   `sched_time` bigint NOT NULL,
   `priority` int NOT NULL,
-  `state` varchar(16) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `job_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `job_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `is_nonconcurrent` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `requests_recovery` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `state` varchar(16) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `job_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `job_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `is_nonconcurrent` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `requests_recovery` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`sched_name`, `entry_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_fired_triggers
@@ -701,18 +749,18 @@ CREATE TABLE `qrtz_fired_triggers`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_job_details`;
 CREATE TABLE `qrtz_job_details`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `job_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `job_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `description` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `job_class_name` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `is_durable` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `is_nonconcurrent` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `is_update_data` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `requests_recovery` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `job_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `job_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `description` varchar(250) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `job_class_name` varchar(250) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `is_durable` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `is_nonconcurrent` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `is_update_data` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `requests_recovery` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `job_data` blob NULL,
   PRIMARY KEY (`sched_name`, `job_name`, `job_group`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_job_details
@@ -726,10 +774,10 @@ INSERT INTO `qrtz_job_details` VALUES ('fabricScheduler', 'TASK_CLASS_NAME3', 'D
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_locks`;
 CREATE TABLE `qrtz_locks`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `lock_name` varchar(40) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `lock_name` varchar(40) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   PRIMARY KEY (`sched_name`, `lock_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_locks
@@ -742,10 +790,10 @@ INSERT INTO `qrtz_locks` VALUES ('fabricScheduler', 'TRIGGER_ACCESS');
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_paused_trigger_grps`;
 CREATE TABLE `qrtz_paused_trigger_grps`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   PRIMARY KEY (`sched_name`, `trigger_group`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_paused_trigger_grps
@@ -756,12 +804,12 @@ CREATE TABLE `qrtz_paused_trigger_grps`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_scheduler_state`;
 CREATE TABLE `qrtz_scheduler_state`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `instance_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `instance_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `last_checkin_time` bigint NOT NULL,
   `checkin_interval` bigint NOT NULL,
   PRIMARY KEY (`sched_name`, `instance_name`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_scheduler_state
@@ -773,15 +821,15 @@ INSERT INTO `qrtz_scheduler_state` VALUES ('fabricScheduler', 'lenovo-ThinkSyste
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_simple_triggers`;
 CREATE TABLE `qrtz_simple_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `repeat_count` bigint NOT NULL,
   `repeat_interval` bigint NOT NULL,
   `times_triggered` bigint NOT NULL,
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `QRTZ_SIMPLE_TRIGGERS_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_simple_triggers
@@ -792,23 +840,23 @@ CREATE TABLE `qrtz_simple_triggers`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_simprop_triggers`;
 CREATE TABLE `qrtz_simprop_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `str_prop_1` varchar(512) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `str_prop_2` varchar(512) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `str_prop_3` varchar(512) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `str_prop_1` varchar(512) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `str_prop_2` varchar(512) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `str_prop_3` varchar(512) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   `int_prop_1` int NULL DEFAULT NULL,
   `int_prop_2` int NULL DEFAULT NULL,
   `long_prop_1` bigint NULL DEFAULT NULL,
   `long_prop_2` bigint NULL DEFAULT NULL,
   `dec_prop_1` decimal(13, 4) NULL DEFAULT NULL,
   `dec_prop_2` decimal(13, 4) NULL DEFAULT NULL,
-  `bool_prop_1` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `bool_prop_2` varchar(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `bool_prop_1` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `bool_prop_2` varchar(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   CONSTRAINT `QRTZ_SIMPROP_TRIGGERS_ibfk_1` FOREIGN KEY (`sched_name`, `trigger_name`, `trigger_group`) REFERENCES `qrtz_triggers` (`sched_name`, `trigger_name`, `trigger_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_simprop_triggers
@@ -819,26 +867,26 @@ CREATE TABLE `qrtz_simprop_triggers`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `qrtz_triggers`;
 CREATE TABLE `qrtz_triggers`  (
-  `sched_name` varchar(120) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `job_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `job_group` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `description` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `sched_name` varchar(120) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `job_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `job_group` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `description` varchar(250) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   `next_fire_time` bigint NULL DEFAULT NULL,
   `prev_fire_time` bigint NULL DEFAULT NULL,
   `priority` int NULL DEFAULT NULL,
-  `trigger_state` varchar(16) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `trigger_type` varchar(8) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `trigger_state` varchar(16) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `trigger_type` varchar(8) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `start_time` bigint NOT NULL,
   `end_time` bigint NULL DEFAULT NULL,
-  `calendar_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `calendar_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   `misfire_instr` smallint NULL DEFAULT NULL,
   `job_data` blob NULL,
   PRIMARY KEY (`sched_name`, `trigger_name`, `trigger_group`) USING BTREE,
   INDEX `sched_name`(`sched_name` ASC, `job_name` ASC, `job_group` ASC) USING BTREE,
   CONSTRAINT `QRTZ_TRIGGERS_ibfk_1` FOREIGN KEY (`sched_name`, `job_name`, `job_group`) REFERENCES `qrtz_job_details` (`sched_name`, `job_name`, `job_group`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of qrtz_triggers
@@ -946,7 +994,7 @@ CREATE TABLE `supplier_process`  (
   `production_cycle` int NOT NULL COMMENT '生产周期',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '供应商与工序匹配信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '供应商与工序匹配信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of supplier_process
@@ -971,7 +1019,7 @@ CREATE TABLE `supplier_process_mapping`  (
   `is_assigned` tinyint(1) NOT NULL DEFAULT 0 COMMENT '供应商是否已分配该工序',
   `assign_time` datetime NULL DEFAULT NULL COMMENT '供应商分配该工序的时间',
   PRIMARY KEY (`mapping_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '供应商与工序映射关系表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '供应商与工序映射关系表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of supplier_process_mapping
@@ -983,17 +1031,17 @@ CREATE TABLE `supplier_process_mapping`  (
 DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config`  (
   `config_id` int NOT NULL AUTO_INCREMENT COMMENT '参数主键',
-  `config_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '参数名称',
-  `config_key` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '参数键名',
-  `config_value` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '参数键值',
-  `config_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT 'N' COMMENT '系统内置（Y是 N否）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `config_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '参数名称',
+  `config_key` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '参数键名',
+  `config_value` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '参数键值',
+  `config_type` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT 'N' COMMENT '系统内置（Y是 N否）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '参数配置表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_config
@@ -1009,20 +1057,20 @@ DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept`  (
   `dept_id` bigint NOT NULL AUTO_INCREMENT COMMENT '部门id',
   `parent_id` bigint NULL DEFAULT 0 COMMENT '父部门id',
-  `ancestors` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '祖级列表',
-  `dept_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '部门名称',
+  `ancestors` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '祖级列表',
+  `dept_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '部门名称',
   `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
-  `leader` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '负责人',
-  `phone` varchar(11) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '联系电话',
-  `email` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '邮箱',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '部门状态（0正常 1停用）',
-  `del_flag` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `leader` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '负责人',
+  `phone` varchar(11) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '联系电话',
+  `email` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '邮箱',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '部门状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`dept_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 138 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 138 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '部门表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dept
@@ -1073,20 +1121,20 @@ DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data`  (
   `dict_code` bigint NOT NULL AUTO_INCREMENT COMMENT '字典编码',
   `dict_sort` int NULL DEFAULT 0 COMMENT '字典排序',
-  `dict_label` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典标签',
-  `dict_value` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典键值',
-  `dict_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
-  `css_class` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '样式属性（其他样式扩展）',
-  `list_class` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '表格回显样式',
-  `is_default` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `dict_label` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典标签',
+  `dict_value` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典键值',
+  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
+  `css_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '样式属性（其他样式扩展）',
+  `list_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '表格回显样式',
+  `is_default` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_code`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 124 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 124 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '字典数据表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_data
@@ -1150,17 +1198,17 @@ INSERT INTO `sys_dict_data` VALUES (123, 6, '熟蚕', '熟蚕', 'worm_growth_typ
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type`  (
   `dict_id` bigint NOT NULL AUTO_INCREMENT COMMENT '字典主键',
-  `dict_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典名称',
-  `dict_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `dict_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典名称',
+  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '字典类型',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_id`) USING BTREE,
   UNIQUE INDEX `dict_type`(`dict_type` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 106 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 106 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '字典类型表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_dict_type
@@ -1188,20 +1236,20 @@ INSERT INTO `sys_dict_type` VALUES (105, '蚕生长阶段', 'worm_growth_type', 
 DROP TABLE IF EXISTS `sys_job`;
 CREATE TABLE `sys_job`  (
   `job_id` bigint NOT NULL AUTO_INCREMENT COMMENT '任务ID',
-  `job_name` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT '' COMMENT '任务名称',
-  `job_group` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
-  `invoke_target` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '调用目标字符串',
-  `cron_expression` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT 'cron执行表达式',
-  `misfire_policy` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
-  `concurrent` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1暂停）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `job_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL DEFAULT '' COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `cron_expression` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT 'cron执行表达式',
+  `misfire_policy` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
+  `concurrent` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '状态（0正常 1暂停）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '备注信息',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '备注信息',
   PRIMARY KEY (`job_id`, `job_name`, `job_group`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '定时任务调度表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '定时任务调度表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_job
@@ -1216,15 +1264,15 @@ INSERT INTO `sys_job` VALUES (3, '系统默认（多参）', 'DEFAULT', 'ryTask.
 DROP TABLE IF EXISTS `sys_job_log`;
 CREATE TABLE `sys_job_log`  (
   `job_log_id` bigint NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
-  `job_name` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '任务名称',
-  `job_group` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '任务组名',
-  `invoke_target` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '调用目标字符串',
-  `job_message` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '日志信息',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
-  `exception_info` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '异常信息',
+  `job_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `job_message` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '日志信息',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
+  `exception_info` varchar(2000) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '异常信息',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   PRIMARY KEY (`job_log_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_job_log
@@ -1236,16 +1284,16 @@ CREATE TABLE `sys_job_log`  (
 DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor`  (
   `info_id` bigint NOT NULL AUTO_INCREMENT COMMENT '访问ID',
-  `user_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '用户账号',
-  `ipaddr` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '登录IP地址',
-  `login_location` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '登录地点',
-  `browser` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '浏览器类型',
-  `os` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '操作系统',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
-  `msg` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '提示消息',
+  `user_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '用户账号',
+  `ipaddr` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '登录IP地址',
+  `login_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '登录地点',
+  `browser` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '浏览器类型',
+  `os` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '操作系统',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
+  `msg` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '提示消息',
   `login_time` datetime NULL DEFAULT NULL COMMENT '访问时间',
   PRIMARY KEY (`info_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4682 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4713 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -5832,6 +5880,37 @@ INSERT INTO `sys_logininfor` VALUES (4678, 'user1', '127.0.0.1', '内网IP', 'Ch
 INSERT INTO `sys_logininfor` VALUES (4679, 'user1', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-07-08 15:28:37');
 INSERT INTO `sys_logininfor` VALUES (4680, 'user1', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-07-08 15:33:30');
 INSERT INTO `sys_logininfor` VALUES (4681, 'user1', '127.0.0.1', '内网IP', 'Chrome 13', 'Windows 10', '0', '登录成功', '2025-07-08 15:47:55');
+INSERT INTO `sys_logininfor` VALUES (4682, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2025-09-16 19:32:33');
+INSERT INTO `sys_logininfor` VALUES (4683, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '验证码错误', '2025-09-16 19:32:43');
+INSERT INTO `sys_logininfor` VALUES (4684, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:32:45');
+INSERT INTO `sys_logininfor` VALUES (4685, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:32:59');
+INSERT INTO `sys_logininfor` VALUES (4686, 'user', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2025-09-16 19:33:10');
+INSERT INTO `sys_logininfor` VALUES (4687, 'user', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2025-09-16 19:33:17');
+INSERT INTO `sys_logininfor` VALUES (4688, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:33:27');
+INSERT INTO `sys_logininfor` VALUES (4689, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:34:30');
+INSERT INTO `sys_logininfor` VALUES (4690, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:34:41');
+INSERT INTO `sys_logininfor` VALUES (4691, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:43:02');
+INSERT INTO `sys_logininfor` VALUES (4692, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:45:07');
+INSERT INTO `sys_logininfor` VALUES (4693, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:45:17');
+INSERT INTO `sys_logininfor` VALUES (4694, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:46:00');
+INSERT INTO `sys_logininfor` VALUES (4695, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:46:39');
+INSERT INTO `sys_logininfor` VALUES (4696, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:47:32');
+INSERT INTO `sys_logininfor` VALUES (4697, 'liqing', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:47:43');
+INSERT INTO `sys_logininfor` VALUES (4698, 'liqing', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2025-09-16 19:48:26');
+INSERT INTO `sys_logininfor` VALUES (4699, 'wuyong', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2025-09-16 19:48:45');
+INSERT INTO `sys_logininfor` VALUES (4700, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2026-01-09 06:13:40');
+INSERT INTO `sys_logininfor` VALUES (4701, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '验证码错误', '2026-01-09 06:13:45');
+INSERT INTO `sys_logininfor` VALUES (4702, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2026-01-09 06:14:53');
+INSERT INTO `sys_logininfor` VALUES (4703, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2026-01-09 06:14:58');
+INSERT INTO `sys_logininfor` VALUES (4704, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '验证码错误', '2026-01-09 06:15:22');
+INSERT INTO `sys_logininfor` VALUES (4705, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '用户不存在/密码错误', '2026-01-09 06:15:27');
+INSERT INTO `sys_logininfor` VALUES (4706, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2026-01-09 06:16:49');
+INSERT INTO `sys_logininfor` VALUES (4707, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2026-01-09 06:21:41');
+INSERT INTO `sys_logininfor` VALUES (4708, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '1', '验证码错误', '2026-01-09 06:22:31');
+INSERT INTO `sys_logininfor` VALUES (4709, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2026-01-09 06:22:34');
+INSERT INTO `sys_logininfor` VALUES (4710, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2026-01-09 07:36:22');
+INSERT INTO `sys_logininfor` VALUES (4711, 'admin', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '退出成功', '2026-01-09 07:36:35');
+INSERT INTO `sys_logininfor` VALUES (4712, 'user1', '127.0.0.1', '内网IP', 'Chrome 14', 'Windows 10', '0', '登录成功', '2026-01-09 07:37:00');
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -5839,25 +5918,25 @@ INSERT INTO `sys_logininfor` VALUES (4681, 'user1', '127.0.0.1', '内网IP', 'Ch
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu`  (
   `menu_id` bigint NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
-  `menu_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '菜单名称',
+  `menu_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '菜单名称',
   `parent_id` bigint NULL DEFAULT 0 COMMENT '父菜单ID',
   `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
-  `path` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '路由地址',
-  `component` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '组件路径',
+  `path` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '路由地址',
+  `component` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '组件路径',
   `is_frame` int NULL DEFAULT 1 COMMENT '是否为外链（0是 1否）',
   `is_cache` int NULL DEFAULT 0 COMMENT '是否缓存（0缓存 1不缓存）',
-  `menu_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '菜单类型（M目录 C菜单 F按钮）',
-  `visible` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '菜单状态（0显示 1隐藏）',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
-  `perms` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '权限标识',
-  `icon` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '#' COMMENT '菜单图标',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `menu_type` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '菜单类型（M目录 C菜单 F按钮）',
+  `visible` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '菜单状态（0显示 1隐藏）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
+  `perms` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '权限标识',
+  `icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '#' COMMENT '菜单图标',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`menu_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2135 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2135 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '菜单权限表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -6051,17 +6130,17 @@ INSERT INTO `sys_menu` VALUES (2130, '商品模版导出', 2125, 5, '#', '', 1, 
 DROP TABLE IF EXISTS `sys_notice`;
 CREATE TABLE `sys_notice`  (
   `notice_id` int NOT NULL AUTO_INCREMENT COMMENT '公告ID',
-  `notice_title` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '公告标题',
-  `notice_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '公告类型（1通知 2公告）',
+  `notice_title` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '公告标题',
+  `notice_type` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '公告类型（1通知 2公告）',
   `notice_content` longblob NULL COMMENT '公告内容',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '公告状态（0正常 1关闭）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '公告状态（0正常 1关闭）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`notice_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '通知公告表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '通知公告表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_notice
@@ -6075,23 +6154,23 @@ INSERT INTO `sys_notice` VALUES (2, '维护通知：2018-07-01 法布瑞系统�
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
   `oper_id` bigint NOT NULL AUTO_INCREMENT COMMENT '日志主键',
-  `title` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '模块标题',
+  `title` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '模块标题',
   `business_type` int NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
-  `method` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '方法名称',
-  `request_method` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '请求方式',
+  `method` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '方法名称',
+  `request_method` varchar(10) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '请求方式',
   `operator_type` int NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
-  `oper_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '操作人员',
-  `dept_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '部门名称',
-  `oper_url` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '请求URL',
-  `oper_ip` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '主机地址',
-  `oper_location` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '操作地点',
-  `oper_param` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '请求参数',
+  `oper_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '操作人员',
+  `dept_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '部门名称',
+  `oper_url` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '请求URL',
+  `oper_ip` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '主机地址',
+  `oper_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '操作地点',
+  `oper_param` varchar(2000) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '请求参数',
   `json_result` longblob NULL COMMENT '返回参数',
   `status` int NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
-  `error_msg` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '错误消息',
+  `error_msg` varchar(2000) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '错误消息',
   `oper_time` datetime NULL DEFAULT NULL COMMENT '操作时间',
   PRIMARY KEY (`oper_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1254 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1280 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -6569,6 +6648,32 @@ INSERT INTO `sys_oper_log` VALUES (1250, '加工过程管理', 1, 'com.fisco.tra
 INSERT INTO `sys_oper_log` VALUES (1251, '用户头像', 2, 'com.fisco.web.controller.system.SysProfileController.avatar()', 'POST', 1, 'admin', NULL, '/system/user/profile/avatar', '127.0.0.1', '内网IP', '', 0x6E756C6C, 1, 'java.io.FileNotFoundException: C:\\Users\\Z\\AppData\\Local\\Temp\\null\\avatar\\2025\\07\\08\\e684b9dd-0493-4f88-8485-4653b42e7351.jpeg (系统找不到指定的路径。)', '2025-07-08 14:59:48');
 INSERT INTO `sys_oper_log` VALUES (1252, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":8,\"retailer\":\"苏州销售点\",\"price\":1259,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"柞蚕丝\",\"size\":\"XXL 200cm x 70cm\",\"isCustomized\":1,\"craft\":\"手工蜡染\",\"pattern\":\"AI创作: 蛇\",\"weavingName\":\"缎纹织\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307833393732306166333036633130626635643032373835646136653463656132626465643636653039222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C226F76657254696D65223A313735323133333233383638352C22706172616D73223A7B7D2C2270726F636573734964223A223738386237336339383232393461373538393830613234313730633332663439222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313735313936303433383638352C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307864303565346131346235313934623062666335623239393039376235363266336130386634386463222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C226F76657254696D65223A313735323133333233383638312C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A223461323532306637373566663436636339396632646332343931626132333735222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313735313936303433383638312C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307835336566353434343239643064373965646561303835333930646663383562333930353633653638222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C226F76657254696D65223A313735323133333233383638312C22706172616D73223A7B7D2C2270726F636573734964223A226130383063633835316238383463386638363733316633643034393161303439222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313735313936303433383638312C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307836393837636337616461343663373634306566323836343262363437356530646661346334616333222C226372616674223A22E6898BE5B7A5E89CA1E69F93222C2263726561746554696D65223A313735313936303433353830382C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A22E69F9EE89A95E4B89D222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C22706172616D73223A7B7D2C227061747465726E223A22516D524C6555665673623637415458344C747544384A39324E6E6F46624331716D424A4256476D6A4A766B48656F222C2270726F64756374496D616765223A22516D534D755873417944666F73647054393846396233373366367658706A7335384D64745750746E62336A784C7A222C2270726F647563744E616D65223A22E799BDE7BEBDE4BB99E5A7BFE58D8EE7BE8EE4B89DE7BBB8E5A99AE7BAB1222C2270726F647563745072696365223A313235392C227175616E74697479223A312C2273697A65223A2258584C20323030636D2078203730636D222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E7BC8EE7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307836616239626131363030393065313638376331336233393238383463653731386536363637303439222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C226F76657254696D65223A313735323034363833383638312C22706172616D73223A7B7D2C2270726F636573734964223A223463636631396566643063613464383161323637363536353964636466386631222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313735313936303433383638312C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307862616235376463336331313365393432366639386538643034396466383734323262353339663233222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223866313435353563616430303434346138663235383434313530626237613565222C226F76657254696D65223A313735323133333233383638312C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A223832613539326130326364353436396261613733613337646564373764323163222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313735313936303433383638312C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2025-07-08 15:40:39');
 INSERT INTO `sys_oper_log` VALUES (1253, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":10,\"retailer\":\"苏州销售点\",\"price\":646,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"桑蚕丝\",\"size\":\"XL 180cm x 55cm\",\"isCustomized\":1,\"craft\":\"数码印花\",\"pattern\":\"https://p3-aiop-sign.byteimg.com/tos-cn-i-vuqhorh59i/20250708154927EBA59DF96798C70B0708-0~tplv-vuqhorh59i-image.image?rk3s=7f9e702d&x-expires=1752047374&x-signature=jG9o14Xkhu%2FwzEdKLIiu1URwcq8%3D\",\"weavingName\":\"缎纹织\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307838616263623433663736623661636563636333666362396439613937643833343830636530333133222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C226F76657254696D65223A313735323133333738383730352C22706172616D73223A7B7D2C2270726F636573734964223A223466636435636137623664313465636539656234633361666134396633636263222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313735313936303938383730352C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307838333137396330343030393230313862383235346538633930383731333839353339396539383637222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C226F76657254696D65223A313735323133333738383730352C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A226661363337326231303836333461343038343237303965643035656662306463222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313735313936303938383730352C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307861313036333139323362613036303036396432323137303564663531393034376566613162333661222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C226F76657254696D65223A313735323133333738383730352C22706172616D73223A7B7D2C2270726F636573734964223A226563653662386665316562643432333361333765336261666632383564363165222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313735313936303938383730352C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307864383435633137313933396562323331303334353036623638353164343339636130386164326333222C226372616674223A22E695B0E7A081E58DB0E88AB1222C2263726561746554696D65223A313735313936303938373838332C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A22E6A191E89A95E4B89D222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C22706172616D73223A7B7D2C227061747465726E223A2268747470733A2F2F70332D61696F702D7369676E2E62797465696D672E636F6D2F746F732D636E2D692D767571686F72683539692F323032353037303831353439323745424135394446393637393843373042303730382D307E74706C762D767571686F72683539692D696D6167652E696D6167653F726B33733D376639653730326426782D657870697265733D3137353230343733373426782D7369676E61747572653D6A47396F3134586B6875253246777A45644B4C49697531555277637138253344222C2270726F64756374496D616765223A22516D50656A484E51787761695742577965696D5550647546685853504866744D39667268644C475A7979635A7474222C2270726F647563744E616D65223A22E4BA91E7A685E994A6E7BAA2E980B8E99FB5E69797E8A28D222C2270726F647563745072696365223A3634362C227175616E74697479223A312C2273697A65223A22584C20313830636D2078203535636D222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E7BC8EE7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307839626666346339616562663036613437646162623331303631656262303966353632643330646332222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C226F76657254696D65223A313735323034373338383730352C22706172616D73223A7B7D2C2270726F636573734964223A226563363233633435383765373434383539656337336463336333383163643634222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313735313936303938383730352C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307834383561353332666338623861326162646430393765313136666639656361653636343764383166222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226661393337636131383933333433653261633336633535616231643761636564222C226F76657254696D65223A313735323133333738383730352C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A226462646137343164343262623439376638653464306436323731353562623266222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313735313936303938383730352C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2025-07-08 15:49:49');
+INSERT INTO `sys_oper_log` VALUES (1254, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:33:49');
+INSERT INTO `sys_oper_log` VALUES (1255, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:33:53');
+INSERT INTO `sys_oper_log` VALUES (1256, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:34:11');
+INSERT INTO `sys_oper_log` VALUES (1257, '商品信息', 2, 'com.fisco.traces.controller.customized.CusProductController.edit()', 'PUT', 1, 'admin', NULL, '/traces/goods', '127.0.0.1', '内网IP', '{\"zhanshiUrl\":\"Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp\",\"color\":\"白色\",\"origin\":\"江苏省苏州市\",\"artistTags\":\"苏绣非遗传承人\",\"title\":\"《月影碎花旗袍：织就银河落九天的东方密语》\",\"img3Url\":\"QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6\",\"img2Url\":\"Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG\",\"productionDate\":\"2025-06-06 15:18:13\",\"price\":1999,\"stockNum\":999,\"id\":7,\"modelUrl\":\"QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN\",\"weavingMethod\":\"平纹织\",\"traceId\":\"11054942777345228414\",\"productionHours\":280,\"bigger\":0,\"artistImgUrl\":\"QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk\",\"updateTime\":1758022613589,\"dept\":\"苏州销售点\",\"productNumber\":\"7336652620422975488\",\"technology\":\"侧开裾 錾花 织造\",\"img4Url\":\"QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK\",\"params\":{},\"artistExperienceYears\":30,\"img1Url\":\"QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN\",\"productionProcesses\":\"12道\",\"material\":\"100%桑蚕丝\",\"size\":\"S\",\"content3\":\"当1286根蚕丝在月光下共鸣，您将触摸到盛唐霓裳羽衣的残韵——这不是衣裳，是匠人用三十年光阴雕琢的、可穿在身上的泠泠月色。\",\"copyrightId\":\"331004200504202917\",\"createTime\":1749453648000,\"content2\":\"老匠人以和田玉砑光刀在丝绸背面游走，借光线折射让牡丹暗纹从经纬间苏醒。领口七道隐褶暗合北斗走向，每褶需用冰镇翡翠尺归拔三昼夜，成就月色流淌时的颈部弧光。\",\"content1\":\"匠人于子夜打捞浸透露水的双宫茧，指尖以太极推手之韵抽丝，九煮九晒方得银河倾泻般的丝缕。每寸绸面暗藏八百道冰裂纹，需用岭南乌木机以0.1秒/针的韵律织造，方能在走动时漾出碎月浮动的光影。\",\"name\":\"月影碎花丝绸旗袍\",\"artistName\":\"张明华\"}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230307D, 0, NULL, '2025-09-16 19:36:53');
+INSERT INTO `sys_oper_log` VALUES (1258, '商品信息', 2, 'com.fisco.traces.controller.customized.CusProductController.edit()', 'PUT', 1, 'admin', NULL, '/traces/goods', '127.0.0.1', '内网IP', '{\"zhanshiUrl\":\"Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp\",\"color\":\"白色\",\"origin\":\"江苏省苏州市\",\"artistTags\":\"苏绣非遗传承人\",\"title\":\"《白羽仙姿婚纱：云梭织羽的千年绝唱》\",\"img3Url\":\"QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6\",\"img2Url\":\"Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG\",\"productionDate\":\"2025-06-08T16:00:00.000Z\",\"price\":2699,\"stockNum\":1999,\"id\":8,\"modelUrl\":\"QmVDbr9Gfecy437B6wSQMG2avTdDEb8chFNiJM4RfJtDw2\",\"weavingMethod\":\"平纹织\",\"traceId\":\"7342495408905523200\",\"productionHours\":280,\"bigger\":0,\"artistImgUrl\":\"QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk\",\"updateTime\":1758022721139,\"dept\":\"苏州销售点\",\"productNumber\":\"7302298394620334080\",\"technology\":\"丝绸旗袍 仙鹤图案\",\"img4Url\":\"QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK\",\"params\":{},\"artistExperienceYears\":30,\"img1Url\":\"QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN\",\"productionProcesses\":\"12道\",\"material\":\"100% 天然桑蚕丝\",\"size\":\"L\",\"content3\":\"当晨光穿透1286枚羽状针脚，您将听见丝线里封存的白鹭清鸣——这不是一件衣裳，而是匠人以银梭为笔、光阴为墨写就的羽化诗篇。\",\"copyrightId\":\"331004200504202917\",\"createTime\":1749454306000,\"content2\":\"衣身鹤羽纹以失传的「雀羽绣」演绎，老绣娘以左手捻针、右手引线的反手技法，使蚕丝线随走势折射不同银辉。\",\"content1\":\"江南古巷深处，七代绣帛世家以缫丝声丈量光阴。甄选云雾蚕场头茬双宫茧，经「冰缫」古法淬炼——匠人需在寅时寒露中抽丝，方能凝出比雪色更纯净的泠光丝缕。\",\"name\":\"白羽仙姿华美丝绸婚纱\",\"artistName\":\"李玉婷\"}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230307D, 0, NULL, '2025-09-16 19:38:41');
+INSERT INTO `sys_oper_log` VALUES (1259, '商品信息', 2, 'com.fisco.traces.controller.customized.CusProductController.edit()', 'PUT', 1, 'admin', NULL, '/traces/goods', '127.0.0.1', '内网IP', '{\"zhanshiUrl\":\"Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp\",\"color\":\"白色\",\"origin\":\"江苏省苏州市\",\"artistTags\":\"苏绣非遗传承人\",\"title\":\"《绮丽红丝胸衣：血蚕金缕织就的古典焰章》\",\"img3Url\":\"QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6\",\"img2Url\":\"Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG\",\"productionDate\":\"2025-06-08T16:00:00.000Z\",\"price\":1399,\"stockNum\":299,\"id\":10,\"modelUrl\":\"QmZrP654Sbd9yhjPj4oDnUEHqCnaXAvEtSmboU2ZiCcY6C\",\"weavingMethod\":\"平纹织\",\"traceId\":\"7342495408905523200\",\"productionHours\":280,\"bigger\":1,\"artistImgUrl\":\"QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk\",\"updateTime\":1758022731293,\"dept\":\"苏州销售点\",\"productNumber\":\"7302289512476971008\",\"technology\":\"古典胸衣 红丝交织\",\"img4Url\":\"QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK\",\"params\":{},\"artistExperienceYears\":30,\"img1Url\":\"QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN\",\"productionProcesses\":\"12道\",\"material\":\"100% 天然桑蚕丝\",\"size\":\"XL\",\"content3\":\"当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。\",\"copyrightId\":\"331004200504202917\",\"createTime\":1749454330000,\"content2\":\"胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。\",\"content1\":\"匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。\",\"name\":\"云禅锦红逸韵旗袍\",\"artistName\":\"王德明\"}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230307D, 0, NULL, '2025-09-16 19:38:51');
+INSERT INTO `sys_oper_log` VALUES (1260, '商品信息', 2, 'com.fisco.traces.controller.customized.CusProductController.edit()', 'PUT', 1, 'admin', NULL, '/traces/goods', '127.0.0.1', '内网IP', '{\"zhanshiUrl\":\"Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp\",\"color\":\"蓝色\",\"origin\":\"江苏省苏州市\",\"artistTags\":\"苏绣非遗传承人\",\"title\":\"《幽蓝金绽旗袍：一袭星夜鎏金绘山河》\",\"img3Url\":\"QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6\",\"img2Url\":\"Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG\",\"productionDate\":\"2025-06-08T16:00:00.000Z\",\"price\":699,\"stockNum\":299,\"id\":14,\"modelUrl\":\"QmaUGuonWa8iCqv3jCiM9T3BMriPksEHsFGnfwEwtiMhQa\",\"weavingMethod\":\"平纹织\",\"traceId\":\"7342495408905523200\",\"productionHours\":280,\"bigger\":1,\"artistImgUrl\":\"QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk\",\"updateTime\":1758022740737,\"dept\":\"苏州销售点\",\"productNumber\":\"7302289512476971008_01\",\"technology\":\"星夜鎏金 幽蓝绽放\",\"img4Url\":\"QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK\",\"params\":{},\"artistExperienceYears\":30,\"img1Url\":\"QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN\",\"productionProcesses\":\"12道\",\"material\":\"100% 天然桑蚕丝\",\"size\":\"XL\",\"content3\":\"着身回眸之际，裙摆金蕊随步态轻颤，似湖心涟漪荡开星辰——这不是一件旗袍，而是将整片夜空与晨曦披于身上的东方诗篇，是百年技艺凝成的一场静默盛放。\",\"copyrightId\":\"331004200504202917\",\"createTime\":1749454763000,\"content2\":\"立领暗嵌七道金线骨法，沿古法‘云肩十八折’手工塑形，袖口金纹非绣而成，乃以秘传蜡染技法反复晕染十二昼夜，使花朵如在光影中徐徐绽放。\",\"content1\":\"取夜雨初霁之蓝作底，采秋阳淬炼之金为纹。每寸绸面需经九次冷染热蒸，方得深邃如墨而不沉闷的幽色，金丝勾花时须闭气穿针，稍有喘息，花形便失灵韵。\",\"name\":\"幽蓝金绽旗袍\",\"artistName\":\"陈巧玲\"}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230307D, 0, NULL, '2025-09-16 19:39:00');
+INSERT INTO `sys_oper_log` VALUES (1261, '商品信息', 2, 'com.fisco.traces.controller.customized.CusProductController.edit()', 'PUT', 1, 'admin', NULL, '/traces/goods', '127.0.0.1', '内网IP', '{\"zhanshiUrl\":\"Qmah2VNjNkDBGwrb3ELzexeCy75LDiz7D57MqSGBGQhHsp\",\"color\":\"红色\",\"origin\":\"江苏省苏州市\",\"artistTags\":\"苏绣非遗传承人\",\"title\":\"《绮丽红丝胸衣：血蚕金缕织就的古典焰章》\",\"img3Url\":\"QmNTrhUfh5xaG1qgRfaHnKrUbF1VceDxtqdHB3G6LYbTr6\",\"img2Url\":\"Qmd16xYkqrcE7ZaYXxj1emNFDAZVXFauHhkgjv1dEWhtjG\",\"productionDate\":\"2025-06-08T16:00:00.000Z\",\"price\":2699,\"stockNum\":299,\"id\":15,\"modelUrl\":\"QmeLGpzLCXteF9b9RNbzd7u1pCdR4XcfssmxbEFrhZaFSH\",\"weavingMethod\":\"平纹织\",\"traceId\":\"7336651506055122944\",\"productionHours\":280,\"bigger\":1,\"artistImgUrl\":\"QmbJhu52fzd4pgE6TS324JCCbiiyTi9gWsjpvp4dwfmQjk\",\"updateTime\":1758022747288,\"dept\":\"苏州销售点\",\"productNumber\":\"7302289512476971008_02\",\"technology\":\"古典胸衣 红丝交织\",\"img4Url\":\"QmRuBurXHhjfSVSqWvkHVTfoARviNB5HT61VDBfWyi8ZTK\",\"params\":{},\"artistExperienceYears\":30,\"img1Url\":\"QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN\",\"productionProcesses\":\"12道\",\"material\":\"100% 天然桑蚕丝\",\"size\":\"XL\",\"content3\":\"当烛光穿透三层绯纱，投射在肌肤上的将是盛唐乐伎图谱——这不是束身之物，而是用二十年光阴熔炼的，穿在身上的敦煌火焰。\",\"copyrightId\":\"331004200504202917\",\"createTime\":1749454777000,\"content2\":\"胸衣鱼骨暗藏玄机，十二根錾银肋条依唐代《霓裳密谱》锻打弯折，每弯折三次便浸入玫瑰花露淬火，成就贴合呼吸的柔韧弧度。\",\"content1\":\"匠人豢养朱砂蚕食百年红桑，吐丝时以琉璃盏承接朝露，染就正宫血色——这种丝线遇光会流转七重绯晕，织造时须在寅时燃烛作业，稍偏毫厘则色阶断裂。\",\"name\":\"朱砂绮绣旗袍\",\"artistName\":\"程荣华\"}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230307D, 0, NULL, '2025-09-16 19:39:07');
+INSERT INTO `sys_oper_log` VALUES (1262, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:39:20');
+INSERT INTO `sys_oper_log` VALUES (1263, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":734,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"桑蚕丝\",\"size\":\"S 53cm x 53cm\",\"isCustomized\":1,\"craft\":\"手工刺绣\",\"pattern\":\" 团花纹\",\"weavingName\":\"缎纹织\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:39:50');
+INSERT INTO `sys_oper_log` VALUES (1264, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"桑蚕丝\",\"size\":\"S 53cm x 53cm\",\"isCustomized\":1,\"craft\":\"手工刺绣\",\"pattern\":\" 团花纹\",\"weavingName\":\"缎纹织\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:40:47');
+INSERT INTO `sys_oper_log` VALUES (1265, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: syntax error, pos 1, line 1, column 2<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n', '2025-09-16 19:41:31');
+INSERT INTO `sys_oper_log` VALUES (1266, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2025-09-16 19:43:08');
+INSERT INTO `sys_oper_log` VALUES (1267, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2025-09-16 19:43:24');
+INSERT INTO `sys_oper_log` VALUES (1268, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2025-09-16 19:44:26');
+INSERT INTO `sys_oper_log` VALUES (1269, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2025-09-16 19:44:31');
+INSERT INTO `sys_oper_log` VALUES (1270, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307837613130333564623230343230313030376336313361646634643462376362626236323264383634222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C226F76657254696D65223A313735383139353932373732322C22706172616D73223A7B7D2C2270726F636573734964223A223465663337643832393162343436313439306632313731626536646638653636222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313735383032333132373732322C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307865343432646362613663336531373235356536313134626334616462613536353534393932663762222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C226F76657254696D65223A313735383139353932373732332C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A223862386138393537353735363439393561366535366462383763636133376538222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313735383032333132373732332C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307831313736653862633332613432343238393766623065366563626331373733666166626362316365222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C226F76657254696D65223A313735383139353932373732322C22706172616D73223A7B7D2C2270726F636573734964223A223831373637636462656561633462323039316165383264633530366330656332222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313735383032333132373732322C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307838323032616539613038373661633063306238663464363261393061663164336338366133623836222C226372616674223A22E4BEA7E5BC80E8A3BE20E98CBEE88AB120E7BB87E980A0222C2263726561746554696D65223A313735383032333132363930352C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A2231303025E6A191E89A95E4B89D222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C22706172616D73223A7B7D2C227061747465726E223A22516D6444616468344B6943473648795969556163767A566B504D6F474864475663785874594D716274466D6E544E222C2270726F64756374496D616765223A22516D65547672704D663857613836685A447756766355634B4C345339473358625164374D7A7641767838516E484E222C2270726F647563744E616D65223A22E69C88E5BDB1E7A28EE88AB1E4B89DE7BBB8E69797E8A28D222C2270726F647563745072696365223A313939392C227175616E74697479223A312C2273697A65223A2253222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E5B9B3E7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307863313563376630303464303965333735343634663262363863643961363236336436363332613433222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C226F76657254696D65223A313735383130393532373732332C22706172616D73223A7B7D2C2270726F636573734964223A223566353634653639353830333437356539663362646430336337663236326631222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313735383032333132373732332C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307836393337623638666263373030383565336433623464323339323339353937613334323563643231222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223837356331656266376339343461386162613662343237613030323561646331222C226F76657254696D65223A313735383139353932373732332C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A226661356233303232346234363461383761313632376165666161386666626533222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313735383032333132373732332C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2025-09-16 19:45:27');
+INSERT INTO `sys_oper_log` VALUES (1271, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307866626362346230626666666433636637613664663864333664306463373331303330306663366336222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C226F76657254696D65223A313735383139363032313132372C22706172616D73223A7B7D2C2270726F636573734964223A223836636464666438386666333431383162636138353735396336353635663632222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313735383032333232313132372C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307865656434393231366438343063616264373136396536303465653961666363316563626336623934222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C226F76657254696D65223A313735383139363032313132382C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A223739373664323137393262323435383439623966613565393831326538333265222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313735383032333232313132382C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307835666333383639636238373032373966303937623235373536353836343430646539306235353864222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C226F76657254696D65223A313735383139363032313132382C22706172616D73223A7B7D2C2270726F636573734964223A223635633236366532363530333437373739363639393038376535636339373562222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313735383032333232313132382C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307836363034303435393232373230383639366264333137396235636236636637326161326531316133222C226372616674223A22E4BEA7E5BC80E8A3BE20E98CBEE88AB120E7BB87E980A0222C2263726561746554696D65223A313735383032333232303135392C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A2231303025E6A191E89A95E4B89D222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C22706172616D73223A7B7D2C227061747465726E223A22516D6444616468344B6943473648795969556163767A566B504D6F474864475663785874594D716274466D6E544E222C2270726F64756374496D616765223A22516D65547672704D663857613836685A447756766355634B4C345339473358625164374D7A7641767838516E484E222C2270726F647563744E616D65223A22E69C88E5BDB1E7A28EE88AB1E4B89DE7BBB8E69797E8A28D222C2270726F647563745072696365223A313939392C227175616E74697479223A312C2273697A65223A2253222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E5B9B3E7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307830353537333736353738386362373466313265346635303831663366373366346238613036373763222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C226F76657254696D65223A313735383130393632313132352C22706172616D73223A7B7D2C2270726F636573734964223A223065323166336662626538643434303139646334393761376163396365346530222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313735383032333232313132352C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307866613136353138653132653036623666356532616363653830336365653430633365323138303734222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223234623866613037616534373438623438656634353936656637613234303062222C226F76657254696D65223A313735383139363032313132372C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A223432326537303566383231663439616538313764633566373533353030343964222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313735383032333232313132372C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2025-09-16 19:47:01');
+INSERT INTO `sys_oper_log` VALUES (1272, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:17:03');
+INSERT INTO `sys_oper_log` VALUES (1273, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:17:04');
+INSERT INTO `sys_oper_log` VALUES (1274, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:17:09');
+INSERT INTO `sys_oper_log` VALUES (1275, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:17:22');
+INSERT INTO `sys_oper_log` VALUES (1276, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:17:57');
+INSERT INTO `sys_oper_log` VALUES (1277, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'admin', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x6E756C6C, 1, '创建定制订单失败: 创建订单合约失败', '2026-01-09 06:19:27');
+INSERT INTO `sys_oper_log` VALUES (1278, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307839626438353439303831316434393263396464666533303031616637633536653966316532663534222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C226F76657254696D65223A313736383131323536373531302C22706172616D73223A7B7D2C2270726F636573734964223A226534386637366532333531623465666461323733353336626536633833383133222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313736373933393736373531302C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307863336461363166353532633864306432663933316231633963626663333738653734626330643530222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C226F76657254696D65223A313736383131323536373531302C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A223537313361376331353635323436613538323634633331343064616332376461222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313736373933393736373531302C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307865616263623161316433653735643663363633386563646564376665366133393736613236343066222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C226F76657254696D65223A313736383131323536373531302C22706172616D73223A7B7D2C2270726F636573734964223A223064356539346531326562333464653639616161353434313566323163393837222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313736373933393736373531302C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307836386139653533623532666463636264343038383831343638363032333862626166303966343233222C226372616674223A22E4BEA7E5BC80E8A3BE20E98CBEE88AB120E7BB87E980A0222C2263726561746554696D65223A313736373933393736363439322C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A2231303025E6A191E89A95E4B89D222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C22706172616D73223A7B7D2C227061747465726E223A22516D6444616468344B6943473648795969556163767A566B504D6F474864475663785874594D716274466D6E544E222C2270726F64756374496D616765223A22516D65547672704D663857613836685A447756766355634B4C345339473358625164374D7A7641767838516E484E222C2270726F647563744E616D65223A22E69C88E5BDB1E7A28EE88AB1E4B89DE7BBB8E69797E8A28D222C2270726F647563745072696365223A313939392C227175616E74697479223A312C2273697A65223A2253222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E5B9B3E7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307835306463323965643364316562346234303231653038303162626435633537333236366534656461222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C226F76657254696D65223A313736383032363136373531302C22706172616D73223A7B7D2C2270726F636573734964223A223239653338336366356362303463383862666130616366623438316436666232222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313736373933393736373531302C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307834656235633239616134633564306239376135353835346538366532316634633261373439386437222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A226135656661383930666462653465323738383538393063396161363765316338222C226F76657254696D65223A313736383131323536373531302C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A223061323562376166616634383434356362323831626438353766636532303066222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313736373933393736373531302C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2026-01-09 06:22:47');
+INSERT INTO `sys_oper_log` VALUES (1279, '定制订单', 1, 'com.fisco.traces.controller.customized.CusOrderController.add()', 'POST', 1, 'user1', NULL, '/traces/order', '127.0.0.1', '内网IP', '{\"productId\":7,\"retailer\":\"苏州销售点\",\"price\":1999,\"productTemParams\":{\"color\":\"\",\"size\":\"\",\"isTemple\":0},\"productCustomizedParams\":{\"material\":\"\",\"size\":\"\",\"isCustomized\":0,\"craft\":\"\",\"pattern\":\"\",\"weavingName\":\"\"},\"quality\":1}', 0x7B226D7367223A22E6938DE4BD9CE68890E58A9F222C22636F6465223A3230302C2264617461223A7B2257656176696E6750726F63657373223A7B22636F6E747261637441646472657373223A22307834336262333933333936393133613635613861306437653762643732343666313063336538373436222C226465736372697074696F6E223A22E4BDBFE794A8E887AAE58AA8E7BB87E69CBAE8BF9BE8A18CE7BB87E980A0222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C226F76657254696D65223A313736383131373032383132342C22706172616D73223A7B7D2C2270726F636573734964223A223135643163633961383031373437646439386436313530613239353330383261222C2270726F636573734E616D65223A22E7BB87E980A0222C22737461727454696D65223A313736373934343232383132342C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82222C2277656176696E67537461747573223A307D2C225072696E7450726F63657373223A7B22636F6E747261637441646472657373223A22307837653435373339366664653866613763313134303332383537656261376530343762306661373730222C226465736372697074696F6E223A22E68C89E785A7E8A784E6A0BCE8BF9BE8A18CE69F93E889B2E5A484E79086222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C226F76657254696D65223A313736383131373032383132352C22706172616D73223A7B7D2C227072696E74537461747573223A302C2270726F636573734964223A226466336130663138383537393466613539613234393362633531663236643031222C2270726F636573734E616D65223A22E58DB0E69F93222C22737461727454696D65223A313736373934343232383132352C22737570706C696572223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C225365616D50726F63657373223A7B22636F6E747261637441646472657373223A22307839373561336438623234663230666639393266623836616335383364323365353736303761343938222C226465736372697074696F6E223A22E99DA2E69699E695B4E79086E5928CE8B4A8E9878FE6A380E69FA5222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C226F76657254696D65223A313736383131373032383132342C22706172616D73223A7B7D2C2270726F636573734964223A226136333963623663313833323438376462383239333235373931326636646532222C2270726F636573734E616D65223A22E7BC9DE588B6222C227365616D537461747573223A302C22737461727454696D65223A313736373934343232383132342C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D2C22537570706C69657250726F63657373566F4C697374223A5B7B22627265616368436F756E74223A302C226964223A223231222C22697341737369676E6564223A2231222C2270726F63657373223A22E58E9FE69699E7949FE4BAA7222C2270726F64756374696F6E4379636C65223A312C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C7B22627265616368436F756E74223A302C226964223A223331222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BB87E980A02CE58DB0E69F93222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E362C22737570706C6965724E616D65223A22E6B19FE88B8FE7BABAE7BB87E59381E588B6E980A0E58E82227D2C7B22627265616368436F756E74223A302C226964223A223333222C22697341737369676E6564223A2231222C2270726F63657373223A22E7BC9DE588B62CE58C85E8A385222C2270726F64756374696F6E4379636C65223A322C2272657075746174696F6E223A392E372C22737570706C6965724E616D65223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D5D2C2254726163654F72646572223A7B22636F6C6F72223A22E799BDE889B2222C22636F6E747261637441646472657373223A22307834376666353534303966303564366433356362316237633233383932363332356538626666333562222C226372616674223A22E4BEA7E5BC80E8A3BE20E98CBEE88AB120E7BB87E980A0222C2263726561746554696D65223A313736373934343232373530332C2264657074223A22E88B8FE5B79EE99480E594AEE782B9222C226D6174657269616C223A2231303025E6A191E89A95E4B89D222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C22706172616D73223A7B7D2C227061747465726E223A22516D6444616468344B6943473648795969556163767A566B504D6F474864475663785874594D716274466D6E544E222C2270726F64756374496D616765223A22516D65547672704D663857613836685A447756766355634B4C345339473358625164374D7A7641767838516E484E222C2270726F647563744E616D65223A22E69C88E5BDB1E7A28EE88AB1E4B89DE7BBB8E69797E8A28D222C2270726F647563745072696365223A313939392C227175616E74697479223A312C2273697A65223A2253222C22737461747573223A22E58E9FE69699E98787E8B4ADE4B8AD222C22757365724964223A33302C2277656176696E674D6574686F64223A22E5B9B3E7BAB9E7BB87227D2C225261774D6174657269616C50726F63657373223A7B22636F6E747261637441646472657373223A22307831383164653264613463326565643362363665363131373362643464613164333538396637363431222C226465736372697074696F6E223A22E6ADA3E59CA8E98787E8B4ADE4B89DE7BBB8E58E9FE69699E4B8AD222C226475726174696F6E223A2231E5A4A9222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C226F76657254696D65223A313736383033303632383132342C22706172616D73223A7B7D2C2270726F636573734964223A223630306633373537373138323436326639343335373939313066356334386264222C2270726F636573734E616D65223A22E58E9FE69699E58786E5A487222C22726177537461747573223A302C22737461727454696D65223A313736373934343232383132342C22737570706C696572223A22E59889E585B4E4B89DE7BBB8E58E9FE69699E58E82227D2C225061636B61676550726F63657373223A7B22636F6E747261637441646472657373223A22307831396337346232663935633966386134643661343064613839323038303530373932633061626438222C226465736372697074696F6E223A22E68C89E785A7E6A087E58786E8BF9BE8A18CE58C85E8A385222C226475726174696F6E223A2232E5A4A9222C226F726465724964223A223932646539386136666561653464373562306533663935373165626661646538222C226F76657254696D65223A313736383131373032383132342C227061636B616765537461747573223A302C22706172616D73223A7B7D2C2270726F636573734964223A226131346533626534613432373462633838636666336561613936316263626437222C2270726F636573734E616D65223A22E58C85E8A385222C22737461727454696D65223A313736373934343232383132342C22737570706C696572223A22E69DADE5B79EE68890E59381E58AA0E5B7A5E58E82227D7D7D, 0, NULL, '2026-01-09 07:37:08');
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -6576,17 +6681,17 @@ INSERT INTO `sys_oper_log` VALUES (1253, '定制订单', 1, 'com.fisco.traces.co
 DROP TABLE IF EXISTS `sys_post`;
 CREATE TABLE `sys_post`  (
   `post_id` bigint NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
-  `post_code` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '岗位编码',
-  `post_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '岗位名称',
+  `post_code` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '岗位编码',
+  `post_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '岗位名称',
   `post_sort` int NOT NULL COMMENT '显示顺序',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '状态（0正常 1停用）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`post_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '岗位信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '岗位信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_post
@@ -6604,21 +6709,21 @@ INSERT INTO `sys_post` VALUES (6, 'zhongzhi', '种植户', 6, '0', 'admin', '202
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role`  (
   `role_id` bigint NOT NULL AUTO_INCREMENT COMMENT '角色ID',
-  `role_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '角色名称',
-  `role_key` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '角色权限字符串',
+  `role_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '角色名称',
+  `role_key` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '角色权限字符串',
   `role_sort` int NOT NULL COMMENT '显示顺序',
-  `data_scope` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
+  `data_scope` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
   `menu_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
   `dept_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '部门树选择项是否关联显示',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '角色状态（0正常 1停用）',
-  `del_flag` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '角色状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`role_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '角色信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role
@@ -6644,7 +6749,7 @@ CREATE TABLE `sys_role_dept`  (
   `role_id` bigint NOT NULL COMMENT '角色ID',
   `dept_id` bigint NOT NULL COMMENT '部门ID',
   PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '角色和部门关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '角色和部门关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role_dept
@@ -6661,7 +6766,7 @@ CREATE TABLE `sys_role_menu`  (
   `role_id` bigint NOT NULL COMMENT '角色ID',
   `menu_id` bigint NOT NULL COMMENT '菜单ID',
   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_role_menu
@@ -6870,63 +6975,63 @@ DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`  (
   `user_id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `dept_id` bigint NULL DEFAULT NULL COMMENT '部门ID',
-  `user_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '用户账号',
-  `nick_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL COMMENT '用户昵称',
-  `user_type` varchar(2) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '00' COMMENT '用户类型（00系统用户）',
-  `email` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '用户邮箱',
-  `phonenumber` varchar(11) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '手机号码',
-  `sex` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
-  `avatar` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '头像地址',
-  `password` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '密码',
-  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
-  `del_flag` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-  `login_ip` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '最后登录IP',
+  `user_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '用户账号',
+  `nick_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL COMMENT '用户昵称',
+  `user_type` varchar(2) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '00' COMMENT '用户类型（00系统用户）',
+  `email` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '用户邮箱',
+  `phonenumber` varchar(11) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '手机号码',
+  `sex` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
+  `avatar` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '头像地址',
+  `password` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '密码',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `login_ip` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '最后登录IP',
   `login_date` datetime NULL DEFAULT NULL COMMENT '最后登录时间',
-  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '备注',
-  `chain_account` varchar(128) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `chain_account` varchar(128) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '用户信息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '金链盟', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2020/10/26/a4161ed9-53a4-442a-9e7a-1f6a0a75c20f.jpeg', '$2a$10$iz9lbITkcbTVxaAE26m2VeSox3S6a7uW41hl9Lui87gHg4VUHqUrm', '0', '0', '127.0.0.1', '2018-03-16 11:33:00', 'admin', '2018-03-16 11:33:00', 'ry', '2018-03-16 11:33:00', '管理员', '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (2, 105, 'ry', '金链盟', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2018-03-16 11:33:00', 'admin', '2018-03-16 11:33:00', 'ry', '2018-03-16 11:33:00', '测试员', '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (4, 116, 'lijie', '李杰', '00', '2342342@qq.com', '18789898989', '0', '', '$2a$10$yXovlMCIjkbnaQGCzpi.GekbNTBpIRFv.93ZDv1mwjzZfcVgq2h4u', '0', '0', '', NULL, 'admin', '2020-11-05 11:25:10', 'admin', '2020-11-05 11:28:39', '李杰种植户', '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (5, 112, 'chenliang', '陈亮司机', '00', '23423423@qq.com', '18786755678', '0', '', '$2a$10$IuBZ5zcubso6YOCxwjM0WeMPrOirrySTdavX6Lc8ZMWW0bGUuFvWO', '0', '0', '', NULL, 'admin', '2020-11-05 11:38:33', '', NULL, '陈亮司机', '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (6, 112, 'lihong', '李红司机', '00', '234263423@qq.com', '18745677654', '0', '', '$2a$10$FnmmN7pL2c2t03j6z.4s1.6n8bx40fWJI7psSbuYcjfyaKNYpZHsy', '0', '0', '', NULL, 'admin', '2020-11-05 11:49:53', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (7, 117, 'chenhong', '陈红', '00', '234234237@qq.com', '18756786789', '0', '', '$2a$10$LtlYXuvaSs52AB8AuG.Ovu6/0VM8VZ/ixZDMkxyhqfxnLSa/SeuXW', '0', '2', '', NULL, 'admin', '2020-11-07 09:23:53', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (8, 118, 'staff1', '加工厂员工1', '00', '123123123@qq.com', '18785767989', '0', '', '$2a$10$5iZbjxfLR9JmuQR5DfI2t.ZRMKt0T0vH5beFO.fLsc/ymudYlK.x.', '0', '2', '', NULL, 'admin', '2020-11-08 13:32:06', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (9, 118, 'chenglong', '成龙', '00', '454545@qq.com', '18787878787', '0', '', '$2a$10$Q5123oHpXTv3u6T2RS/aT.RCCkT.gqbL2iMyLxOiYadTBwUr/i6Iu', '0', '2', '', NULL, 'admin', '2020-11-09 14:24:26', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (10, 122, 'lixiang', '南充丝绸原料厂商老板李湘', '00', '13657756898@qq.com', '13657756898', '0', '', '$2a$10$J.4RZCn5EyHbSL5Uq2CKYePsbCn2v9IuX4KlFqWZO4G444R4AtMKC', '0', '0', '', NULL, 'admin', '2020-11-10 16:11:44', 'admin', '2025-02-24 13:59:25', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (11, 124, 'huangzhengshu', '苏州丝绸制品厂商黄证书', '00', '19889898989@qq.com', '19889898989', '0', '', '$2a$10$1m2mwjlq/ex90p/xOHFqSuxBtiBm8X4Imm5LQqtaFKJdcYD6AJhju', '0', '0', '', NULL, 'admin', '2020-11-10 16:20:13', 'admin', '2025-02-17 14:43:41', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (12, 124, 'xiaoming', '小明', '00', '18212789090@qq.com', '18212789090', '0', '', '$2a$10$qsAM8q.wrIafFlfDGeMsjeysqOGMg2grrQhYN8758J1L7k9w5f5fC', '0', '0', '', NULL, 'admin', '2020-11-10 16:33:51', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (13, 124, 'xiaoli', '小李', '00', '18786578989@qq.com', '18786578989', '0', '', '$2a$10$MHaPPNqGx9H/DHphrAvArejRmErJ2qdbWFY1.bWH0dsW/QpjAfaSm', '0', '0', '', NULL, 'admin', '2020-11-11 01:10:03', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (14, 126, 'liqing', '苏州销售点李青', '00', '15988776655@qq.com', '15988776655', '1', '', '$2a$10$5bit.TPyKJTeUUpMUBbPheQSyCSDwALXFzZO6vRB9kzQYwj3NQx1y', '0', '0', '', NULL, 'admin', '2020-11-11 01:58:19', 'admin', '2025-02-17 14:44:34', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (15, 129, 'chenxianglong', '陈相龙', '00', '13900999900@qq.com', '15988990099', '0', '', '$2a$10$//3FbYAaC7mzWEjBKGaS6O6tjrHEGG8B084ef.D6e7X3nw5ufcXYO', '0', '0', '', NULL, 'admin', '2020-11-12 05:05:18', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (16, 128, 'liuxiaowei', '刘晓伟', '00', '18786789900@qq.com', '18786789900', '0', '', '$2a$10$a31aStCWjkmzeh6r1efQOudH.GrMVF2LhLwJ5G0jNNl73jcOQ.au.', '0', '0', '', NULL, 'admin', '2020-11-12 05:11:22', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (17, 128, 'anming', '安明', '00', '18787878787@qq.com', '18787878780', '0', '', '$2a$10$KlKqkFdm6dM3l2O4PlA3xeCgfU3h8CEw1EE2ilH8Tqte0HsUYT6ze', '0', '0', '', NULL, 'admin', '2020-11-12 05:20:44', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (18, 128, 'chentao', '陈涛', '00', '15900889900@qq.com', '15900889900', '0', '', '$2a$10$VYR/tjUu/UHkSu9fGjvdLeVyN1iqbAFri9AtJshcdvrGvAWmnJYI2', '0', '0', '', NULL, 'admin', '2020-11-12 05:22:49', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (19, 128, 'hanjie', '韩杰', '00', '15899008899@qq.com', '15899008899', '0', '', '$2a$10$FWcUlM3.dKJqOGwIFGHnS.A5wqv3sxnNmPP3XVvcZbogEPsYgA.Pu', '0', '0', '', NULL, 'admin', '2020-11-12 05:24:52', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (20, 127, 'yanglei', '杨雷', '00', '15890905678@qq.com', '15890905678', '0', '', '$2a$10$BU/miCHhWU4m0qrWQehcO.TZeuMIln9eICiTwg29Ey2bl.snL.35e', '0', '0', '', NULL, 'admin', '2020-11-12 05:30:39', '', NULL, '123', '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (21, 120, 'wuyong', 'wuyong', '00', '13657756899@qq.com', '13657756899', '0', '', '$2a$10$/2VNr7pyjoGz71jzptio7uYixnccC1Wk37PYaozJOLAtM/2ZDuxkW', '0', '0', '', NULL, 'admin', '2025-02-17 15:18:33', 'admin', '2025-05-27 10:42:56', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (22, 124, 'xiaohong', '小红', '00', '19390875678@qq.com', '19390875678', '1', '', '$2a$10$kFVN3HKb43bvW1BH0LzzougXGA.NXyTH4bYkM5zIS5pHQgkAwnxlG', '0', '0', '', NULL, 'admin', '2025-03-03 11:45:52', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (23, 124, 'jiagong', 'jiagong', '00', '158888888888@qq.com', '15888888889', '0', '', '$2a$10$VCOLfyLyWO/nb6R2A7RRfOTxB3hGgz5jIeMqPAUaLh.G6yXdNS3VG', '0', '0', '', NULL, 'admin', '2025-03-10 21:47:20', 'admin', '2025-03-10 21:49:32', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (24, 124, 'zhijian', '小花', '00', '15999999999@qq.com', '15999999999', '0', '', '$2a$10$J5FWnRUyP.vvVKu35kJp8..Fcllm7orkOiy0XwYMxFAfkz6dycYG.', '0', '0', '', NULL, 'admin', '2025-03-10 21:47:50', 'admin', '2025-03-23 10:24:06', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (25, 126, 'aaaa', 'trest', '00', '2756864799@qq.com', '13544910041', '0', '', '$2a$10$iz9lbITkcbTVxaAE26m2VeSox3S6a7uW41hl9Lui87gHg4VUHqUrm', '0', '0', '', NULL, 'admin', '2025-05-29 23:35:57', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (26, 124, 'managerA', '织造厂经理', '00', '123@qq.com', '18933200911', '0', '', '$2a$10$b3aSM6SfCi.ZnqaQ2A74Puqap7fNcoBhsaZE553c2/35P7aYjm8Gi', '0', '0', '', NULL, 'admin', '2025-06-05 15:43:26', 'admin', '2025-06-27 19:55:39', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (27, 128, 'managerB', '印染厂经理', '00', '321@qq.com', '18933200912', '0', '', '$2a$10$JvM9/qlgm9EVQwLSTOAy6uK/44gVmbjTblB.fdrT7u1FPSDOPwIgK', '0', '0', '', NULL, 'admin', '2025-06-05 15:44:06', 'admin', '2025-06-27 19:55:45', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (28, 135, 'managerC', '缝制厂经理', '00', '456@qq.com', '18933200913', '0', '', '$2a$10$U/Y5.nJuGaI88sqvWIC4CurGFMhUB8aa2FWWXNOXzH9cXzXIFj8ju', '0', '0', '', NULL, 'admin', '2025-06-05 16:08:00', 'admin', '2025-06-29 22:12:09', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (29, 136, 'managerD', '包装厂经理', '00', '654@qq.com', '18933200914', '0', '', '$2a$10$jZ845a5eXF2iCepK1iQ4ouLLSjJ6HmWTNRwvOSukQwB852F5pY2UG', '0', '0', '', NULL, 'admin', '2025-06-05 16:08:46', 'admin', '2025-06-29 22:13:10', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (30, 137, 'user1', 'user1', '00', '13544983342@163.com', '13544983342', '0', '', '$2a$10$N6J.HhHZUWg2EY5IyQmi1u2agjcBMiTXnRGqdDyyazBxE5N04j3IS', '0', '0', '', NULL, 'admin', '2025-06-22 22:42:53', 'admin', '2025-06-28 15:22:04', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (31, 120, 'zhangsan', 'zhangsan', '00', '987@qq.com', '18933201211', '0', '', '$2a$10$0OqSEHxb8BqL3vpSrdEaf.AGy.uGQAT2d8KXKgOIKUUqz8VdMZAv2', '0', '0', '', NULL, 'admin', '2025-06-23 18:42:49', 'admin', '2025-06-23 18:43:15', NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (32, 135, 'hz', 'hz', '00', '000@qq.com', '18933200987', '0', '', '$2a$10$MpzqxBlhWmh7M5o2gG/7resdiSJBLhxKXWUg.nBiH0o1.TmBb473u', '0', '0', '', NULL, 'admin', '2025-06-29 22:12:59', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (33, 136, 'gd', 'gd', '00', '222@qq.com', '18933200988', '0', '', '$2a$10$fp7WhMuyyVjgAF6.TepXVupMXwkOABzLc2dCncvq/TknYsTYQMFCm', '0', '0', '', NULL, 'admin', '2025-06-29 22:13:32', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
-INSERT INTO `sys_user` VALUES (34, 100, 'cessss', 'cccc', '00', '1242131421@qq.com', '18933202911', '0', '', '$2a$10$Ajcd5joTx5waaHOw3ONdVuytmvRH74bof0iDu3OOnrF0trGAAqoIe', '0', '2', '', NULL, 'admin', '2025-07-01 18:07:18', '', NULL, NULL, '0x67db42f93bdc07b786b24202b9bce251a16b6483');
+INSERT INTO `sys_user` VALUES (1, 103, 'admin', '金链盟', '00', 'ry@163.com', '15888888888', '1', '/profile/avatar/2020/10/26/a4161ed9-53a4-442a-9e7a-1f6a0a75c20f.jpeg', '$2a$10$iz9lbITkcbTVxaAE26m2VeSox3S6a7uW41hl9Lui87gHg4VUHqUrm', '0', '0', '127.0.0.1', '2018-03-16 11:33:00', 'admin', '2018-03-16 11:33:00', 'ry', '2018-03-16 11:33:00', '管理员', '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (2, 105, 'ry', '金链盟', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2018-03-16 11:33:00', 'admin', '2018-03-16 11:33:00', 'ry', '2018-03-16 11:33:00', '测试员', '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (4, 116, 'lijie', '李杰', '00', '2342342@qq.com', '18789898989', '0', '', '$2a$10$yXovlMCIjkbnaQGCzpi.GekbNTBpIRFv.93ZDv1mwjzZfcVgq2h4u', '0', '0', '', NULL, 'admin', '2020-11-05 11:25:10', 'admin', '2020-11-05 11:28:39', '李杰种植户', '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (5, 112, 'chenliang', '陈亮司机', '00', '23423423@qq.com', '18786755678', '0', '', '$2a$10$IuBZ5zcubso6YOCxwjM0WeMPrOirrySTdavX6Lc8ZMWW0bGUuFvWO', '0', '0', '', NULL, 'admin', '2020-11-05 11:38:33', '', NULL, '陈亮司机', '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (6, 112, 'lihong', '李红司机', '00', '234263423@qq.com', '18745677654', '0', '', '$2a$10$FnmmN7pL2c2t03j6z.4s1.6n8bx40fWJI7psSbuYcjfyaKNYpZHsy', '0', '0', '', NULL, 'admin', '2020-11-05 11:49:53', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (7, 117, 'chenhong', '陈红', '00', '234234237@qq.com', '18756786789', '0', '', '$2a$10$LtlYXuvaSs52AB8AuG.Ovu6/0VM8VZ/ixZDMkxyhqfxnLSa/SeuXW', '0', '2', '', NULL, 'admin', '2020-11-07 09:23:53', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (8, 118, 'staff1', '加工厂员工1', '00', '123123123@qq.com', '18785767989', '0', '', '$2a$10$5iZbjxfLR9JmuQR5DfI2t.ZRMKt0T0vH5beFO.fLsc/ymudYlK.x.', '0', '2', '', NULL, 'admin', '2020-11-08 13:32:06', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (9, 118, 'chenglong', '成龙', '00', '454545@qq.com', '18787878787', '0', '', '$2a$10$Q5123oHpXTv3u6T2RS/aT.RCCkT.gqbL2iMyLxOiYadTBwUr/i6Iu', '0', '2', '', NULL, 'admin', '2020-11-09 14:24:26', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (10, 122, 'lixiang', '南充丝绸原料厂商老板李湘', '00', '13657756898@qq.com', '13657756898', '0', '', '$2a$10$J.4RZCn5EyHbSL5Uq2CKYePsbCn2v9IuX4KlFqWZO4G444R4AtMKC', '0', '0', '', NULL, 'admin', '2020-11-10 16:11:44', 'admin', '2025-02-24 13:59:25', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (11, 124, 'huangzhengshu', '苏州丝绸制品厂商黄证书', '00', '19889898989@qq.com', '19889898989', '0', '', '$2a$10$1m2mwjlq/ex90p/xOHFqSuxBtiBm8X4Imm5LQqtaFKJdcYD6AJhju', '0', '0', '', NULL, 'admin', '2020-11-10 16:20:13', 'admin', '2025-02-17 14:43:41', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (12, 124, 'xiaoming', '小明', '00', '18212789090@qq.com', '18212789090', '0', '', '$2a$10$qsAM8q.wrIafFlfDGeMsjeysqOGMg2grrQhYN8758J1L7k9w5f5fC', '0', '0', '', NULL, 'admin', '2020-11-10 16:33:51', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (13, 124, 'xiaoli', '小李', '00', '18786578989@qq.com', '18786578989', '0', '', '$2a$10$MHaPPNqGx9H/DHphrAvArejRmErJ2qdbWFY1.bWH0dsW/QpjAfaSm', '0', '0', '', NULL, 'admin', '2020-11-11 01:10:03', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (14, 126, 'liqing', '苏州销售点李青', '00', '15988776655@qq.com', '15988776655', '1', '', '$2a$10$5bit.TPyKJTeUUpMUBbPheQSyCSDwALXFzZO6vRB9kzQYwj3NQx1y', '0', '0', '', NULL, 'admin', '2020-11-11 01:58:19', 'admin', '2025-02-17 14:44:34', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (15, 129, 'chenxianglong', '陈相龙', '00', '13900999900@qq.com', '15988990099', '0', '', '$2a$10$//3FbYAaC7mzWEjBKGaS6O6tjrHEGG8B084ef.D6e7X3nw5ufcXYO', '0', '0', '', NULL, 'admin', '2020-11-12 05:05:18', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (16, 128, 'liuxiaowei', '刘晓伟', '00', '18786789900@qq.com', '18786789900', '0', '', '$2a$10$a31aStCWjkmzeh6r1efQOudH.GrMVF2LhLwJ5G0jNNl73jcOQ.au.', '0', '0', '', NULL, 'admin', '2020-11-12 05:11:22', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (17, 128, 'anming', '安明', '00', '18787878787@qq.com', '18787878780', '0', '', '$2a$10$KlKqkFdm6dM3l2O4PlA3xeCgfU3h8CEw1EE2ilH8Tqte0HsUYT6ze', '0', '0', '', NULL, 'admin', '2020-11-12 05:20:44', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (18, 128, 'chentao', '陈涛', '00', '15900889900@qq.com', '15900889900', '0', '', '$2a$10$VYR/tjUu/UHkSu9fGjvdLeVyN1iqbAFri9AtJshcdvrGvAWmnJYI2', '0', '0', '', NULL, 'admin', '2020-11-12 05:22:49', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (19, 128, 'hanjie', '韩杰', '00', '15899008899@qq.com', '15899008899', '0', '', '$2a$10$FWcUlM3.dKJqOGwIFGHnS.A5wqv3sxnNmPP3XVvcZbogEPsYgA.Pu', '0', '0', '', NULL, 'admin', '2020-11-12 05:24:52', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (20, 127, 'yanglei', '杨雷', '00', '15890905678@qq.com', '15890905678', '0', '', '$2a$10$BU/miCHhWU4m0qrWQehcO.TZeuMIln9eICiTwg29Ey2bl.snL.35e', '0', '0', '', NULL, 'admin', '2020-11-12 05:30:39', '', NULL, '123', '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (21, 120, 'wuyong', 'wuyong', '00', '13657756899@qq.com', '13657756899', '0', '', '$2a$10$/2VNr7pyjoGz71jzptio7uYixnccC1Wk37PYaozJOLAtM/2ZDuxkW', '0', '0', '', NULL, 'admin', '2025-02-17 15:18:33', 'admin', '2025-05-27 10:42:56', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (22, 124, 'xiaohong', '小红', '00', '19390875678@qq.com', '19390875678', '1', '', '$2a$10$kFVN3HKb43bvW1BH0LzzougXGA.NXyTH4bYkM5zIS5pHQgkAwnxlG', '0', '0', '', NULL, 'admin', '2025-03-03 11:45:52', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (23, 124, 'jiagong', 'jiagong', '00', '158888888888@qq.com', '15888888889', '0', '', '$2a$10$VCOLfyLyWO/nb6R2A7RRfOTxB3hGgz5jIeMqPAUaLh.G6yXdNS3VG', '0', '0', '', NULL, 'admin', '2025-03-10 21:47:20', 'admin', '2025-03-10 21:49:32', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (24, 124, 'zhijian', '小花', '00', '15999999999@qq.com', '15999999999', '0', '', '$2a$10$J5FWnRUyP.vvVKu35kJp8..Fcllm7orkOiy0XwYMxFAfkz6dycYG.', '0', '0', '', NULL, 'admin', '2025-03-10 21:47:50', 'admin', '2025-03-23 10:24:06', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (25, 126, 'aaaa', 'trest', '00', '2756864799@qq.com', '13544910041', '0', '', '$2a$10$iz9lbITkcbTVxaAE26m2VeSox3S6a7uW41hl9Lui87gHg4VUHqUrm', '0', '0', '', NULL, 'admin', '2025-05-29 23:35:57', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (26, 124, 'managerA', '织造厂经理', '00', '123@qq.com', '18933200911', '0', '', '$2a$10$b3aSM6SfCi.ZnqaQ2A74Puqap7fNcoBhsaZE553c2/35P7aYjm8Gi', '0', '0', '', NULL, 'admin', '2025-06-05 15:43:26', 'admin', '2025-06-27 19:55:39', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (27, 128, 'managerB', '印染厂经理', '00', '321@qq.com', '18933200912', '0', '', '$2a$10$JvM9/qlgm9EVQwLSTOAy6uK/44gVmbjTblB.fdrT7u1FPSDOPwIgK', '0', '0', '', NULL, 'admin', '2025-06-05 15:44:06', 'admin', '2025-06-27 19:55:45', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (28, 135, 'managerC', '缝制厂经理', '00', '456@qq.com', '18933200913', '0', '', '$2a$10$U/Y5.nJuGaI88sqvWIC4CurGFMhUB8aa2FWWXNOXzH9cXzXIFj8ju', '0', '0', '', NULL, 'admin', '2025-06-05 16:08:00', 'admin', '2025-06-29 22:12:09', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (29, 136, 'managerD', '包装厂经理', '00', '654@qq.com', '18933200914', '0', '', '$2a$10$jZ845a5eXF2iCepK1iQ4ouLLSjJ6HmWTNRwvOSukQwB852F5pY2UG', '0', '0', '', NULL, 'admin', '2025-06-05 16:08:46', 'admin', '2025-06-29 22:13:10', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (30, 137, 'user1', 'user1', '00', '13544983342@163.com', '13544983342', '0', '', '$2a$10$N6J.HhHZUWg2EY5IyQmi1u2agjcBMiTXnRGqdDyyazBxE5N04j3IS', '0', '0', '', NULL, 'admin', '2025-06-22 22:42:53', 'admin', '2025-06-28 15:22:04', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (31, 120, 'zhangsan', 'zhangsan', '00', '987@qq.com', '18933201211', '0', '', '$2a$10$0OqSEHxb8BqL3vpSrdEaf.AGy.uGQAT2d8KXKgOIKUUqz8VdMZAv2', '0', '0', '', NULL, 'admin', '2025-06-23 18:42:49', 'admin', '2025-06-23 18:43:15', NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (32, 135, 'hz', 'hz', '00', '000@qq.com', '18933200987', '0', '', '$2a$10$MpzqxBlhWmh7M5o2gG/7resdiSJBLhxKXWUg.nBiH0o1.TmBb473u', '0', '0', '', NULL, 'admin', '2025-06-29 22:12:59', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (33, 136, 'gd', 'gd', '00', '222@qq.com', '18933200988', '0', '', '$2a$10$fp7WhMuyyVjgAF6.TepXVupMXwkOABzLc2dCncvq/TknYsTYQMFCm', '0', '0', '', NULL, 'admin', '2025-06-29 22:13:32', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
+INSERT INTO `sys_user` VALUES (34, 100, 'cessss', 'cccc', '00', '1242131421@qq.com', '18933202911', '0', '', '$2a$10$Ajcd5joTx5waaHOw3ONdVuytmvRH74bof0iDu3OOnrF0trGAAqoIe', '0', '2', '', NULL, 'admin', '2025-07-01 18:07:18', '', NULL, NULL, '0xa2e42800550ce67b33b321ba0010bcd4db5cc6f5');
 
 -- ----------------------------
 -- Table structure for sys_user_post
@@ -6936,7 +7041,7 @@ CREATE TABLE `sys_user_post`  (
   `user_id` bigint NOT NULL COMMENT '用户ID',
   `post_id` bigint NOT NULL COMMENT '岗位ID',
   PRIMARY KEY (`user_id`, `post_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user_post
@@ -6980,7 +7085,7 @@ CREATE TABLE `sys_user_role`  (
   `user_id` bigint NOT NULL COMMENT '用户ID',
   `role_id` bigint NOT NULL COMMENT '角色ID',
   PRIMARY KEY (`user_id`, `role_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci COMMENT = '用户和角色关联表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '用户和角色关联表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_user_role
@@ -7027,9 +7132,9 @@ CREATE TABLE `trace_lng_lat`  (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `lng` float NULL DEFAULT NULL,
   `lat` float NULL DEFAULT NULL,
-  `crops_id` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `crops_id` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 832 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 832 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of trace_lng_lat
@@ -7798,27 +7903,31 @@ CREATE TABLE `trace_orders`  (
   `weaving_method` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '织造方式',
   `status` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '订单状态',
   PRIMARY KEY (`order_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of trace_orders
 -- ----------------------------
+INSERT INTO `trace_orders` VALUES ('24b8fa07ae4748b48ef4596ef7a2400b', 30, '月影碎花丝绸旗袍', '白色', 'S', '100%桑蚕丝', '侧开裾 錾花 织造', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 1, 1999.00, '0x66040459227208696bd3179b5cb6cf72aa2e11a3', '2025-09-16 19:47:00', '苏州销售点', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', '平纹织', '原料采购中');
+INSERT INTO `trace_orders` VALUES ('875c1ebf7c944a8aba6b427a0025adc1', 30, '月影碎花丝绸旗袍', '白色', 'S', '100%桑蚕丝', '侧开裾 錾花 织造', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 1, 1999.00, '0x8202ae9a0876ac0c0b8f4d62a90af1d3c86a3b86', '2025-09-16 19:45:27', '苏州销售点', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', '平纹织', '原料采购中');
+INSERT INTO `trace_orders` VALUES ('92de98a6feae4d75b0e3f9571ebfade8', 30, '月影碎花丝绸旗袍', '白色', 'S', '100%桑蚕丝', '侧开裾 錾花 织造', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 1, 1999.00, '0x47ff55409f05d6d35cb1b7c238926325e8bff35b', '2026-01-09 15:37:08', '苏州销售点', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', '平纹织', '原料采购中');
+INSERT INTO `trace_orders` VALUES ('a5efa890fdbe4e27885890c9aa67e1c8', 30, '月影碎花丝绸旗袍', '白色', 'S', '100%桑蚕丝', '侧开裾 錾花 织造', 'QmdDadh4KiCG6HyYiUacvzVkPMoGHdGVcxXtYMqbtFmnTN', 1, 1999.00, '0x68a9e53b52fdccbd40888146860238bbaf09f423', '2026-01-09 14:22:46', '苏州销售点', 'QmeTvrpMf8Wa86hZDwVvcUcKL4S9G3XbQd7MzvAvx8QnHN', '平纹织', '原料采购中');
 
 -- ----------------------------
 -- Table structure for trace_task
 -- ----------------------------
 DROP TABLE IF EXISTS `trace_task`;
 CREATE TABLE `trace_task`  (
-  `task_id` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `crops_id` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `task_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `leader_id` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `leader_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `time` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `task_id` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `crops_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `task_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `leader_id` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `leader_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `time` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   `status` int NULL DEFAULT NULL COMMENT '0未完成 ， 1已完成',
-  `task_remark` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `task_remark` varchar(2000) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`task_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of trace_task
@@ -7843,20 +7952,20 @@ INSERT INTO `trace_task` VALUES ('7348199645702524928', '9986131715401725762', '
 DROP TABLE IF EXISTS `trace_transport`;
 CREATE TABLE `trace_transport`  (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `crops_id` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `driver_id` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '司机账号',
-  `time` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '时间',
-  `farmer_nick_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `farmer_user_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL COMMENT '农户账号',
-  `farmer_tel` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
-  `farmer_dept` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `crops_id` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `driver_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '司机账号',
+  `time` varchar(64) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '时间',
+  `farmer_nick_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `farmer_user_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '农户账号',
+  `farmer_tel` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
+  `farmer_dept` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   `factory_id` int NULL DEFAULT NULL COMMENT '工厂ID',
   `status` int NULL DEFAULT NULL COMMENT '运输状态（0，未运输，1，正在运输，2，运输完成）',
   `out_factory_status` int NULL DEFAULT NULL COMMENT '0已入库 1已出库',
   `retailer_receive_status` int NULL DEFAULT NULL COMMENT '零售商签收状态',
-  `remarks` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NULL DEFAULT NULL,
+  `remarks` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 364 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 364 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of trace_transport
@@ -7868,15 +7977,15 @@ CREATE TABLE `trace_transport`  (
 DROP TABLE IF EXISTS `trace_user_crops`;
 CREATE TABLE `trace_user_crops`  (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `username` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `crops_id` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `crops_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `username` varchar(20) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `crops_id` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
+  `crops_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL,
   `status` int NULL DEFAULT NULL COMMENT '(0,种植中，1，已出售)',
   `maching_status` int NULL DEFAULT NULL COMMENT '0 未加工 1加工中 2加工完成',
   `out_factory_status` int NULL DEFAULT NULL COMMENT '0 未出库 1已出库',
   `product_write_status` int NULL DEFAULT NULL COMMENT '0 未填写 1已填写',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 219 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 219 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of trace_user_crops

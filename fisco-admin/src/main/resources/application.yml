@@ -69,11 +69,11 @@ spring:
   redis:
     # 地址
 #    host: 39.98.216.77
-    host: 159.75.85.67
+    host: 192.168.20.3
     # 端口，默认为6379
-    port: 6377
+    port: 6379
     # 密码
-    password: zgxt@2025
+    # password:
     # 连接超时时间
     timeout: 30s
     lettuce:
@@ -150,8 +150,9 @@ xss:
   # 匹配链接
   urlPatterns: /traces/*,/system/*,/monitor/*,/tool/*,
 
-
-
+ipfs:
+  host: 192.168.20.3
+  port: 5001
 
 
 

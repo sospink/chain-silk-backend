@@ -4,6 +4,7 @@ import io.ipfs.api.IPFS;
 import io.ipfs.api.MerkleNode;
 import io.ipfs.api.NamedStreamable;
 import io.ipfs.multihash.Multihash;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,10 +14,15 @@ import java.util.List;
 @Service
 public class IPFSService {
 
+    private final IPFSProperties ipfsProperties;
     private final IPFS ipfs;
 
-    public IPFSService() {
-        this.ipfs = new IPFS("/ip4/159.75.85.67/tcp/5001");
+    @Autowired
+    public IPFSService(IPFSProperties ipfsProperties) {
+        this.ipfsProperties = ipfsProperties;
+        String connectionString = ipfsProperties.getConnectionString();
+        System.out.println("Initializing IPFS with connection: " + connectionString);
+        this.ipfs = new IPFS(connectionString);
     }
 
     public String addFile(byte[] data) throws IOException {

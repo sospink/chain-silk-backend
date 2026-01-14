@@ -6,9 +6,9 @@ spring:
         druid:
             # 主库数据源，系统管理库 fisco-system blockchain fisco-qrtz fisco-trace
             master:
-                url: jdbc:mysql://159.75.85.67:3306/blockchain?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+                url: jdbc:mysql://localhost:3306/blockchain?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
                 username: root
-                password: zgxt@2025
+                password: 123456
             # 从库数据源1,定时任务库
             qrtz:
                 # 从数据源开关/默认关闭
