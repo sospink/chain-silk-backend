@@ -182,7 +182,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             CompletableFuture.allOf(supplierFuture).join();
             List<SupplierProcessVo> supplierProcessVoList = supplierFuture.join();
 
-            // 处理织造、印染、缝制、包装
+            // 处理打样、绣制、定型、包装
             String[] weavingAndPrint = supplierProcessVoList.get(1).getProcess().split(",");
             String[] seamAndPackage = supplierProcessVoList.get(2).getProcess().split(",");
 
@@ -240,13 +240,13 @@ public class CusOrderServiceImpl implements ICusOrderService
             CompletableFuture<CusProcess> rawMaterialFuture = CompletableFuture.supplyAsync(() -> {
                 List RawMaterialParams = new ArrayList<>();
                 RawMaterialParams.add(traceOrders.getOrderId());
-                RawMaterialParams.add("原料供应");
+                RawMaterialParams.add("备料供应");
 
                 JSONObject RawMaterialTrans = TraceWebaseHttpUrl
                         .writeContract(sysUser.getChainAccount(), "createRawMaterial", RawMaterialParams);
                 if (RawMaterialTrans == null) {
                     log.error("createRawMaterial接口调用失败，信息上链失败");
-                    throw new RuntimeException("创建原料供应商采购合约失败");
+                    throw new RuntimeException("创建备料供应商采购合约失败");
                 }
                 
                 // 添加调试日志，输出完整的交易响应对象
@@ -254,11 +254,11 @@ public class CusOrderServiceImpl implements ICusOrderService
                 rawMaterialTrans.setTransBlock(RawMaterialTrans.getInteger("blockNumber"));
                 rawMaterialTrans.setTransHash(getTransactionHash(RawMaterialTrans));
                 rawMaterialTrans.setTransStatus("已上链");
-                rawMaterialTrans.setType("原料供应合约");
+                rawMaterialTrans.setType("备料供应合约");
                 CusProcess RawMaterialProcess = new CusProcess();
                 RawMaterialProcess.setProcessId(IdUtils.simpleUUID());
                 RawMaterialProcess.setOrderId(traceOrders.getOrderId());
-                RawMaterialProcess.setProcessName("原料准备");
+                RawMaterialProcess.setProcessName("备料准备");
                 RawMaterialProcess.setDescription("正在采购丝绸原料中");
                 RawMaterialProcess.setDuration(supplierProcessVoList.get(0).getProductionCycle().toString() + "天");
                 RawMaterialProcess.setStartTime(DateUtils.getNowDate());
@@ -272,9 +272,9 @@ public class CusOrderServiceImpl implements ICusOrderService
             CompletableFuture<CusProcess> weavingFuture = CompletableFuture.supplyAsync(() -> {
                 List WeavingParams = new ArrayList<>();
                 WeavingParams.add(traceOrders.getOrderId());
-                WeavingParams.add("织造");
+                WeavingParams.add("打样");
                 WeavingParams.add(cusProduct.getMaterial());
-                WeavingParams.add("使用自动织机进行织造");
+                WeavingParams.add("使用自动织机进行打样");
                 WeavingParams.add(traceOrders.getProductName());
                 WeavingParams.add(DateUtils.getNowDate().toString());
 
@@ -282,20 +282,20 @@ public class CusOrderServiceImpl implements ICusOrderService
                         .writeContract(sysUser.getChainAccount(), "createWeaving", WeavingParams);
                 if (WeavingTrans == null) {
                     log.error("createWeaving接口调用失败，信息上链失败");
-                    throw new RuntimeException("创建织造工序合约失败");
+                    throw new RuntimeException("创建打样工序合约失败");
                 }
 
                 weavingTrans.setTransBlock(WeavingTrans.getInteger("blockNumber") + 1);
                 weavingTrans.setTransHash(getTransactionHash(WeavingTrans));
                 weavingTrans.setTransStatus("已上链");
-                weavingTrans.setType("织造合约");
+                weavingTrans.setType("打样合约");
 
 
                 CusProcess WeavingProcess = new CusProcess();
                 WeavingProcess.setProcessId(IdUtils.simpleUUID());
                 WeavingProcess.setOrderId(traceOrders.getOrderId());
-                WeavingProcess.setProcessName("织造");
-                WeavingProcess.setDescription("使用自动织机进行织造");
+                WeavingProcess.setProcessName("打样");
+                WeavingProcess.setDescription("使用自动织机进行打样");
                 WeavingProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
                 WeavingProcess.setStartTime(DateUtils.getNowDate());
                 WeavingProcess.setSupplier(supplierProcessVoList.get(1).getSupplierName());
@@ -307,7 +307,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             CompletableFuture<CusProcess> printFuture = CompletableFuture.supplyAsync(() -> {
                 List PrintdyeingParams = new ArrayList<>();
                 PrintdyeingParams.add(traceOrders.getOrderId());
-                PrintdyeingParams.add("印染");
+                PrintdyeingParams.add("绣制");
                 PrintdyeingParams.add(traceOrders.getColor());
                 PrintdyeingParams.add(traceOrders.getPattern());
                 PrintdyeingParams.add("按照规格进行染色处理");
@@ -318,19 +318,19 @@ public class CusOrderServiceImpl implements ICusOrderService
                         .writeContract(sysUser.getChainAccount(), "createPrintdyeing", PrintdyeingParams);
                 if (PrintdyeingTrans == null) {
                     log.error("createPrintdyeing接口调用失败，信息上链失败");
-                    throw new RuntimeException("创建印染工序合约失败");
+                    throw new RuntimeException("创建绣制工序合约失败");
                 }
 
                 printTrans.setTransBlock(PrintdyeingTrans.getInteger("blockNumber") + 2);
                 printTrans.setTransHash(getTransactionHash(PrintdyeingTrans));
                 printTrans.setTransStatus("已上链");
-                printTrans.setType("印染合约");
+                printTrans.setType("绣制合约");
 
 
                 CusProcess PrintProcess = new CusProcess();
                 PrintProcess.setProcessId(IdUtils.simpleUUID());
                 PrintProcess.setOrderId(traceOrders.getOrderId());
-                PrintProcess.setProcessName("印染");
+                PrintProcess.setProcessName("绣制");
                 PrintProcess.setDescription("按照规格进行染色处理");
                 PrintProcess.setDuration(supplierProcessVoList.get(1).getProductionCycle().toString() + "天");
                 PrintProcess.setStartTime(DateUtils.getNowDate());
@@ -343,7 +343,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             CompletableFuture<CusProcess> seamFuture = CompletableFuture.supplyAsync(() -> {
                 List SeamParams = new ArrayList<>();
                 SeamParams.add(traceOrders.getOrderId());
-                SeamParams.add("缝制");
+                SeamParams.add("定型");
                 SeamParams.add(traceOrders.getSize());
                 SeamParams.add("面料整理和质量检查");
                 SeamParams.add(traceOrders.getProductName());
@@ -353,19 +353,19 @@ public class CusOrderServiceImpl implements ICusOrderService
                         .writeContract(sysUser.getChainAccount(), "createSeam", SeamParams);
                 if (SeamTrans == null) {
                     log.error("createSeam接口调用失败，信息上链失败");
-                    throw new RuntimeException("创建缝制工序合约失败");
+                    throw new RuntimeException("创建定型工序合约失败");
                 }
 
 
                 seamTrans.setTransBlock(SeamTrans.getInteger("blockNumber") + 3);
                 seamTrans.setTransHash(getTransactionHash(SeamTrans));
                 seamTrans.setTransStatus("已上链");
-                seamTrans.setType("缝制合约");
+                seamTrans.setType("定型合约");
 
                 CusProcess SeamProcess = new CusProcess();
                 SeamProcess.setProcessId(IdUtils.simpleUUID());
                 SeamProcess.setOrderId(traceOrders.getOrderId());
-                SeamProcess.setProcessName("缝制");
+                SeamProcess.setProcessName("定型");
                 SeamProcess.setDescription("面料整理和质量检查");
                 SeamProcess.setDuration(supplierProcessVoList.get(2).getProductionCycle().toString() + "天");
                 SeamProcess.setStartTime(DateUtils.getNowDate());
@@ -438,7 +438,7 @@ public class CusOrderServiceImpl implements ICusOrderService
             packageTrans.setId(processAddressList.get(4).toString());
 
             // 记录每个交易对象的唯一标识
-            log.info("各工序交易唯一标识 - 原料供应: {}, 纺织: {}, 印染: {}, 缝制: {}, 包装: {}", 
+            log.info("各工序交易唯一标识 - 备料供应: {}, 纺织: {}, 绣制: {}, 定型: {}, 包装: {}",
                 rawMaterialTrans.getTransHash(), 
                 weavingTrans.getTransHash(), 
                 printTrans.getTransHash(), 

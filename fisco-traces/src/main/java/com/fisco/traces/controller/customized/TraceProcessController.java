@@ -87,7 +87,15 @@ public class TraceProcessController {
      */
     @GetMapping("/allTrace/{traceId}")
     public AjaxResult getProcessAllTraceByOrderId(@PathVariable(value = "traceId") String traceId){
-        return AjaxResult.success(traceProcessService.getProcessAllTraceByOrderId(traceId));
+        try {
+            return AjaxResult.success(traceProcessService.getProcessAllTraceByOrderId(traceId));
+        } catch (RuntimeException e) {
+            // 捕获业务异常，返回错误信息
+            return AjaxResult.error(404, e.getMessage());
+        } catch (Exception e) {
+            // 捕获其他异常，返回通用错误信息
+            return AjaxResult.error(500, "查询工序溯源信息失败，请稍后重试");
+        }
     }
 
     /**

@@ -69,7 +69,7 @@ spring:
   redis:
     # 地址
 #    host: 39.98.216.77
-    host: 192.168.20.3
+    host: 192.168.235.3
     # 端口，默认为6379
     port: 6379
     # 密码
@@ -151,8 +151,38 @@ xss:
   urlPatterns: /traces/*,/system/*,/monitor/*,/tool/*,
 
 ipfs:
-  host: 192.168.20.3
+  host: 192.168.235.3
   port: 5001
+
+# 阿里云通义万相配置
+dashscope:
+  # API Key（从AI后端迁移）
+  apiKey: sk-e163cee3d11541738ee4a99f16690b2b
+  # 模型版本
+  model: wanx2.1-t2i-plus
+  # 阿里云API地址（北京地域）
+  baseUrl: https://dashscope.aliyuncs.com/api/v1
+  # 创建任务接口
+  createTaskUrl: ${dashscope.baseUrl}/services/aigc/text2image/image-synthesis
+  # 查询任务接口
+  queryTaskUrl: ${dashscope.baseUrl}/tasks
+  # 轮询配置
+  polling:
+    # 最大轮询次数
+    maxAttempts: 60
+    # 轮询间隔（毫秒）
+    intervalMs: 5000
+    # 超时时间（毫秒）
+    timeoutMs: 300000
+
+# Dify 配置（前端全局助手 + 知识库问答）
+# - assistantBaseUrl: 用于加载 embed.min.js 以及全局助手挂件的 baseUrl
+# - assistantToken: 全局助手 token（用于 difyChatbotConfig.token）
+# - knowledgeBaseChatUrl: 知识库页面 iframe 直连地址
+dify:
+  assistantBaseUrl: http://192.168.235.3
+  assistantToken: T5vHaCuAA1O7Kk8e
+  knowledgeBaseChatUrl: http://192.168.235.3/chatbot/xWmYBSa6QAZrd8U0
 
 
 

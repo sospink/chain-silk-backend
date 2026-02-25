@@ -28,9 +28,12 @@ public class SysUser extends BaseEntity
     @Excel(name = "用户序号", cellType = ColumnType.NUMERIC, prompt = "用户编号")
     private Long userId;
 
-    /** 用户昵称 */
+    /** 用户区块链地址 */
     @Excel(name = "用户区块链地址")
     private String chainAccount;
+
+    /** 用户区块链地址（chain_address字段） */
+    private String chainAddress;
 
     /** 部门ID */
     @Excel(name = "部门编号", type = Type.IMPORT)
@@ -312,6 +315,14 @@ public class SysUser extends BaseEntity
         this.chainAccount = chainAccount;
     }
 
+    public String getChainAddress() {
+        return chainAddress;
+    }
+
+    public void setChainAddress(String chainAddress) {
+        this.chainAddress = chainAddress;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -335,6 +346,7 @@ public class SysUser extends BaseEntity
             .append("updateTime", getUpdateTime())
             .append("remark", getRemark())
             .append("chainAccount", getChainAccount())
+            .append("chainAddress", getChainAddress())
             .append("dept", getDept())
             .toString();
     }

@@ -331,7 +331,20 @@ public class TraceProcessServiceImpl implements TraceProcessService {
     public HashMap<String, Object> getProcessAllTraceByOrderId(String traceId) {
 
         CusOrderTraceMap cusOrderTraceMap = cusOrderTraceMapMapper.selectCusOrderTraceMapByTraceId(traceId);
+        
+        // 检查查询结果是否为null
+        if (cusOrderTraceMap == null) {
+            log.warn("未找到溯源码对应的订单映射信息, traceId: {}", traceId);
+            throw new RuntimeException("未找到该溯源码对应的订单信息");
+        }
+        
         String orderId = cusOrderTraceMap.getOrderId();
+        
+        // 检查orderId是否为null或空
+        if (orderId == null || orderId.trim().isEmpty()) {
+            log.warn("订单ID为空, traceId: {}", traceId);
+            throw new RuntimeException("订单ID为空，无法查询工序溯源信息");
+        }
 
         // 工序对应的溯源信息
         WeavingTraceInfo weavingTraceInfo = this.queryOrderProcessWeavingTraceInfo(orderId);

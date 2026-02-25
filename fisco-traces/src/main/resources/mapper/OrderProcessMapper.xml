@@ -35,7 +35,7 @@
             FROM
                 supplier_process
             WHERE
-                process IN ('原料生产', '织造,印染', '缝制,包装')
+                process IN ('备料', '打样,绣制', '定型,包装')
         )
 
         SELECT
@@ -51,6 +51,6 @@
         WHERE
             rank_num = 1
         ORDER BY
-            FIELD(process, '原料生产',  '织造,印染', '缝制,包装');
+            FIELD(process, '备料', '打样,绣制', '定型,包装');
     </select>
 </mapper>

@@ -97,9 +97,15 @@ public class SysUserController extends BaseController
 
     /**
      * 根据用户编号获取详细信息
+     *
+     * 说明：
+     *  - 这里原来使用的是 "/{userId}"，会与 "/system/user/profile" 的路径产生冲突，
+     *    当访问 "/system/user/profile" 时，Spring 会尝试将 "profile" 解析为 Long，
+     *    导致 NumberFormatException: For input string: \"profile\"。
+     *  - 通过为 userId 添加正则约束，仅匹配纯数字路径，从而避免与 "/profile" 冲突。
      */
     @PreAuthorize("@ss.hasPermi('system:user:query')")
-    @GetMapping(value = { "/", "/{userId}" })
+    @GetMapping(value = { "/", "/{userId:\\d+}" })
     public AjaxResult getInfo(@PathVariable(value = "userId", required = false) Long userId)
     {
         AjaxResult ajax = AjaxResult.success();

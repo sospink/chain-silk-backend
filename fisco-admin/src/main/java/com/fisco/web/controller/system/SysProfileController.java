@@ -68,6 +68,7 @@ public class SysProfileController extends BaseController
             loginUser.getUser().setPhonenumber(user.getPhonenumber());
             loginUser.getUser().setEmail(user.getEmail());
             loginUser.getUser().setSex(user.getSex());
+            loginUser.getUser().setChainAddress(user.getChainAddress());
             tokenService.setLoginUser(loginUser);
             return AjaxResult.success();
         }

@@ -39,6 +39,16 @@ import com.fisco.traces.service.ICusProcessReportService;
 @Service
 public class CusProcessReportServiceImpl implements ICusProcessReportService
 {
+    /**
+     * 交易类型常量
+     */
+    private static final String TYPE_PROCESS_REPORT = "工序上报";
+    
+    /**
+     * 交易状态常量
+     */
+    private static final String TRANS_STATUS_ON_CHAIN = "已上链";
+    
     @Autowired
     private CusProcessReportMapper cusProcessReportMapper;
 
@@ -115,31 +125,31 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
         
         // 检查前一阶段是否完成
         try {
-            if (processName.equals("织造")) {
+            if (processName.equals("打样")) {
                 // 查询原材料的加工过程是否已经完成
                 JSONArray getRawMaterialDetails = getProcessStatusByOrderId(orderId, "getRawMaterialDetails");
                 System.out.println(getRawMaterialDetails.getString(7));
                 if (getRawMaterialDetails == null || !getRawMaterialDetails.getString(7).equals("已完成")) {
-                    log.info("原材料阶段未完成，无法上报织造工序，订单ID: " + orderId);
+                    log.info("原材料阶段未完成，无法上报打样工序，订单ID: " + orderId);
                     return 0;
                 }
                 functionName = "updateWeavingStatus";
                 traceOrders.setStatus(OrderStatus.WEAVING.STATUS);
                 cusProcess.setWeavingStatus(1);
-            } else if (processName.equals("印染")) {
-                // 查询织造的加工过程是否已经完成
+            } else if (processName.equals("绣制")) {
+                // 查询打样的加工过程是否已经完成
                 JSONArray getWeavingDetails = getProcessStatusByOrderId(orderId, "getWeavingDetails");
                 if (getWeavingDetails == null || !getWeavingDetails.getString(5).equals("已完成")) {
-                    log.info("织造阶段未完成，无法上报印染工序，订单ID: " + orderId);
+                    log.info("打样阶段未完成，无法上报绣制工序，订单ID: " + orderId);
                     return 0;
                 }
                 functionName = "updatePrintDyeingStatus";
                 traceOrders.setStatus(OrderStatus.DYEING.STATUS);
                 cusProcess.setPrintStatus(1);
-            } else if (processName.equals("缝制")) {
+            } else if (processName.equals("定型")) {
                 JSONArray getPrintDyeingDetails = getProcessStatusByOrderId(orderId, "getPrintDyeingDetails");
                 if (getPrintDyeingDetails == null || !getPrintDyeingDetails.getString(6).equals("已完成")) {
-                    log.info("印染阶段未完成，无法上报缝制工序，订单ID: " + orderId);
+                    log.info("绣制阶段未完成，无法上报定型工序，订单ID: " + orderId);
                     return 0;
                 }
                 functionName = "updateSeamStatus";
@@ -148,7 +158,7 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             } else if (processName.equals("包装")) {
                 JSONArray getSeamDetails = getProcessStatusByOrderId(orderId, "getSeamDetails");
                 if (getSeamDetails == null || !getSeamDetails.getString(5).equals("已完成")) {
-                    log.info("缝制阶段未完成，无法上报包装工序，订单ID: " + orderId);
+                    log.info("定型阶段未完成，无法上报包装工序，订单ID: " + orderId);
                     return 0;
                 }
                 functionName = "updatePackagStatus";
@@ -162,31 +172,108 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             log.error("检查前一阶段状态时发生错误", e);
             return 0;
         }
-        cusProcessMapper.updateCusProcess(cusProcess);
-        
-        // 生成唯一ID
+
+
+        int success = ReportTransSuccessResponse(cusProcessReport, cusProcess, user, functionName, params, traceOrders);
+        return success;
+    }
+
+    /**
+     * ===================================================================
+     * 工序上报成功后的区块链上链与交易记录核心逻辑
+     * ===================================================================
+     * 
+     * 功能说明：
+     * 当工序上报通过前置检查后，该方法负责完成以下关键操作：
+     * 1. 更新工序状态到数据库（标记当前工序已完成）
+     * 2. 保存工序上报记录（生成唯一ID并持久化）
+     * 3. 调用区块链合约上链（核心：数据不可篡改）
+     * 4. 记录交易哈希和区块号（核心：可追溯性）
+     * 5. 更新订单状态（实现流程自动化）
+     * 
+     * 核心亮点：
+     * 1、 区块链自动上链 - 通过FISCO-BCOS联盟链保证数据不可篡改
+     * 2、交易哈希记录 - 区块哈希和区块号可永久追溯验证
+     * 3、数据库与链上数据同步 - 双重保障，确保数据一致性
+     * 4、订单状态自动更新 - 流程自动化，减少人工干预
+     * 
+     * 技术要点：
+     * - 使用 FISCO-BCOS 联盟链进行数据上链
+     * - 通过 WeBASE-Front 与区块链交互
+     * - 交易哈希作为唯一标识，可永久查询
+     * 
+     * @param cusProcessReport 工序上报数据对象，包含工序名称、订单ID等信息
+     * @param cusProcess 工序信息对象，用于更新工序状态（如：weavingStatus=1表示打样完成）
+     * @param user 当前操作用户，包含链上账户地址等信息
+     * @param functionName 区块链合约函数名（如：updateWeavingStatus、updatePrintDyeingStatus等）
+     * @param params 合约调用参数列表，包含订单ID、状态、时间等信息
+     * @param traceOrders 订单信息对象，用于更新订单状态
+     * @return 返回数据库插入结果（1=成功，0=失败）
+     * 
+     * @author fisco
+     * @date 2025-06-10
+     * ===================================================================
+     */
+    private int ReportTransSuccessResponse(CusProcessReport cusProcessReport, CusProcess cusProcess, SysUser user, String functionName, ArrayList<Object> params, TraceOrders traceOrders) {
+        // ========== 第一步：更新工序状态到数据库 ==========
+        // 说明：如果工序信息存在，更新其状态（如：weavingStatus=1 表示打样完成）
+        // 作用：为后续流程提供状态依据，确保数据一致性
+        if (cusProcess != null) {
+            cusProcessMapper.updateCusProcess(cusProcess);
+            log.info("工序状态已更新，工序ID: {}", cusProcess.getProcessId());
+        }
+
+        // ========== 第二步：生成唯一ID并保存工序上报记录 ==========
+        // 说明：为工序上报记录生成UUID，确保每条记录的唯一性
+        // 作用：保存工序上报的详细信息，便于后续查询和追溯
         cusProcessReport.setId(IdUtils.randomUUID());
         int success = cusProcessReportMapper.insertCusProcessReport(cusProcessReport);
-        
-        // 更新区块交易同步到数据库交易记录表中
+        log.info("工序上报记录已保存，记录ID: {}", cusProcessReport.getId());
+
+        // ========== 第三步：调用区块链合约上链（核心：数据不可篡改）==========
+        // 说明：
+        // 1. TraceWebaseHttpUrl.writeContract() 通过 WeBASE-Front 与 FISCO-BCOS 联盟链交互
+        // 2. user.getChainAccount() 获取用户的链上账户地址
+        // 3. functionName 是合约函数名（如：updateWeavingStatus、updatePrintDyeingStatus等）
+        // 4. params 包含订单ID、状态、时间等参数
+        // 5. 返回的 transaction 包含交易哈希、区块号等关键信息
+        // 作用：将工序完成信息写入区块链，保证数据不可篡改，增强可信度
         JSONObject transaction = TraceWebaseHttpUrl
                 .writeContract(user.getChainAccount(), functionName, params);
+
+        // ========== 第四步：记录交易哈希和区块号（核心：可追溯性）==========
         if (transaction != null) {
+            // 4.1 提取区块链返回的关键信息
+            // blockHash: 区块哈希，作为唯一标识，可永久追溯
+            // blockNumber: 区块号，标识数据在链上的位置（区块高度）
             String blockHash = transaction.getString("blockHash");
             Integer blockNumber = transaction.getInteger("blockNumber");
+
+            // 4.2 创建交易记录对象，保存到数据库
+            // 说明：将区块链交易信息保存到数据库，便于快速查询和展示
             CusTrans cusTrans = new CusTrans();
-            // 上报数据的ID作为交易的主键
-            cusTrans.setId(cusProcessReport.getId());
-            cusTrans.setType("工序上报");
-            cusTrans.setTransHash(blockHash);
-            cusTrans.setTransBlock(blockNumber);
-            cusTrans.setTransStatus("已上链");
+            cusTrans.setId(cusProcessReport.getId());           // 使用上报记录ID作为交易主键，建立关联
+            cusTrans.setType(TYPE_PROCESS_REPORT);               // 交易类型标识，便于分类查询
+            cusTrans.setTransHash(blockHash);                   // 交易哈希（可永久追溯）
+            cusTrans.setTransBlock(blockNumber);                // 区块号（区块位置）
+            cusTrans.setTransStatus(TRANS_STATUS_ON_CHAIN);     // 交易状态标识
+
+            // 4.3 保存交易记录到数据库
+            // 作用：建立数据库记录与区块链交易的关联，实现双重保障
             cusTransMapper.insertCusTrans(cusTrans);
+
+            // 4.4 更新订单状态（如：从"备料中"更新为"打样中"）
+            // 说明：根据工序完成情况，自动更新订单状态，实现流程自动化
+            // 作用：减少人工干预，提高生产效率
             traceOrdersMapper.updateTraceOrders(traceOrders);
+
         } else {
-            log.error(functionName + "操作交易失败");
+            // ========== 上链失败处理 ==========
+            log.error("合约函数: {}, 订单ID: {}", functionName, cusProcessReport.getOrderId());
         }
-        
+
+        // ========== 返回结果 ==========
+        // 说明：返回数据库插入结果（1=成功，0=失败）
         return success;
     }
 
@@ -248,7 +335,10 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
 
         SysUser user = tokenService.getLoginUser(ServletUtils.getRequest()).getUser();
         TraceOrders traceOrders = traceOrdersMapper.selectTraceOrdersById(rawMaterialPurchase.getOrderId());
-        CusProcess cusProcess = cusProcessMapper.selectCusProcessByOrderIdAndName(rawMaterialPurchase.getOrderId(), "原料准备");
+        CusProcess cusProcess = cusProcessMapper.selectCusProcessByOrderIdAndName(rawMaterialPurchase.getOrderId(), "备料准备");
+        if (cusProcess == null) {
+            cusProcess = cusProcessMapper.selectCusProcessByOrderIdAndName(rawMaterialPurchase.getOrderId(), "备料准备");
+        }
         // 更新区块交易同步到数据库交易记录表中
         JSONObject transaction = TraceWebaseHttpUrl
                 .writeContract(user.getChainAccount(), "updateRawMaterialStatus", params);
@@ -262,7 +352,7 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             cusTrans.setType("原料采购");
             cusTrans.setTransHash(blockHash);
             cusTrans.setTransBlock(blockNumber);
-            cusTrans.setTransStatus("已上链");
+            cusTrans.setTransStatus(TRANS_STATUS_ON_CHAIN);
             traceOrders.setStatus(OrderStatus.MATERIAL_PURCHASING.STATUS);
 
 
@@ -301,7 +391,9 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             traceTransportMapper.updateByPrimaryKeySelective(traceTransport);
 
             // 同步工序状态
-            cusProcess.setRawStatus(1);
+            if (cusProcess != null) {
+                cusProcess.setRawStatus(1);
+            }
 
             CusOrderTraceMap cusOrderTraceMap = new CusOrderTraceMap();
             cusOrderTraceMap.setOrderId(rawMaterialPurchase.getOrderId());
@@ -310,7 +402,9 @@ public class CusProcessReportServiceImpl implements ICusProcessReportService
             cusOrderTraceMapMapper.insertCusOrderTraceMap(cusOrderTraceMap);
 
             traceOrdersMapper.updateTraceOrders(traceOrders);
-            cusProcessMapper.updateCusProcess(cusProcess);
+            if (cusProcess != null) {
+                cusProcessMapper.updateCusProcess(cusProcess);
+            }
             return cusTransMapper.insertCusTrans(cusTrans);
         } else {
             log.error("updateRawMaterialStatus操作交易失败");

@@ -141,7 +141,7 @@ public class CusProcessServiceImpl implements ICusProcessService
         }
         // 生产厂商 123
         if (deptId == 123) {
-            // 如果织造、印染、缝制、包装工序状态为0，则返回对应未完成的工序
+            // 如果打样、绣制、??、包装工序状态为0，则返回对应未完成的工序
             List<CusProcess> filteredProcesses = new ArrayList<>();
             for (CusProcess process : cusProcessList) {
                 String processName = process.getProcessName();
@@ -149,13 +149,13 @@ public class CusProcessServiceImpl implements ICusProcessService
                     continue;
                 }
                 // 根据工序名称判断对应状态
-                if ("织造".equals(processName) && process.getWeavingStatus() != null && process.getWeavingStatus() == 0) {
+                if ("打样".equals(processName) && process.getWeavingStatus() != null && process.getWeavingStatus() == 0) {
                     filteredProcesses.add(process);
                 }
-                if ("印染".equals(processName) && process.getPrintStatus() != null && process.getPrintStatus() == 0) {
+                if ("绣制".equals(processName) && process.getPrintStatus() != null && process.getPrintStatus() == 0) {
                     filteredProcesses.add(process);
                 }
-                if ("缝制".equals(processName) && process.getSeamStatus() != null && process.getSeamStatus() == 0) {
+                if ("定型".equals(processName) && process.getSeamStatus() != null && process.getSeamStatus() == 0) {
                     filteredProcesses.add(process);
                 }
                 if ("包装".equals(processName) && process.getPackageStatus() != null && process.getPackageStatus() == 0) {
@@ -196,7 +196,7 @@ public class CusProcessServiceImpl implements ICusProcessService
         }
         // 生产厂商 123
         if (deptId == 123) {
-            // 如果织造、印染、缝制、包装工序状态为0，则返回对应未完成的工序
+            // 如果打样、绣制、??、包装工序状态为0，则返回对应未完成的工序
             List<CusProcess> filteredProcesses = new ArrayList<>();
             for (CusProcess process : cusProcessList) {
                 String processName = process.getProcessName();
@@ -204,13 +204,13 @@ public class CusProcessServiceImpl implements ICusProcessService
                     continue;
                 }
                 // 根据工序名称判断对应状态
-                if ("织造".equals(processName) && process.getWeavingStatus() != null && process.getWeavingStatus() == 1) {
+                if ("打样".equals(processName) && process.getWeavingStatus() != null && process.getWeavingStatus() == 1) {
                     filteredProcesses.add(process);
                 }
-                if ("印染".equals(processName) && process.getPrintStatus() != null && process.getPrintStatus() == 1) {
+                if ("绣制".equals(processName) && process.getPrintStatus() != null && process.getPrintStatus() == 1) {
                     filteredProcesses.add(process);
                 }
-                if ("缝制".equals(processName) && process.getSeamStatus() != null && process.getSeamStatus() == 1) {
+                if ("定型".equals(processName) && process.getSeamStatus() != null && process.getSeamStatus() == 1) {
                     filteredProcesses.add(process);
                 }
                 if ("包装".equals(processName) && process.getPackageStatus() != null && process.getPackageStatus() == 1) {
@@ -235,7 +235,7 @@ public class CusProcessServiceImpl implements ICusProcessService
     public List<CusProcess> getWeavingStatusList() {
         String deptName = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getDeptName();
 
-        String processName = "织造";
+        String processName = "打样";
 
         Integer processStatus = 0;
 
@@ -246,7 +246,7 @@ public class CusProcessServiceImpl implements ICusProcessService
     public List<CusProcess> getPrintStatusList() {
         String deptName = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getDeptName();
 
-        String processName = "印染";
+        String processName = "绣制";
 
         Integer processStatus = 0;
 
@@ -257,7 +257,7 @@ public class CusProcessServiceImpl implements ICusProcessService
     public List<CusProcess> getSeamStatusList() {
         String deptName = tokenService.getLoginUser(ServletUtils.getRequest()).getUser().getDept().getDeptName();
 
-        String processName = "缝制";
+        String processName = "定型";
 
         Integer processStatus = 0;
 

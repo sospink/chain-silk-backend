@@ -173,13 +173,13 @@ public class TraceOrdersServiceImpl implements ITraceOrdersService
         hashMap.put("SupplierProcessVoList",supplierProcessVoList);
 
         for (CusProcess process : cusProcesses) {
-            if (process.getProcessName().equals("原料准备")) {
+            if (process.getProcessName().equals("备料准备")) {
                 hashMap.put("RawMaterialProcess",process);
-            }else if (process.getProcessName().equals("织造")) {
+            }else if (process.getProcessName().equals("打样")) {
                 hashMap.put("WeavingProcess",process);
-            }else if (process.getProcessName().equals("印染")) {
+            }else if (process.getProcessName().equals("绣制")) {
                 hashMap.put("PrintProcess",process);
-            }else if (process.getProcessName().equals("缝制")) {
+            }else if (process.getProcessName().equals("定型")) {
                 hashMap.put("SeamProcess",process);
             }else if (process.getProcessName().equals("包装")) {
                 hashMap.put("PackageProcess",process);

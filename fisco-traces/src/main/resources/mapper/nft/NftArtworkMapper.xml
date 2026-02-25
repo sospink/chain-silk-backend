@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fisco.traces.mapper.nft.NftArtworkMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.fisco.traces.domain.nft.NftArtwork">
+        <id column="id" property="id" jdbcType="VARCHAR"/>
+        <result column="series" property="series" jdbcType="VARCHAR"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="price" property="price" jdbcType="DECIMAL"/>
+        <result column="stock" property="stock" jdbcType="INTEGER"/>
+        <result column="total_stock" property="totalStock" jdbcType="INTEGER"/>
+        <result column="ranking" property="ranking" jdbcType="INTEGER"/>
+        <result column="creator_address" property="creatorAddress" jdbcType="VARCHAR"/>
+        <result column="image_url" property="imageUrl" jdbcType="VARCHAR"/>
+        <result column="transaction_hash" property="transactionHash" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, series, name, description, price, stock, total_stock, ranking,
+        creator_address, image_url, transaction_hash, create_time, create_by, status
+    </sql>
+
+    <!-- 新增NFT艺术品 -->
+    <insert id="insertNftArtwork" parameterType="com.fisco.traces.domain.nft.NftArtwork">
+        INSERT INTO nft_artwork (
+            id, series, name, description, price, stock, total_stock, ranking,
+            creator_address, image_url, transaction_hash, create_time, create_by, status
+        ) VALUES (
+            #{id}, #{series}, #{name}, #{description}, #{price}, #{stock}, #{totalStock}, #{ranking},
+            #{creatorAddress}, #{imageUrl}, #{transactionHash}, #{createTime}, #{createBy}, #{status}
+        )
+    </insert>
+
+    <!-- 根据ID删除 -->
+    <delete id="deleteNftArtworkById" parameterType="java.lang.String">
+        DELETE FROM nft_artwork WHERE id = #{id}
+    </delete>
+
+    <!-- 更新NFT艺术品 -->
+    <update id="updateNftArtwork" parameterType="com.fisco.traces.domain.nft.NftArtwork">
+        UPDATE nft_artwork
+        <set>
+            <if test="series != null">series = #{series},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="totalStock != null">total_stock = #{totalStock},</if>
+            <if test="ranking != null">ranking = #{ranking},</if>
+            <if test="creatorAddress != null">creator_address = #{creatorAddress},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="transactionHash != null">transaction_hash = #{transactionHash},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询 -->
+    <select id="selectNftArtworkById" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据系列查询 -->
+    <select id="selectNftArtworkBySeries" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        WHERE series = #{series}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据创作者地址查询 -->
+    <select id="selectNftArtworkByCreatorAddress" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        WHERE creator_address = #{creatorAddress}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 分页查询所有 -->
+    <select id="selectAllNftArtworks" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 根据状态查询 -->
+    <select id="selectNftArtworkByStatus" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        WHERE status = #{status}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 排行榜：按 ranking 升序取前N（默认排除已销毁 status=3） -->
+    <select id="selectTopNftArtworkByRanking" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM nft_artwork
+        WHERE (status IS NULL OR status != 3)
+        ORDER BY
+          CASE WHEN ranking IS NULL THEN 1 ELSE 0 END,
+          ranking ASC,
+          create_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 统计总数 -->
+    <select id="countNftArtworks" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM nft_artwork
+    </select>
+
+    <!-- 根据状态统计 -->
+    <select id="countNftArtworksByStatus" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM nft_artwork WHERE status = #{status}
+    </select>
+
+</mapper>
