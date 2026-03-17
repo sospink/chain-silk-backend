@@ -72,6 +72,13 @@
             <groupId>com.fisco</groupId>
             <artifactId>fisco-framework</artifactId>
         </dependency>
+
+        <!-- JSch SSH 库（机械臂远程控制） -->
+        <dependency>
+            <groupId>com.jcraft</groupId>
+            <artifactId>jsch</artifactId>
+            <version>0.1.55</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>

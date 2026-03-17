@@ -9,7 +9,7 @@ fabric:
   # 实例演示开关
   demoEnabled: true
   # 文件路径 示例（ Windows配置D:/fisco/uploadPath，Linux配置 /home/fisco/uploadPath）
-  profile: /home/seso/Work_Project/install/fisco/uploadPath
+  profile: ./uploadPath
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数组计算 char 字符验证
@@ -69,7 +69,7 @@ spring:
   redis:
     # 地址
 #    host: 39.98.216.77
-    host: 192.168.235.3
+    host: 172.19.4.213
     # 端口，默认为6379
     port: 6379
     # 密码
@@ -151,7 +151,7 @@ xss:
   urlPatterns: /traces/*,/system/*,/monitor/*,/tool/*,
 
 ipfs:
-  host: 192.168.235.3
+  host: 172.19.4.213
   port: 5001
 
 # 阿里云通义万相配置
@@ -180,9 +180,16 @@ dashscope:
 # - assistantToken: 全局助手 token（用于 difyChatbotConfig.token）
 # - knowledgeBaseChatUrl: 知识库页面 iframe 直连地址
 dify:
-  assistantBaseUrl: http://192.168.235.3
-  assistantToken: T5vHaCuAA1O7Kk8e
-  knowledgeBaseChatUrl: http://192.168.235.3/chatbot/xWmYBSa6QAZrd8U0
+  assistantBaseUrl: http://172.19.4.213
+  assistantToken: ulqlsX8tMUyfH2hb
+  knowledgeBaseChatUrl: http://172.19.4.213/chatbot/n0y8jENe81YYQJmh
+
+# JetArm 机械臂配置（SSH控制 + 深度相机共用同一台 Jetson Nano）
+jetArm:
+  host: 192.168.222.180
+  videoPort: 8080
+  videoTopic: /depth_cam/rgb/image_raw
+
 
 
 

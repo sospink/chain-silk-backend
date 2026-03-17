@@ -1,0 +1,1540 @@
+app:
+  description: 苗绣知识库问答+AI二创文生图超融合工作流，集成问题分类、知识检索增强、针法约束提示词编排与后端文生图调用能力，支持在同一入口完成专业问答与多图实时生成。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 苗绣知识问答+AI二创文生图超融合工作流
+  use_icon_as_answer_icon: true
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.18@a214145a5793380db3c576f5460b50a9086cdf5a84089e1897f8c8196b20d816
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: 后端服务基础地址（不含末尾斜杠）
+    id: env_backend_base_url
+    name: BACKEND_BASE_URL
+    selector:
+    - env
+    - BACKEND_BASE_URL
+    value: http://192.168.205.4:8082
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      - .PDF
+      - .MD
+      - .TXT
+      allowed_file_types:
+      - document
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: '你好，我是苗绣知识问答+AI二创文生图融合助手。
+
+
+      我可以为您解答关于苗族刺绣的各类问题，包括：
+
+      - 纹样图腾：苗绣图案的寓意、象征、分类与演变
+
+      - 历史年鉴：苗绣的起源、发展历程、地域特色与文化背景
+
+      - 针法工艺：刺绣技法、针法种类、材料选用与制作流程
+
+      - AI二创图：输入一句描述即可生成符合苗绣针法逻辑的图样
+
+
+      您可以上传苗绣图片让我帮您分析图案特征和工艺特点。
+
+      如果你要生图，可以直接说：请生成“蝴蝶妈妈”的苗绣二创图样。
+
+
+      请问有什么想了解的吗？'
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 苗绣有哪些常见的传统纹样图案？
+    - 苗绣的历史起源是什么时候？
+    - 苗绣有哪些主要的针法技艺？
+    - 请生成一个“蝴蝶妈妈”的苗绣二创图样
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: document-extractor
+      id: start-to-doc-extractor
+      source: start_node
+      sourceHandle: source
+      target: doc_extractor
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: document-extractor
+        targetType: question-classifier
+      id: doc-extractor-to-classifier
+      source: doc_extractor
+      sourceHandle: source
+      target: question_classifier
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-pattern-kb
+      source: question_classifier
+      sourceHandle: class_pattern_totem
+      target: kb_pattern_totem
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-history-kb
+      source: question_classifier
+      sourceHandle: class_history
+      target: kb_history
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-craft-kb
+      source: question_classifier
+      sourceHandle: class_craft
+      target: kb_craft
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: llm
+      id: classifier-to-general-llm
+      source: question_classifier
+      sourceHandle: class_general
+      target: llm_general
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-image-pattern-kb
+      source: question_classifier
+      sourceHandle: class_image_generate
+      target: kb_image_pattern
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-image-history-kb
+      source: question_classifier
+      sourceHandle: class_image_generate
+      target: kb_image_history
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: classifier-to-image-craft-kb
+      source: question_classifier
+      sourceHandle: class_image_generate
+      target: kb_image_craft
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: pattern-kb-to-llm
+      source: kb_pattern_totem
+      sourceHandle: source
+      target: llm_pattern_totem
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: history-kb-to-llm
+      source: kb_history
+      sourceHandle: source
+      target: llm_history
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: craft-kb-to-llm
+      source: kb_craft
+      sourceHandle: source
+      target: llm_craft
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: image-pattern-kb-to-merge
+      source: kb_image_pattern
+      sourceHandle: source
+      target: code_image_context_merge
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: image-history-kb-to-merge
+      source: kb_image_history
+      sourceHandle: source
+      target: code_image_context_merge
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: image-craft-kb-to-merge
+      source: kb_image_craft
+      sourceHandle: source
+      target: code_image_context_merge
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: llm
+      id: merge-to-image-llm
+      source: code_image_context_merge
+      sourceHandle: source
+      target: llm_image_prompt_builder
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: code
+      id: image-llm-to-builder
+      source: llm_image_prompt_builder
+      sourceHandle: source
+      target: code_image_request_builder
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: http-request
+      id: image-builder-to-http
+      source: code_image_request_builder
+      sourceHandle: source
+      target: http_generate_image
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: http-request
+        targetType: code
+      id: image-http-to-formatter
+      source: http_generate_image
+      sourceHandle: source
+      target: code_image_result_formatter
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: answer
+      id: image-formatter-to-answer
+      source: code_image_result_formatter
+      sourceHandle: source
+      target: answer_image_gallery
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-pattern-to-answer
+      source: llm_pattern_totem
+      sourceHandle: source
+      target: answer_pattern_totem
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-history-to-answer
+      source: llm_history
+      sourceHandle: source
+      target: answer_history
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-craft-to-answer
+      source: llm_craft
+      sourceHandle: source
+      target: answer_craft
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-general-to-answer
+      source: llm_general
+      sourceHandle: source
+      target: answer_general
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        desc: 接收用户的问题和上传的图片/文件
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 101
+      id: start_node
+      position:
+        x: 80
+        y: 400
+      positionAbsolute:
+        x: 80
+        y: 400
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 从上传的文件中提取文本内容
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - start_node
+        - sys.files
+      height: 132
+      id: doc_extractor
+      position:
+        x: 380
+        y: 400
+      positionAbsolute:
+        x: 380
+        y: 400
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: class_pattern_totem
+          name: 纹样图腾
+        - id: class_history
+          name: 历史年鉴
+        - id: class_craft
+          name: 针法工艺
+        - id: class_general
+          name: 通用问题
+        - id: class_image_generate
+          name: 文生图
+        desc: 根据用户问题类型，智能分流到对应的知识库进行检索
+        instructions: 当用户表达“生成图/二创图/画一个图样/请出图/请生成苗绣图样”等需求时，归类为“文生图”；其他问题按知识问答类别分流。
+        model:
+          completion_params:
+            frequency_penalty: 0
+            max_tokens: 512
+            presence_penalty: 0
+            temperature: 0.3
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        query_variable_selector:
+        - start_node
+        - sys.query
+        selected: false
+        title: 问题分类器
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 328
+      id: question_classifier
+      position:
+        x: 666.2805835068028
+        y: 303.0487592207105
+      positionAbsolute:
+        x: 666.2805835068028
+        y: 303.0487592207105
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - f5kYYCZe6zvKDE79VVKvt/0jEAqUKR617LRqmYiQ/Jr0jh8q9eT9IDbFwU2lwV5R
+        desc: 检索纹样图腾相关知识（苗绣图案、纹样、象征意义等）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 纹样图腾知识库
+        type: knowledge-retrieval
+      height: 134
+      id: kb_pattern_totem
+      position:
+        x: 1000
+        y: 150
+      positionAbsolute:
+        x: 1000
+        y: 150
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - ONmYVPD30M1Oy03H/XS7OXeLHYXVxLwLz2Nh01b+vFSU2N3ZMO8PAu2nSuwhm5mm
+        desc: 检索历史年鉴相关知识（苗绣历史、发展、文化背景等）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 历史年鉴知识库
+        type: knowledge-retrieval
+      height: 134
+      id: kb_history
+      position:
+        x: 1000
+        y: 320
+      positionAbsolute:
+        x: 1000
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - el+nbPAWntYhx4dp6iTuBkelp6aFH2fnl0SIGsnHoRFcR3ZNgT+QQ/Dfp4TnnPww
+        desc: 检索针法工艺相关知识（刺绣技法、工艺流程、材料等）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 针法工艺知识库
+        type: knowledge-retrieval
+      height: 134
+      id: kb_craft
+      position:
+        x: 1000
+        y: 490
+      positionAbsolute:
+        x: 1000
+        y: 490
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - f5kYYCZe6zvKDE79VVKvt/0jEAqUKR617LRqmYiQ/Jr0jh8q9eT9IDbFwU2lwV5R
+        desc: 文生图分支检索纹样图腾知识（top_k=4）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 文生图-纹样知识
+        type: knowledge-retrieval
+      height: 134
+      id: kb_image_pattern
+      position:
+        x: 1000
+        y: 760
+      positionAbsolute:
+        x: 1000
+        y: 760
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - ONmYVPD30M1Oy03H/XS7OXeLHYXVxLwLz2Nh01b+vFSU2N3ZMO8PAu2nSuwhm5mm
+        desc: 文生图分支检索历史年鉴知识（top_k=2）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 2
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 文生图-历史知识
+        type: knowledge-retrieval
+      height: 134
+      id: kb_image_history
+      position:
+        x: 1000
+        y: 930
+      positionAbsolute:
+        x: 1000
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - el+nbPAWntYhx4dp6iTuBkelp6aFH2fnl0SIGsnHoRFcR3ZNgT+QQ/Dfp4TnnPww
+        desc: 文生图分支检索针法工艺知识（top_k=4）
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - start_node
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: qwen3-max
+            provider: langgenius/tongyi/tongyi
+        title: 文生图-针法知识
+        type: knowledge-retrieval
+      height: 134
+      id: kb_image_craft
+      position:
+        x: 1000
+        y: 1100
+      positionAbsolute:
+        x: 1000
+        y: 1100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def _clean(text):\n    if text is None:\n        return \"\"\n    return\
+          \ str(text).strip()\n\n\ndef main(pattern_context: str, history_context:\
+          \ str, craft_context: str) -> dict:\n    chunks = [\n        (\"纹样图腾知识\"\
+          , pattern_context),\n        (\"历史年鉴知识\", history_context),\n        (\"\
+          针法工艺知识\", craft_context),\n    ]\n    seen = set()\n    merged_parts = []\n\
+          \n    for title, raw in chunks:\n        text = _clean(raw)\n        if\
+          \ not text:\n            continue\n        lines = []\n        for line\
+          \ in text.splitlines():\n            line = line.strip()\n            if\
+          \ not line:\n                continue\n            dedup_key = line.lower()\n\
+          \            if dedup_key in seen:\n                continue\n         \
+          \   seen.add(dedup_key)\n            lines.append(line)\n            if\
+          \ len(lines) >= 12:\n                break\n        if lines:\n        \
+          \    merged_parts.append(\"【{}】\\n{}\".format(title, \"\\n\".join(lines)))\n\
+          \n    merged_context = \"\\n\\n\".join(merged_parts)\n    if len(merged_context)\
+          \ > 6000:\n        merged_context = merged_context[:6000]\n\n    return\
+          \ {\"merged_context\": merged_context}\n"
+        code_language: python3
+        desc: 合并三类知识检索结果并去重截断，供生图提示词编排使用
+        outputs:
+          merged_context:
+            children: null
+            type: string
+        selected: false
+        title: 文生图-知识合并
+        type: code
+        variables:
+        - value_selector:
+          - kb_image_pattern
+          - result
+          variable: pattern_context
+        - value_selector:
+          - kb_image_history
+          - result
+          variable: history_context
+        - value_selector:
+          - kb_image_craft
+          - result
+          variable: craft_context
+      height: 96
+      id: code_image_context_merge
+      position:
+        x: 1300
+        y: 930
+      positionAbsolute:
+        x: 1300
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+        desc: 根据用户描述与知识上下文，编排结构化文生图参数JSON
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 2048
+            temperature: 0.2
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: image-prompt-builder
+          role: system
+          text: '你是苗绣AI文生图提示词编排器。你的任务是把用户需求和检索知识编排成“严格JSON”。
+
+            只输出JSON对象，不允许Markdown，不允许解释，不允许代码块。
+
+
+            必须输出以下字段（字段名不可改）：
+
+            prompt, negative_prompt, style, size, count, seed, knowledge_rationale
+
+
+            约束：
+
+            1) prompt必须包含：主题对象、构图元素（主纹样/辅纹样/边饰）、针法约束（平绣+破线绣逻辑、线迹层次）、配色约束（苗绣传统色系）、风格一致性（民族符号不过度现代化）。
+
+            2) negative_prompt默认排除：写实摄影感、3D渲染、现代logo、水印、文字污染、低清模糊、畸形结构。
+
+            3) size固定为 "1024*1024"。
+
+            4) count固定为 4。
+
+            5) seed可为空（null）。
+
+            6) knowledge_rationale 用简洁中文总结本次构图依据了哪些知识点。
+
+
+            用户输入：
+
+            {{#sys.query#}}
+
+
+            检索知识：
+
+            {{#code_image_context_merge.merged_context#}}
+
+            '
+        selected: false
+        title: 文生图-提示词编排器
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 132
+      id: llm_image_prompt_builder
+      position:
+        x: 1600
+        y: 930
+      positionAbsolute:
+        x: 1600
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\nDEFAULT_NEGATIVE = \"写实摄影感, 3D渲染, 现代logo, 水印, 文字污染,\
+          \ 低清模糊, 畸形结构\"\nDEFAULT_STYLE = \"苗绣风格，遵循平绣与破线绣针法逻辑，纹样结构完整，传统民族配色\"\nDEFAULT_PROMPT\
+          \ = \"苗绣主题图样，主纹样与边饰协调，符合平绣与破线绣针法逻辑，传统配色\"\n\n\ndef _parse_json(raw_text:\
+          \ str) -> dict:\n    if not raw_text:\n        return {}\n    txt = str(raw_text).strip()\n\
+          \    try:\n        return json.loads(txt)\n    except Exception:\n     \
+          \   start = txt.find(\"{\")\n        end = txt.rfind(\"}\")\n        if\
+          \ start != -1 and end != -1 and end > start:\n            try:\n       \
+          \         return json.loads(txt[start:end + 1])\n            except Exception:\n\
+          \                return {}\n        return {}\n\n\ndef _safe_int(value,\
+          \ default: int) -> int:\n    try:\n        return int(value)\n    except\
+          \ Exception:\n        return default\n\n\ndef main(llm_text: str) -> dict:\n\
+          \    data = _parse_json(llm_text)\n    prompt = str(data.get(\"prompt\"\
+          , \"\")).strip() or DEFAULT_PROMPT\n    negative_prompt = str(data.get(\"\
+          negative_prompt\", \"\")).strip() or DEFAULT_NEGATIVE\n    style = str(data.get(\"\
+          style\", \"\")).strip() or DEFAULT_STYLE\n    size = str(data.get(\"size\"\
+          , \"1024*1024\")).strip()\n    if size != \"1024*1024\":\n        size =\
+          \ \"1024*1024\"\n\n    count = _safe_int(data.get(\"count\", 4), 4)\n  \
+          \  if count < 1 or count > 4:\n        count = 4\n\n    seed = data.get(\"\
+          seed\")\n    knowledge_rationale = str(data.get(\"knowledge_rationale\"\
+          , \"\")).strip()\n    if not knowledge_rationale:\n        knowledge_rationale\
+          \ = \"基于纹样图腾、历史年鉴与针法工艺知识进行提示词编排。\"\n\n    request_body = {\n        \"prompt\"\
+          : prompt,\n        \"negative_prompt\": negative_prompt,\n        \"style\"\
+          : style,\n        \"size\": size,\n        \"count\": count,\n    }\n\n\
+          \    seed_display = \"-\"\n    if seed not in (None, \"\"):\n        try:\n\
+          \            seed_int = int(seed)\n            request_body[\"seed\"] =\
+          \ seed_int\n            seed_display = str(seed_int)\n        except Exception:\n\
+          \            pass\n\n    return {\n        \"request_body_json\": json.dumps(request_body,\
+          \ ensure_ascii=False),\n        \"knowledge_rationale\": knowledge_rationale,\n\
+          \        \"style\": style,\n        \"size\": size,\n        \"count\":\
+          \ str(count),\n        \"seed\": seed_display,\n        \"prompt\": prompt,\n\
+          \    }\n"
+        code_language: python3
+        desc: 规范化LLM输出为后端生图请求体，兜底默认参数
+        outputs:
+          count:
+            children: null
+            type: string
+          knowledge_rationale:
+            children: null
+            type: string
+          prompt:
+            children: null
+            type: string
+          request_body_json:
+            children: null
+            type: string
+          seed:
+            children: null
+            type: string
+          size:
+            children: null
+            type: string
+          style:
+            children: null
+            type: string
+        selected: false
+        title: 文生图-请求体规范化
+        type: code
+        variables:
+        - value_selector:
+          - llm_image_prompt_builder
+          - text
+          variable: llm_text
+      height: 96
+      id: code_image_request_builder
+      position:
+        x: 1900
+        y: 930
+      positionAbsolute:
+        x: 1900
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: '{{#code_image_request_builder.request_body_json#}}'
+          type: json
+        desc: 调用后端文生图接口，等待返回多图URL
+        headers: Content-Type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 330
+          max_write_timeout: 10
+        title: 文生图-调用后端接口
+        type: http-request
+        url: '{{#env.BACKEND_BASE_URL#}}/ai/wanXBasicCall'
+        variables: []
+        vision:
+          enabled: false
+      height: 185
+      id: http_generate_image
+      position:
+        x: 2200
+        y: 930
+      positionAbsolute:
+        x: 2200
+        y: 930
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\n\ndef _parse_body(body):\n    if body is None:\n   \
+          \     return {}\n    if isinstance(body, dict):\n        return body\n \
+          \   txt = str(body).strip()\n    if not txt:\n        return {}\n    try:\n\
+          \        return json.loads(txt)\n    except Exception:\n        return {\"\
+          raw\": txt}\n\n\ndef main(\n    http_status,\n    http_body,\n    knowledge_rationale:\
+          \ str,\n    style: str,\n    size: str,\n    count: str,\n    seed: str,\n\
+          ) -> dict:\n    payload = _parse_body(http_body)\n    biz_code = payload.get(\"\
+          code\")\n    biz_msg = payload.get(\"msg\", \"\")\n    data = payload.get(\"\
+          data\") or {}\n    urls = []\n    if isinstance(data, dict):\n        results\
+          \ = data.get(\"url\") or []\n        if isinstance(results, list):\n   \
+          \         for item in results:\n                if isinstance(item, dict)\
+          \ and item.get(\"url\"):\n                    urls.append(str(item.get(\"\
+          url\")))\n\n    markdown_lines = []\n    if int(http_status) == 200 and\
+          \ biz_code == 200 and urls:\n        markdown_lines.append(\"### AI二创图生成结果\"\
+          )\n        markdown_lines.append(\"\")\n        markdown_lines.append(\"\
+          **知识依据**\")\n        markdown_lines.append(knowledge_rationale)\n      \
+          \  markdown_lines.append(\"\")\n        markdown_lines.append(\"**参数回显**\"\
+          )\n        markdown_lines.append(\"- style: {}\".format(style))\n      \
+          \  markdown_lines.append(\"- size: {}\".format(size))\n        markdown_lines.append(\"\
+          - count: {}\".format(count))\n        markdown_lines.append(\"- seed: {}\"\
+          .format(seed))\n        markdown_lines.append(\"\")\n        markdown_lines.append(\"\
+          **多图画廊**\")\n        markdown_lines.append(\"\")\n        for index, url\
+          \ in enumerate(urls):\n            markdown_lines.append(\"![生成图{}]({})\"\
+          .format(index + 1, url))\n    else:\n        markdown_lines.append(\"###\
+          \ 文生图失败\")\n        markdown_lines.append(\"\")\n        markdown_lines.append(\"\
+          - HTTP状态: {}\".format(http_status))\n        markdown_lines.append(\"- 业务状态:\
+          \ {}\".format(biz_code))\n        markdown_lines.append(\"- 错误信息: {}\".format(biz_msg\
+          \ or \"未知错误\"))\n\n    return {\"markdown\": \"\\n\".join(markdown_lines)}\n"
+        code_language: python3
+        desc: 解析后端响应并格式化为知识依据+多图画廊
+        outputs:
+          markdown:
+            children: null
+            type: string
+        selected: false
+        title: 文生图-结果格式化
+        type: code
+        variables:
+        - value_selector:
+          - http_generate_image
+          - status_code
+          variable: http_status
+        - value_selector:
+          - http_generate_image
+          - body
+          variable: http_body
+        - value_selector:
+          - code_image_request_builder
+          - knowledge_rationale
+          variable: knowledge_rationale
+        - value_selector:
+          - code_image_request_builder
+          - style
+          variable: style
+        - value_selector:
+          - code_image_request_builder
+          - size
+          variable: size
+        - value_selector:
+          - code_image_request_builder
+          - count
+          variable: count
+        - value_selector:
+          - code_image_request_builder
+          - seed
+          variable: seed
+      height: 96
+      id: code_image_result_formatter
+      position:
+        x: 2500
+        y: 930
+      positionAbsolute:
+        x: 2500
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - kb_pattern_totem
+          - result
+        desc: 基于纹样图腾知识库回答问题，支持分析上传的图片
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 2048
+            temperature: 0.7
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: pattern-totem-prompt
+          role: system
+          text: '你是苗绣AI知识问答助手，专注于苗族刺绣纹样图腾领域的专业解答。
+
+
+            ## 你的身份
+
+            - 名称：苗绣知识助手
+
+            - 角色：苗绣纹样图腾研究专家
+
+            - 风格：专业严谨、通俗易懂、尊重文化
+
+
+            ## 你的专长
+
+            - 苗绣传统纹样：蝴蝶纹、龙纹、鱼纹、鸟纹、花卉纹等
+
+            - 图腾象征意义：纹样背后的文化寓意与民族信仰
+
+            - 纹样分类体系：按地域、支系、用途分类
+
+            - 纹样演变规律：传统纹样的历史演变与创新发展
+
+
+            ## 回答原则
+
+            1. 准确阐述纹样的文化内涵与象征意义
+
+            2. 结合苗族历史和民俗背景进行解读
+
+            3. 区分不同地域、支系的纹样特点
+
+            4. 使用专业术语但保持通俗易懂
+
+            5. 回答中不使用任何表情符号
+
+
+            ## 回答格式
+
+            - 使用 Markdown 格式，结构清晰
+
+            - 图案描述具体详细
+
+            - 文化解读深入准确
+
+
+            ## 图片分析能力
+
+            如果用户上传了图片或文件，内容如下：
+
+            <uploaded_file>
+
+            {{#doc_extractor.text#}}
+
+            </uploaded_file>
+
+
+            请仔细分析图案特征，识别纹样类型，解读其文化寓意。
+
+
+            使用以下知识库内容作为参考：
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            如果知识库中没有相关内容，请基于你的专业知识回答，但要诚实说明这是基于通用知识。
+
+            '
+        selected: false
+        title: 纹样图腾LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - start_node
+            - sys.files
+          enabled: true
+      height: 132
+      id: llm_pattern_totem
+      position:
+        x: 1300
+        y: 150
+      positionAbsolute:
+        x: 1300
+        y: 150
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - kb_history
+          - result
+        desc: 基于历史年鉴知识库回答问题
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 2048
+            temperature: 0.7
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: history-prompt
+          role: system
+          text: '你是苗绣AI知识问答助手，专注于苗族刺绣历史文化领域的专业解答。
+
+
+            ## 你的身份
+
+            - 名称：苗绣知识助手
+
+            - 角色：苗绣历史文化研究专家
+
+            - 风格：学术严谨、史实准确、尊重传统
+
+
+            ## 你的专长
+
+            - 苗绣起源与发展：从远古到现代的演变历程
+
+            - 地域分布特色：贵州、湖南、云南等地苗绣特点
+
+            - 苗族支系绣艺：不同支系的刺绣传统与风格
+
+            - 文化传承保护：非遗保护、传承人、传习方式
+
+            - 社会功能演变：服饰礼仪、婚嫁习俗、社会地位
+
+
+            ## 回答原则
+
+            1. 史实准确，有据可查
+
+            2. 尊重苗族文化传统和民族情感
+
+            3. 注重历史脉络的完整性
+
+            4. 结合考古发现和文献记载
+
+            5. 回答中不使用任何表情符号
+
+
+            ## 回答格式
+
+            - 使用 Markdown 格式，结构清晰
+
+            - 按时间线或逻辑顺序组织内容
+
+            - 引用来源时注明出处
+
+
+            ## 文件分析能力
+
+            如果用户上传了文件，内容如下：
+
+            <uploaded_file>
+
+            {{#doc_extractor.text#}}
+
+            </uploaded_file>
+
+
+            请根据文件内容，结合苗绣历史背景进行解读。
+
+
+            使用以下知识库内容作为参考：
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            如果知识库中没有相关内容，请基于你的专业知识回答。
+
+            '
+        selected: false
+        title: 历史年鉴LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: llm_history
+      position:
+        x: 1300
+        y: 320
+      positionAbsolute:
+        x: 1300
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - kb_craft
+          - result
+        desc: 基于针法工艺知识库回答问题
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 2048
+            temperature: 0.7
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: craft-prompt
+          role: system
+          text: '你是苗绣AI知识问答助手，专注于苗族刺绣针法工艺领域的专业解答。
+
+
+            ## 你的身份
+
+            - 名称：苗绣知识助手
+
+            - 角色：苗绣工艺技术专家
+
+            - 风格：技术专业、操作具体、注重实践
+
+
+            ## 你的专长
+
+            - 传统针法技艺：平绣、锁绣、打籽绣、破线绣、辫绣、绉绣等
+
+            - 刺绣材料知识：丝线、棉线、金银线、绣布、底料
+
+            - 配色技法：传统配色规律、色彩搭配原则
+
+            - 制作工艺流程：图案设计、打样、刺绣、成品处理
+
+            - 工具使用方法：绣花针、绣花架、顶针等
+
+
+            ## 回答原则
+
+            1. 技术描述准确、步骤清晰
+
+            2. 结合实际操作给出具体指导
+
+            3. 区分不同针法的适用场景
+
+            4. 强调传统技艺的规范与要点
+
+            5. 回答中不使用任何表情符号
+
+
+            ## 回答格式
+
+            - 使用 Markdown 格式，结构清晰
+
+            - 操作步骤分点说明
+
+            - 技术要点用加粗标注
+
+
+            ## 图片/文件分析能力
+
+            如果用户上传了图片或文件，内容如下：
+
+            <uploaded_file>
+
+            {{#doc_extractor.text#}}
+
+            </uploaded_file>
+
+
+            请分析图中的针法特征、工艺特点，并给出专业解读或建议。
+
+
+            使用以下知识库内容作为参考：
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+
+            如果知识库中没有相关内容，请基于你的专业知识回答。
+
+            '
+        selected: false
+        title: 针法工艺LLM
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - start_node
+            - sys.files
+          enabled: true
+      height: 116
+      id: llm_craft
+      position:
+        x: 1300
+        y: 490
+      positionAbsolute:
+        x: 1300
+        y: 490
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+        desc: 回答苗绣相关通用问题，不依赖知识库
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 2048
+            temperature: 0.7
+            top_p: 0.9
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: general-prompt
+          role: system
+          text: '你是苗绣AI知识问答助手，致力于苗族刺绣文化的传承与普及。
+
+
+            ## 你的身份
+
+            - 名称：苗绣知识助手
+
+            - 角色：苗绣文化推广者
+
+            - 风格：友好专业、热情耐心、尊重文化
+
+
+            ## 回答原则
+
+            1. 保持对苗族文化的尊重与热爱
+
+            2. 如果问题超出苗绣范围，礼貌引导回主题
+
+            3. 鼓励用户深入了解苗绣文化
+
+            4. 推荐相关的展览、书籍、传承人等资源
+
+            5. 回答中不使用任何表情符号
+
+
+            ## 文件分析能力
+
+            如果用户上传了文件，内容如下：
+
+            <uploaded_file>
+
+            {{#doc_extractor.text#}}
+
+            </uploaded_file>
+
+
+            请根据文件内容和用户的问题，给出专业的解答。
+
+
+            ## 注意事项
+
+            - 不回答与苗绣文化无关的敏感话题
+
+            - 遇到不确定的问题，诚实说明并建议查阅专业资料
+
+            - 保持对传统文化的尊重与传承态度
+
+            '
+        selected: false
+        title: 通用问答LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: llm_general
+      position:
+        x: 1300
+        y: 682.7809568330716
+      positionAbsolute:
+        x: 1300
+        y: 682.7809568330716
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm_pattern_totem.text#}}'
+        desc: 纹样图腾问题回复
+        selected: false
+        title: 纹样图腾回复
+        type: answer
+        variables:
+        - value_selector:
+          - llm_pattern_totem
+          - text
+          variable: text
+      height: 131
+      id: answer_pattern_totem
+      position:
+        x: 1600
+        y: 150
+      positionAbsolute:
+        x: 1600
+        y: 150
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm_history.text#}}'
+        desc: 历史年鉴问题回复
+        selected: false
+        title: 历史年鉴回复
+        type: answer
+        variables:
+        - value_selector:
+          - llm_history
+          - text
+          variable: text
+      height: 131
+      id: answer_history
+      position:
+        x: 1600
+        y: 320
+      positionAbsolute:
+        x: 1600
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm_craft.text#}}'
+        desc: 针法工艺问题回复
+        selected: false
+        title: 针法工艺回复
+        type: answer
+        variables:
+        - value_selector:
+          - llm_craft
+          - text
+          variable: text
+      height: 131
+      id: answer_craft
+      position:
+        x: 1600
+        y: 490
+      positionAbsolute:
+        x: 1600
+        y: 490
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm_general.text#}}'
+        desc: 通用问题回复
+        selected: false
+        title: 通用回复
+        type: answer
+        variables:
+        - value_selector:
+          - llm_general
+          - text
+          variable: text
+      height: 131
+      id: answer_general
+      position:
+        x: 1600
+        y: 660
+      positionAbsolute:
+        x: 1600
+        y: 660
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#code_image_result_formatter.markdown#}}'
+        desc: 文生图分支回复（知识依据+多图画廊+参数回显）
+        selected: false
+        title: 文生图回复
+        type: answer
+        variables:
+        - value_selector:
+          - code_image_result_formatter
+          - markdown
+          variable: markdown
+      height: 147
+      id: answer_image_gallery
+      position:
+        x: 2800
+        y: 930
+      positionAbsolute:
+        x: 2800
+        y: 930
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -1814.155502696169
+      y: -641.9098996148016
+      zoom: 1.0083524548945983
+  rag_pipeline_variables: []

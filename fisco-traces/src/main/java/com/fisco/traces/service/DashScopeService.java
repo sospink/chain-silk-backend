@@ -21,6 +21,9 @@ import java.util.Map;
 public class DashScopeService {
 
     private static final Logger log = LoggerFactory.getLogger(DashScopeService.class);
+    private static final String DEFAULT_SIZE = "1024*1024";
+    private static final int DEFAULT_COUNT = 4;
+    private static final String DEFAULT_STYLE = "苗绣风格，遵循平绣与破线绣针法逻辑，保留民族纹样结构与传统配色";
 
     @Autowired
     private DashScopeConfig dashScopeConfig;
@@ -37,7 +40,8 @@ public class DashScopeService {
     public ImageResponse generateImage(ImageReq imageReq) {
         try {
             // 步骤1：创建任务
-            log.info("开始创建阿里云文生图任务，prompt: {}", imageReq.getPrompt());
+            log.info("开始创建阿里云文生图任务，prompt={}, count={}, size={}",
+                    imageReq.getPrompt(), imageReq.getCount(), imageReq.getSize());
             String taskId = createTask(imageReq);
             log.info("任务创建成功，taskId: {}", taskId);
 
@@ -60,13 +64,17 @@ public class DashScopeService {
      * @return 任务ID
      */
     private String createTask(ImageReq imageReq) throws Exception {
+        String finalPrompt = buildFinalPrompt(imageReq);
+        String finalSize = normalizeSize(imageReq.getSize());
+        int finalCount = normalizeCount(imageReq.getCount());
+
         // 构建请求体
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("model", dashScopeConfig.getModel());
 
         // input参数
         Map<String, Object> input = new HashMap<>();
-        input.put("prompt", imageReq.getPrompt());
+        input.put("prompt", finalPrompt);
         if (imageReq.getNegative_prompt() != null && !imageReq.getNegative_prompt().isEmpty()) {
             input.put("negative_prompt", imageReq.getNegative_prompt());
         }
@@ -74,16 +82,8 @@ public class DashScopeService {
 
         // parameters参数
         Map<String, Object> parameters = new HashMap<>();
-        if (imageReq.getSize() != null && !imageReq.getSize().isEmpty()) {
-            parameters.put("size", imageReq.getSize());
-        } else {
-            parameters.put("size", "1024*1024"); // 默认尺寸
-        }
-        if (imageReq.getCount() != null) {
-            parameters.put("n", imageReq.getCount());
-        } else {
-            parameters.put("n", 1); // 默认生成1张
-        }
+        parameters.put("size", finalSize);
+        parameters.put("n", finalCount);
         if (imageReq.getSeed() != null) {
             parameters.put("seed", imageReq.getSeed());
         }
@@ -107,6 +107,42 @@ public class DashScopeService {
         // 解析响应
         ImageResponse imageResponse = objectMapper.readValue(response.getBody(), ImageResponse.class);
         return imageResponse.getOutput().getTaskId();
+    }
+
+    private String normalizeSize(String size) {
+        if (size == null || size.trim().isEmpty()) {
+            return DEFAULT_SIZE;
+        }
+        String finalSize = size.trim();
+        if (!DEFAULT_SIZE.equals(finalSize)) {
+            log.warn("收到不支持的size={}，降级为默认值{}", finalSize, DEFAULT_SIZE);
+            return DEFAULT_SIZE;
+        }
+        return finalSize;
+    }
+
+    private int normalizeCount(Integer count) {
+        if (count == null) {
+            return DEFAULT_COUNT;
+        }
+        if (count < 1 || count > 4) {
+            log.warn("收到不支持的count={}，降级为默认值{}", count, DEFAULT_COUNT);
+            return DEFAULT_COUNT;
+        }
+        return count;
+    }
+
+    private String buildFinalPrompt(ImageReq imageReq) {
+        String basePrompt = imageReq.getPrompt() == null ? "" : imageReq.getPrompt().trim();
+        String stylePrompt = imageReq.getStyle() == null || imageReq.getStyle().trim().isEmpty()
+                ? DEFAULT_STYLE
+                : imageReq.getStyle().trim();
+        return basePrompt
+                + "\n\n【苗绣风格约束】\n"
+                + stylePrompt
+                + "\n- 图样符合平绣、破线绣针法逻辑\n"
+                + "- 线迹层次清晰，纹样结构完整\n"
+                + "- 画面避免现代logo、水印和文字污染";
     }
 
     /**
